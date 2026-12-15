@@ -50,6 +50,7 @@ Digest bullets, fixed order:
     "parallelGroup": 2, "dependsOn": [1],
     "touchpoints": ["src/routes/export.ts", "test/export.test.ts"],
     "acceptance": ["POST /export returns 202 + Location header"],
+    "doneWhen": ["`pnpm vitest test/export.test.ts` passes"],
     "status": "pending", "commit": null, "actualLoc": null, "note": null
 }]}
 ```
@@ -58,6 +59,7 @@ Digest bullets, fixed order:
 - `planSha256` guards plan/ledger divergence: mismatch at read time → warn + offer regenerate (statuses of slices whose `title` matches are preserved).
 - `touchpoints` = files the slice owns (evidence-based); two slices share a `parallelGroup` iff no `dependsOn` edge connects them AND touchpoints are pairwise disjoint; groups execute in ascending order. Same vocabulary `orc-jira-architect` emits for Jira tasks.
 - `acceptance` = 2–5 testable criteria per slice (a command to run or an observable behavior — never "works correctly"). Copied from the plan; QA scores against them.
+- `doneWhen` = lines that a check can fail (a test or command and its result). Copied from the plan's `done_when`; optional in older ledgers.
 - Completion query: `orc-state slice list --status pending,red,escalated` prints matches and exits 0 **only when nothing matches** — gate "all slices done" on its exit code, never on narrative.
 
 ## Persisted gate inputs: `.orc/<sessionId>/files/`

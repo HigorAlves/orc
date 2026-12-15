@@ -924,8 +924,8 @@
       "kind": "skill_refs",
       "long": 4,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4795,
+      "passive": 0,
+      "bytes": 4574,
       "desc": 174
     },
     "orc/skills/to-issues/SKILL.md": {
@@ -1066,10 +1066,10 @@
     },
     "orc/skills/writing-plans/SKILL.md": {
       "kind": "skill_refs",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 5879,
+      "bytes": 4842,
       "desc": 261
     }
   }
