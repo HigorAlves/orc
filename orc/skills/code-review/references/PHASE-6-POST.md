@@ -44,7 +44,7 @@ Backend, GitHub MCP when `mcp__plugin_github_github__pull_request_review_write` 
 
 ```
 9. pull_request_review_write  method: "create"  owner, repo, pullNumber
-10. add_comment_to_pending_review per comment  subjectType: "LINE", path, line, side: "RIGHT", startLine?, body
+10. add_comment_to_pending_review per comment  subjectType: "LINE", path, line, side: <finding.side or "RIGHT">, startLine?, body
 11. pull_request_review_write  method: "submit_pending"  event, body
 ```
 

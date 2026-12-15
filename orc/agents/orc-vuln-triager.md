@@ -20,6 +20,7 @@ The caller adds your lanes to the audit report. The user decides what to upgrade
 ### Inputs
 
 - The advisory list: package, installed version, vulnerable range, fixed-in version, advisory id, severity, prod or dev.
+- The advisory text from the audit JSON: title, overview, vulnerable and patched ranges, URL, CWE.
 - Optional: the date the advisory was published or the alert was created.
 - Today's date, `YYYY-MM-DD`.
 - Optional: the path of a vulnerability policy page, such as `docs/agents/vuln-policy.md`.
