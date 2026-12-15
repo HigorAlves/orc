@@ -5,15 +5,16 @@ _Loaded on demand (orc:phases protocol). Do not run this phase from memory — t
 
 > **🛑 Outward write**
 >
-> Step 4 posts to GitHub. Steps 1–3 are the hard-outward gate; no flag or autopilot level skips them.
+> Step 5 posts to GitHub. Steps 1–4 are the hard-outward gate; no flag or autopilot level skips them.
 
 1. Print the preview callout, then the aligned payload in a fence.
 2. If P4 recorded a Caution, print it as a separate `⚠️ Caution` callout.
-3. Ask with `AskUserQuestion`, header `Post`, the payload as the `preview` of the first option.
-4. On "Post", send the review by the backend below and echo the returned URL.
-5. If `--dry-run`, print the payload as JSON and stop before step 4.
-6. In multi-PR mode, repeat steps 1–4 per PR with that PR's findings and event.
-7. Post a cross-repo finding (one PR's bug needs a fix in another) on both PRs, each referencing the other.
+3. If P4 recorded disagreements, list each under the payload: both reviewers, both views.
+4. Ask with `AskUserQuestion`, header `Post`, the payload as the `preview` of the first option.
+5. On "Post", send the review by the backend below and echo the returned URL.
+6. If `--dry-run`, print the payload as JSON and stop before step 5.
+7. In multi-PR mode, repeat steps 1–5 per PR with that PR's findings and event.
+8. Post a cross-repo finding (one PR's bug needs a fix in another) on both PRs, each referencing the other.
 
 Preview callout:
 
@@ -42,9 +43,9 @@ Options (`orc:gates` §3):
 Backend, GitHub MCP when `mcp__plugin_github_github__pull_request_review_write` is available:
 
 ```
-1. pull_request_review_write  method: "create"  owner, repo, pullNumber
-2. add_comment_to_pending_review per comment  subjectType: "LINE", path, line, side: "RIGHT", startLine?, body
-3. pull_request_review_write  method: "submit_pending"  event, body
+9. pull_request_review_write  method: "create"  owner, repo, pullNumber
+10. add_comment_to_pending_review per comment  subjectType: "LINE", path, line, side: "RIGHT", startLine?, body
+11. pull_request_review_write  method: "submit_pending"  event, body
 ```
 
 Backend, default:

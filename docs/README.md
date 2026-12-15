@@ -42,4 +42,4 @@ Architecture Decision Records in [adr/](adr): why PRs are never chained, why the
 
 ## For the agent
 
-`agents/` holds the tracker layer `/orc:setup` wrote for this repo (issue tracker, triage labels, domain docs) and the out-of-scope knowledge base that `/orc:triage` reads. Those files are read by orc, not by people, and follow the authoring standard.
+`agents/` holds the tracker layer `/orc:setup` wrote for this repo (issue tracker, triage labels, domain docs, and `compliance.md` when a repo declares compliance regimes) and the out-of-scope knowledge base that `/orc:triage` reads. Those files are read by orc, not by people, and follow the authoring standard.

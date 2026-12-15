@@ -111,6 +111,6 @@ Documented standards (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `CLAUDE.md`) are
 
 ## Consumers
 
-- `orc-pr-reviewer` / `orc-security-reviewer` — preload this skill (`skills:` frontmatter) and emit the schema above.
+- `orc-pr-reviewer`, `orc-security-reviewer`, `orc-verifier` and the council reviewers (`orc:code-review` references/COUNCIL.md) — preload this skill and emit the schema above.
 - `orc:inline-review` — converts findings to a posted GitHub review; owns the posting mechanics (backends, preview gate, ≤15-comment cap) and defers to this contract for schema + event rule.
 - New reviewer agents (e.g. CI or docs lenses) — preload this skill; add only their lens-specific taxonomy.
