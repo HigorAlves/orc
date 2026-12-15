@@ -39,7 +39,7 @@ export const loop: Phase[] = [
   {
     cmd: "/orc:start", name: "Start", gate: false,
     summary: "An isolated worktree and the first failing test, before any production code exists.",
-    steps: ["Create a worktree off main.", "Write the slice-1 test with orc-test-author.", "Run it and watch it fail for the right reason.", "Checkpoint, so the next session starts here."],
+    steps: ["Create a worktree off main.", "Design slice-1 scenarios, then write the failing tests.", "Run it and watch it fail for the right reason.", "Checkpoint, so the next session starts here."],
     artifact: ["$ npm test export.test.ts", "✗ exports reports as CSV", "  expected 'text/csv'", "  received undefined          red, as planned"],
   },
   {

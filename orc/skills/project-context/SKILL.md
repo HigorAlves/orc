@@ -40,7 +40,7 @@ Other sections are strong defaults. Deviate only with a stated reason in the sli
 
 ## Who reads it
 
-- Four agents preload this skill: `orc-implementer`, `orc-test-author`, `orc-code-fixer`, `orc-qa-validator`.
+- Four agents preload this skill: `orc-implementer`, `orc-test-writer`, `orc-code-fixer`, `orc-qa-validator`.
 - Each reads the file once, before discovery.
 - A missing file is the default state. Proceed silently, never gate on it.
 

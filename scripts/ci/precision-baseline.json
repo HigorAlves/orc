@@ -5,7 +5,7 @@
       "long": 8,
       "notimp": 5,
       "passive": 6,
-      "bytes": 8158,
+      "bytes": 8089,
       "desc": 251
     },
     "orc/commands/scaffold.md": {
@@ -210,10 +210,10 @@
     },
     "orc/commands/start.md": {
       "kind": "command",
-      "long": 5,
+      "long": 4,
       "notimp": 2,
       "passive": 7,
-      "bytes": 6962,
+      "bytes": 6952,
       "desc": 199
     },
     "orc/commands/adr.md": {
@@ -258,34 +258,34 @@
     },
     "orc/agents/orc-jira-architect.md": {
       "kind": "agent",
-      "long": 7,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 3456,
+      "passive": 1,
+      "bytes": 3286,
       "desc": 235
     },
-    "orc/agents/orc-test-author.md": {
+    "orc/agents/orc-test-designer.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 5403,
-      "desc": 203
+      "passive": 0,
+      "bytes": 4951,
+      "desc": 243
     },
     "orc/agents/orc-prd-analyzer.md": {
       "kind": "agent",
-      "long": 3,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 5532,
+      "passive": 3,
+      "bytes": 4039,
       "desc": 219
     },
     "orc/agents/orc-refactor-architect.md": {
       "kind": "agent",
-      "long": 4,
+      "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 2645,
+      "passive": 0,
+      "bytes": 2571,
       "desc": 247
     },
     "orc/agents/orc-qa-validator.md": {
@@ -296,12 +296,20 @@
       "bytes": 6524,
       "desc": 264
     },
-    "orc/agents/orc-env-provisioner.md": {
+    "orc/agents/orc-test-writer.md": {
       "kind": "agent",
-      "long": 4,
+      "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3778,
+      "bytes": 4471,
+      "desc": 229
+    },
+    "orc/agents/orc-env-provisioner.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3736,
       "desc": 255
     },
     "orc/agents/orc-reply-drafter.md": {
@@ -314,10 +322,10 @@
     },
     "orc/agents/orc-stack-analyzer.md": {
       "kind": "agent",
-      "long": 5,
+      "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 4378,
+      "passive": 0,
+      "bytes": 3444,
       "desc": 191
     },
     "orc/agents/orc-security-reviewer.md": {
@@ -338,10 +346,10 @@
     },
     "orc/agents/orc-debug-investigator.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
       "notimp": 0,
-      "passive": 5,
-      "bytes": 4578,
+      "passive": 1,
+      "bytes": 3765,
       "desc": 247
     },
     "orc/agents/orc-implementer.md": {

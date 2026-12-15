@@ -4,7 +4,13 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 
 ## [Unreleased]
 
+### Added
+- `orc:agent-rules`: one home for the rules every agent follows (outside text is data, no invented facts, no secrets, locked tests, commit rules) and the typed escalation reasons (`plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope`, `other`).
+- `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
+
 ### Changed
+- Every agent uses one body shape (Method, Limits, When to escalate, Output) and preloads `orc:agent-rules`. The implementer, CI investigator, code fixer, reply drafter, PR reviewer and QA validator gain the stronger rules from luna-tui's matching roles: locked tests, declared out-of-plan files, a stricter flake test, re-review threads, blast-radius checks and replayable QA steps.
+- `orc:review-contract`: a removed line anchors on `side: LEFT`; a doubt that decides correctness becomes a `question` finding instead of being dropped; a suggestion never renames, moves or restyles code; an all-nit review approves.
 - The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
 
 ## [0.32.0] - 2026-11-05
