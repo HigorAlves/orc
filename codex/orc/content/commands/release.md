@@ -10,6 +10,7 @@ allowed-tools:
   - Glob
   - Grep
   - Skill
+  - Task
   - the available user-question tool (or ask in chat)
   - Bash(git status:*)
   - Bash(git log:*)
@@ -79,6 +80,9 @@ Invoke `orc-release-management` (announce it). Following it:
 
 Save the classified list to `${ORC_STATE_DIR}/<branch>/files/release-evidence.md`.
 
+4. Unless `--tag-only`, dispatch `orc-release-writer` via `Task` with the evidence path.
+5. Give it the last tag and the next version. Keep its notes for Phase 3.
+
 ### Phase 3 — Preview + gate
 
 Render the preview with the evidence — the commit list grouped by type is what makes the bump auditable:
@@ -100,6 +104,8 @@ Other (no bump):
   <sha7> <subject>
 ```
 
+Below the commit list, show the `orc-release-writer` notes as the release-notes body. The bump and the commit list stay as computed.
+
 If `--dry-run`: stop here, mark the session `status: done` with `dry_run: true` in the checkpoint.
 
 Print the gate headline (`**⛔ Gate — release**`, per `orc-callouts`), then `the available user-question tool (or ask in chat)`:
@@ -115,7 +121,7 @@ Skip this phase entirely when `--tag-only`.
 - Repo **has** a changelog file (`CHANGELOG.md` or equivalent): prepend the new version section — grouped breaking/features/fixes with PR links, matching the file's existing style — and commit it (`chore(release): <next-version>`, per `orc-git-commit`).
 - Repo has **no** changelog file: do not create one silently. `the available user-question tool (or ask in chat)`: "Create CHANGELOG.md?" — *Create it* / *Skip — release notes only*. Only create on explicit consent.
 
-Either way, write the notes for this version to `${ORC_STATE_DIR}/<branch>/files/release-notes.md` — Phase 5 uses it.
+Either way, write the notes for this version to `${ORC_STATE_DIR}/<branch>/files/release-notes.md` — Phase 5 uses it. Use the `orc-release-writer` notes shown at the Phase 3 gate; if it returned none, use the changelog section.
 
 ### Phase 5 — Tag + publish
 

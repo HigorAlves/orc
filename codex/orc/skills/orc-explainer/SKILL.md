@@ -1,6 +1,6 @@
 ---
 name: orc-explainer
-description: "Build the narrated what-was-made walkthrough for a QA packet: script from plan + acceptance, demo pass, segments.json, animate graphics, kokoro narration, orc-explain assemble"
+description: "Build the narrated what-was-made walkthrough for a QA packet: sourced script, timeline check, demo recorder, animate graphics, kokoro voice, orc-explain assemble, critic"
 ---
 
 Read `../../RUNTIME.md` first, then `../../content/skills/explainer/SKILL.md` and follow that workflow.

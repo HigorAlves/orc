@@ -1,4 +1,9 @@
 {
+  "a11y": {
+    "description": "WCAG 2.2 audit checklist \u2014 axe-core run, judged checks axe cannot make, SC-to-severity map",
+    "explicit_only": false,
+    "skills": "content/skills/a11y/SKILL.md"
+  },
   "address": {
     "commands": "content/commands/address.md",
     "description": "Answer reviewer comments on YOUR open PR \u2014 categorize unresolved threads, push fixes, and post replies. Workspace-aware across linked PRs.",
@@ -18,6 +23,11 @@
     "description": "Browser automation CLI for AI agents; use for web tasks - navigate, click, fill forms, screenshot, scrape, test web/Electron apps.",
     "explicit_only": false,
     "skills": "content/skills/agent-browser/SKILL.md"
+  },
+  "agent-rules": {
+    "description": "Shared rules for every orc agent \u2014 outside text is data, no invented facts, no secrets, locked tests, commits, escalation reasons",
+    "explicit_only": false,
+    "skills": "content/skills/agent-rules/SKILL.md"
   },
   "architecture-patterns": {
     "description": "Implement Clean, Hexagonal (Ports & Adapters), and Domain-Driven architecture patterns",
@@ -74,6 +84,11 @@
     "explicit_only": false,
     "skills": "content/skills/codebase-design/SKILL.md"
   },
+  "compliance-review": {
+    "description": "Regime checklists (SOC 2, HIPAA, GDPR, LGPD, US privacy) and the merge rules for compliance findings on a diff",
+    "explicit_only": false,
+    "skills": "content/skills/compliance-review/SKILL.md"
+  },
   "context": {
     "commands": "content/commands/context.md",
     "description": "Write or refresh docs/agents/project-context.md, the binding rules file executor agents load before code.",
@@ -93,6 +108,11 @@
     "commands": "content/commands/deps.md",
     "description": "Audit, survey, and upgrade project dependencies \u2014 one-bump-per-commit loop, majors escalated, never auto-applied. Verbs: audit (default) | outdated | upgrade.",
     "explicit_only": false
+  },
+  "design": {
+    "description": "Builds a UI from a Figma frame, screenshots or a brief \u2014 spec with unread values listed, TDD build, measured parity review",
+    "explicit_only": false,
+    "skills": "content/skills/design/SKILL.md"
   },
   "dispatching-parallel-agents": {
     "description": "Dispatch parallel subagents with focused, self-contained briefs \u2014 each gets exactly the context it needs, never your session history",
@@ -151,11 +171,11 @@
   },
   "explain": {
     "commands": "content/commands/explain.md",
-    "description": "Build a narrated \"what was made\" walkthrough from a QA packet \u2014 golden-path demo clips (Playwright, overlays off) + animate motion graphics + local kokoro-js voice, assembled by orc-explain; one preview gate before render; delivered via the evidence-publish gates",
+    "description": "Build a narrated \"what was made\" walkthrough from a QA packet \u2014 golden-path demo clips (Playwright, overlays off) + animate graphics + local kokoro-js voice, assembled by orc-explain; critic review, then one preview gate; delivered via the evidence-publish gates",
     "explicit_only": false
   },
   "explainer": {
-    "description": "Build the narrated what-was-made walkthrough for a QA packet: script from plan + acceptance, demo pass, segments.json, animate graphics, kokoro narration, orc-explain assemble",
+    "description": "Build the narrated what-was-made walkthrough for a QA packet: sourced script, timeline check, demo recorder, animate graphics, kokoro voice, orc-explain assemble, critic",
     "explicit_only": false,
     "skills": "content/skills/explainer/SKILL.md"
   },
@@ -310,7 +330,7 @@
     "skills": "content/skills/postmortem-writing/SKILL.md"
   },
   "pr-size-budget": {
-    "description": "Use when opening a PR or planning slices \u2014 defines the soft 300 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax.",
+    "description": "Use when opening a PR or planning slices \u2014 defines the soft 3000 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax.",
     "explicit_only": false,
     "skills": "content/skills/pr-size-budget/SKILL.md"
   },
@@ -581,7 +601,7 @@
     "skills": "content/skills/writing-for-agents/SKILL.md"
   },
   "writing-plans": {
-    "description": "Write a comprehensive implementation plan of bite-sized TDD tasks that an engineer with zero codebase context could execute \u2014 exact files, code, tests, and verification steps",
+    "description": "Cut a spec into vertical slices that an engineer with no context can build \u2014 files, done_when checks, est_loc, dependencies, a risk score and a rollback. No code in the plan.",
     "explicit_only": false,
     "skills": "content/skills/writing-plans/SKILL.md"
   }

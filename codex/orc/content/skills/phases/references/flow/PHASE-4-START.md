@@ -34,7 +34,8 @@ Record any suffix overrides in `checkpoint.md` and `perRepoState[<repo>].branch`
 Then write the first failing test in whichever repo it naturally lives in (per the plan's slice-1 `repo:` tag):
 
 - **Simple first test** (single assertion, single function under test): invoke `orc-tdd` skill inline.
-- **Complex first test** (state machine, async coordination, integration boundary, multiple branches): dispatch `orc-test-author` via `Task`. The agent designs a comprehensive suite (happy path + boundary + error paths) using the project's test idioms, runs it, reports.
+- **Complex first test** (state machine, async coordination, integration boundary, multiple branches): dispatch `orc-test-designer` via `Task` with slice 1's acceptance criteria, not its steps.
+- Pass its scenarios to `orc-test-writer`. It writes the failing tests and proves each red.
 
 Test MUST fail with the right message. Commit the failing test in its target repo.
 

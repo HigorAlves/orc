@@ -1,73 +1,88 @@
 # Plan document template
 
-Disclosed from `orc-writing-plans`. Read when writing the plan file: the mandatory header and the per-task structure every task follows.
+Disclosed from `orc-writing-plans`. Read when you write `.orc/<branch>/files/plan.md`: the header, the risk rubric, the sections and the slice fields.
 
-## Plan Document Header
+## Plan document
 
-**Every plan MUST start with this header:**
+Every plan uses this shape. The plan holds no code and no pseudocode.
 
 ```markdown
-# [Feature Name] Implementation Plan
+# [Feature name] plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use the bundled orc-implementer role (dispatch per RUNTIME.md) (recommended) or orc-executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> For agentic workers: `$orc-flow` Phase 5 builds this plan with `orc-implementer`, one slice per commit, from the `slices.json` ledger. Each slice is built test-first (`orc-tdd`).
 
-**Goal:** [One sentence describing what this builds]
+**Goal:** [one sentence: what this builds]
 
-**Architecture:** [2-3 sentences about approach]
+**Approach:** [two or three sentences: where the change goes and why. No code.]
 
-**Tech Stack:** [Key technologies/libraries]
+**Risk:** [low | medium | high] — blast radius [1-3] × reversibility [1-3] × data sensitivity [1-3] = [product]
 
----
+**Rollback:** [a paragraph that a person can follow to undo the change. Say what a revert does not undo.]
+
+**Migration:** [only when the change moves data or changes a schema: how, and in what order]
+
+**Flags:** [only when the change ships behind a flag: the flag names]
+
+## Assumptions
+- [each gap that you filled with a default; the implementer and QA read this list]
+
+## Out of scope
+- [what a reader can expect that this change does not do]
+
+## Slices
+
+### Slice 1 — [title, specific enough to be a commit subject]
+- est_loc: 120
+- touchpoints: src/routes/export.ts (new), test/export.test.ts (new)
+- parallel_group: 1
+- depends_on: []
+- acceptance:
+  - POST /export returns 202 and a Location header
+- done_when:
+  - `pnpm vitest test/export.test.ts` passes, with a test that asserts the 202 and the Location header
+
+[One or two sentences: what the slice changes. No code.]
 ```
 
-## Task Structure
+In workspace mode, also add the sections from `orc-plan/P2` and a `repo:` line on each slice.
 
-````markdown
-### Task N: [Component Name]
+## Risk rubric
 
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
+Score each factor from 1 to 3. Multiply the three. The level is low up to 4, medium up to 11, high from 12.
 
-- [ ] **Step 1: Write the failing test**
+| Factor | 1 | 2 | 3 |
+|---|---|---|---|
+| Blast radius | one module and its tests | several modules, or one shared module | a subsystem, a contract that others implement, or infrastructure |
+| Reversibility | a revert restores everything | a revert plus a manual step | data or external state that a revert does not undo |
+| Data sensitivity | no user data and no secrets | internal records | credentials, payments, personal data |
 
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
+What the level changes:
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Low:** the normal rules. The rollback can be "revert the commits".
+- **Medium:** one behaviour per slice. The rollback names each manual step.
+- **High:** keep each slice small. Put a schema or data change in its own slice, before the code that reads it.
+- **High:** write `Migration` or `Flags`. If neither applies, give the reason under Assumptions.
+- A slice that changes CI, CODEOWNERS or a lockfile makes the plan high risk.
 
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
+## Rollback
 
-- [ ] **Step 3: Write minimal implementation**
+Write the steps that undo the change, in order. Then name what a revert does not undo:
 
-```python
-def function(input):
-    return expected
-```
+- rows that a migration wrote or deleted;
+- external state: a queue, a bucket, a third-party record, a webhook;
+- messages already sent: email, notifications, events that other services consumed.
 
-- [ ] **Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
-````
+If a revert undoes everything, say so in one sentence.
 
 ## Slice header fields
 
-Semantics of the per-slice annotations shown in the SKILL.md example (`touchpoints`, `parallel_group`, `depends_on`, `acceptance`):
+- **`touchpoints`**: the files that this slice owns, as paths from the repository root. Mark a file that the slice creates with `(new)`. Confirm each file with the graph (`graphify affected`) or Grep. Do not guess. These files are the file-ownership boundary of the implementer.
+- **`parallel_group`**: two slices share a group only when no `depends_on` edge connects them and their touchpoints do not overlap. Groups run in ascending order. Slices in one group can run as parallel implementer dispatches. If you have a doubt, give the slice its own group.
+- **`depends_on`**: the ids of the earlier slices that this slice needs. Name a slice only when this slice cannot be built and tested without it. It sets the group order.
+- **`acceptance`**: two to five testable criteria, each a command to run or a behaviour to observe. Never "works correctly". They are the contract of the implementer and the rubric of QA.
+- **`done_when`**: one to five lines that a check can fail. Each line names a test or a command and its expected result. Each `acceptance` line has a `done_when` line that proves it.
+- **`est_loc`**: see [LOC-BUDGET.md](LOC-BUDGET.md).
+- **`ships_as_stack`**: optional. Set `true` when the slice must ship as a stacked PR group.
+- **`repo`**: workspace mode only. The repository that owns the slice.
 
-- **`touchpoints`** — the files this slice owns. Evidence-based, never guessed: use the graph (`graphify affected`) or Grep to confirm what the slice actually touches. These become the implementer's file-ownership boundary.
-- **`parallel_group`** — two slices share a group **iff** no `depends_on` edge connects them AND their touchpoints are pairwise disjoint. Groups execute in ascending order; slices in the same group may run as parallel implementer dispatches. A slice with any doubt gets its own group — sequential is the safe default.
-- **`depends_on`** — slice IDs whose output this slice consumes. Drives group ordering.
-- **`acceptance`** — 2–5 **testable** criteria: each names a command to run or an observable behavior, never "works correctly". They are the slice's contract for the implementer and the scoring rubric for QA.
+A plan that changes only documentation has no test. Each of its `done_when` lines names what a reader checks in the files or the diff.

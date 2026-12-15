@@ -5,7 +5,7 @@ description: "Provision a fast, reproducible dev environment for QA or standalon
 
 # Environment Provisioning
 
-Stand up the app (and its backing services) so QA — or the user — can run against a real, reproducible environment. Honors the project's own setup guidelines when they exist; generates the minimum when they don't. Speed is a design goal: the second boot on a branch takes seconds, not minutes.
+Stand up the app (and its backing services) so QA — or the user — runs against a real, reproducible environment. Honors the project's setup guidelines when present; else generates the minimum. Speed is a design goal: a second boot on a branch takes seconds.
 
 **Announce at start:** "I'm using the env-provisioning skill because this task needs the app running."
 
@@ -13,7 +13,7 @@ Deep Docker knowledge (multi-stage builds, hardening, compose patterns) lives in
 
 ## Detection ladder
 
-Evaluate top-down in the **worktree** (the code under test), first hit wins. Setup guidelines (README/CONTRIBUTING "Setup"/"Getting started" sections, `Makefile`, `.env.example`) are consulted at EVERY rung — they supply env values, seed/migrate steps, ports, and the service list; they never override a higher rung's boot mechanism. Rung specifics (override mechanics, devcontainer mapping, dev-stage preference, the hybrid rationale) + inference tables: `references/detection.md`.
+Evaluate top-down in the **worktree** (the code under test), first hit wins. Setup guidelines (README/CONTRIBUTING "Setup"/"Getting started" sections, `Makefile`, `.env.example`) are consulted at EVERY rung — they supply env values, seed/migrate steps, ports, and the service list; they never override a higher rung's boot mechanism. Read each script body, not its name. Rung specifics (override mechanics, devcontainer mapping, dev stage, hybrid rationale) + inference tables: `references/detection.md`.
 
 1. **Existing compose** — `compose.yaml|compose.yml|docker-compose.yml|docker-compose.yaml` (+ overrides, `dev` profiles). Use as-is; NEVER edit it — extra needs go in an orc-owned override.
 2. **Devcontainer** — `.devcontainer/devcontainer.json` (or root variant). `dockerComposeFile` → rung 1; else wrap its image/Dockerfile in a generated compose.
