@@ -242,18 +242,18 @@
     },
     "orc/agents/orc-code-fixer.md": {
       "kind": "agent",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 2563,
+      "passive": 0,
+      "bytes": 2530,
       "desc": 176
     },
     "orc/agents/orc-ci-investigator.md": {
       "kind": "agent",
-      "long": 8,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 3652,
+      "passive": 0,
+      "bytes": 3807,
       "desc": 244
     },
     "orc/agents/orc-jira-architect.md": {
@@ -290,10 +290,10 @@
     },
     "orc/agents/orc-qa-validator.md": {
       "kind": "agent",
-      "long": 1,
+      "long": 0,
       "notimp": 0,
-      "passive": 5,
-      "bytes": 5322,
+      "passive": 0,
+      "bytes": 6524,
       "desc": 264
     },
     "orc/agents/orc-env-provisioner.md": {
@@ -306,10 +306,10 @@
     },
     "orc/agents/orc-reply-drafter.md": {
       "kind": "agent",
-      "long": 3,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 2994,
+      "passive": 0,
+      "bytes": 2979,
       "desc": 157
     },
     "orc/agents/orc-stack-analyzer.md": {
@@ -322,18 +322,18 @@
     },
     "orc/agents/orc-security-reviewer.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 5478,
+      "passive": 0,
+      "bytes": 4712,
       "desc": 246
     },
     "orc/agents/orc-pr-reviewer.md": {
       "kind": "agent",
-      "long": 8,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 4444,
+      "passive": 0,
+      "bytes": 4420,
       "desc": 191
     },
     "orc/agents/orc-debug-investigator.md": {
@@ -346,10 +346,10 @@
     },
     "orc/agents/orc-implementer.md": {
       "kind": "agent",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 5135,
+      "passive": 0,
+      "bytes": 5832,
       "desc": 256
     },
     "orc/skills/adr-writing/SKILL.md": {
