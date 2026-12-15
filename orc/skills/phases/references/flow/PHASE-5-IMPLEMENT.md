@@ -58,7 +58,33 @@ Under `full` autopilot, alert first per `orc:gates` §6. User picks → **contin
 
 An implementer that stops at `maxTurns` returns a partial result: continue it with `SendMessage` ("continue slice <N> from where you stopped") rather than restarting the slice.
 
-When the agent reports all slices complete, advance to Phase 6 (QA) automatically — no extra gate needed (you can pre-approve advance via the agent's status echo, or the umbrella's Phase 6 will gate before running QA anyway).
+When the agent reports all slices complete, run the verify step below, then advance to Phase 6 (QA) automatically — no extra gate needed.
+
+#### Verify the branch (`orc-verifier`)
+
+Runs once the ledger query is clean, before Phase 6. The fix loop is machine-verified: no gate at any policy level.
+
+1. Dispatch `orc-verifier` via `Task` with the plan path, `slices.json`, branch, worktree and base.
+2. Pass the test, lint and type-check commands, as for the implementer.
+3. Write its JSON to `${ORC_STATE_DIR}/<branch>/files/verify.json`.
+4. Write the round to the digest: `Verify: <verdict> round <n> @ <sha>`.
+5. If `verdict` is `pass`, print the verdict line and advance to Phase 6.
+6. If `verdict` is `fail` and `escalation` is null, start a fix round.
+7. In a fix round, send failing criteria and `bug`, `security`, `api-surface` findings to `orc-implementer`.
+8. Continue the same implementer with `SendMessage`; dispatch fresh only if it is gone.
+9. When the implementer reports its fix commits, dispatch `orc-verifier` again with the prior `verify.json`.
+10. After 2 fix rounds that still fail, stop the loop and escalate.
+11. If `escalation` is set, escalate at once.
+
+In workspace mode, dispatch one verifier per repo in one response, each with its `repoPath`. Save `verify-<repo>.json`.
+
+Escalation gate (header `Escalation`, asks at every policy level; under `full`, alert first per `orc:gates` §6). Print the failing criteria and blocking findings from `verify.json`, then `AskUserQuestion`:
+
+```
+A. One more fix round — send the failures back to orc-implementer
+B. Continue to QA anyway — logged in the digest as a verify override
+C. Pause flow — I'll come back to /orc:flow
+```
 
 #### Opt-out: `--pause-at-implement` (human writes the code)
 

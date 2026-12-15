@@ -52,7 +52,7 @@ Modules live in `orc:phases` (`references/plan/`). Entering a phase, Read exactl
 | PRD-shaped input | `orc:plan/PRD` | input is short and clear, or refactor-shaped |
 | Refactor-shaped input | `orc:plan/REFACTOR` | input is not refactor-shaped |
 | 1 Initialize workspace | `orc:plan/P1` | never |
-| 1b Prime code discovery | `orc:plan/DISCOVERY` | `graphify` absent (skip silently) |
+| 1b Map the code (`orc-code-mapper`) | `orc:plan/DISCOVERY` | never |
 | 2 Draft the plan | `orc:plan/P2` | never |
 | 3 Stress-test the design | `orc:plan/P3` | no `--grill` |
 | 4 Confirm, install the slice ledger | `orc:plan/P4` | never |
