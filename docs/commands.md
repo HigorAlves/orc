@@ -26,7 +26,7 @@ The full catalog: every slash command, the specialist agents behind them, the sk
 | `/orc:jira` | Manage Jira tickets via `acli`; bind/unbind a ticket to the current session |
 | `/orc:jira-breakdown` | Build a Jira Epic (micro-PRD) → Stories → concurrency-sliced Tasks from a brief or PRD |
 | `/orc:evidence` | Collect browser evidence scoped to a ticket, then upload or keep local |
-| `/orc:explain` | Narrated walkthrough video of a QA packet — Playwright demo clips + animate graphics + local kokoro voice. Graphic segments are authored: orc writes the piece metadata and brief, the session writes `src/scenes.js` per the notes in `orc/lib/explain/animate.lock` (pinned animate commit), then renders with `ORC_ANIMATE_RENDER=1`. |
+| `/orc:explain` | Narrated walkthrough video of a QA packet — Playwright demo clips (`orc-demo-recorder`) + animate graphics + local kokoro voice. Every claim cites a fact; `orc-explain check` tests the timeline, and `orc-video-critic` reviews the film before the preview gate. Graphic segments are authored: orc writes the piece metadata and brief, the session writes `src/scenes.js` per the notes in `orc/lib/explain/animate.lock` (pinned animate commit), then renders with `ORC_ANIMATE_RENDER=1`. |
 | `/orc:postmortem` | Author a blameless incident postmortem; files P0 items as tracker issues |
 | `/orc:ci` | Watch + diagnose CI after PR-open; classified failures routed to `orc-code-fixer` |
 | `/orc:incident` | Live incident triage — Sentry intake, mitigate-vs-root-cause gate, UTC timeline |
