@@ -33,7 +33,8 @@ NOTE: inputs: `qaDir`, `repoPath`, the Playwright dir (`orc-playwright detect`),
 1. If it escalates, stop and print its escalation block. Make no explainer.
 2. If a segment is in its `failed` list, drop that segment and name it in the gate.
 3. Set each clip segment's length to the recorded `seconds`. Shift the later segments.
-4. Run `orc-explain check --segments S` again until it prints `ok`.
+4. Run `orc-explain check --segments S` again until it prints `ok`. Make 3 attempts at most.
+5. After 3 attempts, stop. Show the remaining `FAIL` lines at the Explainer gate (§6).
 
 ## 4. Render
 Rendering is local work. The Explainer gate (§6) comes after the critic, before any delivery.

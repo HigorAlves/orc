@@ -43,6 +43,14 @@ set +e; err="$(bash "$cli" check --segments "$tmp/nofact.json" --report "$tmp/no
 jq '.segments[1].start = 5 | .segments[1].end = 8' "$tmp/timed.json" > "$tmp/gap.json"
 set +e; err="$(bash "$cli" check --segments "$tmp/gap.json" 2>&1)"; rc=$?; set -e
 [ "$rc" -eq 1 ] && grep -q 'gap of 1s after s01' <<< "$err" && ok || fail "check: a gap between segments must exit 1"
+jq '.segments[1].facts = [1]' "$tmp/timed.json" > "$tmp/numfact.json"
+set +e; err="$(bash "$cli" check --segments "$tmp/numfact.json" 2>&1)"; rc=$?; set -e
+[ "$rc" -eq 1 ] && grep -q 'FAIL s02 fact: fact id 1 is not a string' <<< "$err" && ok || fail "check: a non-string fact id must exit 1, not crash (rc=$rc)"
+jq '.segments[1].caption = "Input | Output {draft}"' "$tmp/timed.json" > "$tmp/literal.json"
+grep -q '^ok 2 segments' <<< "$(bash "$cli" check --segments "$tmp/literal.json")" && ok || fail "check: a literal |, { or } outside {shown|spoken} must pass"
+jq '.segments[1].caption = "{CSV|}"' "$tmp/timed.json" > "$tmp/badnote.json"
+set +e; err="$(bash "$cli" check --segments "$tmp/badnote.json" 2>&1)"; rc=$?; set -e
+[ "$rc" -eq 1 ] && grep -q 'FAIL s02 notation' <<< "$err" && ok || fail "check: {shown|} with an empty side must fail notation"
 bash "$cli" resolve --segments "$tmp/timed.json" --out "$tmp/resolved.json" >/dev/null
 jq -e '.segments[0].lines[0] == "Reports download as CSV" and .segments[1].narration == "The user clicks export."' "$tmp/resolved.json" >/dev/null && ok || fail "resolve: {shown|spoken} must show the left side and speak the right side"
 set +e; err="$(ORC_ANIMATE_ROOT=/nonexistent ORC_ANIMATE_RENDER=1 bash "$cli" graphics --segments "$tmp/good.json" --work "$tmp/nopieces" 2>&1)"; rc=$?; set -e

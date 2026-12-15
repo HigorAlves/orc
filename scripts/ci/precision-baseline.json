@@ -181,7 +181,7 @@
       "long": 10,
       "notimp": 1,
       "passive": 4,
-      "bytes": 5510,
+      "bytes": 5611,
       "desc": 160
     },
     "orc/commands/plan.md": {
@@ -229,7 +229,7 @@
       "long": 6,
       "notimp": 2,
       "passive": 3,
-      "bytes": 4526,
+      "bytes": 4611,
       "desc": 242
     },
     "orc/commands/fan-out.md": {
@@ -269,7 +269,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3807,
+      "bytes": 3817,
       "desc": 244
     },
     "orc/agents/orc-video-critic.md": {
@@ -349,7 +349,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3561,
+      "bytes": 3660,
       "desc": 214
     },
     "orc/agents/orc-design-spec-writer.md": {
@@ -405,7 +405,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 4848,
+      "bytes": 4880,
       "desc": 224
     },
     "orc/agents/orc-qa-validator.md": {
@@ -517,7 +517,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 5826,
+      "bytes": 5923,
       "desc": 256
     },
     "orc/skills/a11y/SKILL.md": {
@@ -597,7 +597,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 4,
-      "bytes": 2872,
+      "bytes": 3008,
       "desc": 266
     },
     "orc/skills/cleanup/SKILL.md": {
@@ -725,7 +725,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3631,
+      "bytes": 3654,
       "desc": 249
     },
     "orc/skills/explainer/SKILL.md": {
@@ -733,7 +733,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5713,
+      "bytes": 5826,
       "desc": 238
     },
     "orc/skills/finishing-a-development-branch/SKILL.md": {
