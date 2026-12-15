@@ -11,6 +11,7 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 ### Changed
 - Every agent uses one body shape (Method, Limits, When to escalate, Output) and preloads `orc:agent-rules`. The implementer, CI investigator, code fixer, reply drafter, PR reviewer and QA validator gain the stronger rules from luna-tui's matching roles: locked tests, declared out-of-plan files, a stricter flake test, re-review threads, blast-radius checks and replayable QA steps.
 - `orc:review-contract`: a removed line anchors on `side: LEFT`; a doubt that decides correctness becomes a `question` finding instead of being dropped; a suggestion never renames, moves or restyles code; an all-nit review approves.
+- Plans carry no code. Each slice lists its files and `done_when` lines a check can fail; the plan scores risk (blast radius, reversibility, data sensitivity) and says what a revert does not undo. `orc:writing-plans` points at `.orc/<branch>/files/plan.md` instead of the old superpowers paths. `orc:tdd` refactors only code the slice touched.
 - The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
 
 ## [0.32.0] - 2026-11-05
