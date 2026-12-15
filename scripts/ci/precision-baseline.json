@@ -368,6 +368,14 @@
       "bytes": 1460,
       "desc": 130
     },
+    "orc/skills/agent-rules/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 3256,
+      "desc": 199
+    },
     "orc/skills/architecture-patterns/SKILL.md": {
       "kind": "skill_refs",
       "long": 0,
@@ -629,7 +637,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 5,
-      "bytes": 5862,
+      "bytes": 5917,
       "desc": 184
     },
     "orc/skills/jira-cli/SKILL.md": {
@@ -818,10 +826,10 @@
     },
     "orc/skills/review-contract/SKILL.md": {
       "kind": "skill_refs",
-      "long": 4,
+      "long": 3,
       "notimp": 0,
       "passive": 1,
-      "bytes": 4537,
+      "bytes": 4941,
       "desc": 236
     },
     "orc/skills/rfc-writing/SKILL.md": {

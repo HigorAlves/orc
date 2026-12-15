@@ -37,7 +37,7 @@ _Avoid_: task, step, ticket (tickets live on the tracker)
 Everything that can be worked on now because its prerequisites are settled: the open, unblocked tickets on a wayfinder map; the questions a grilling round can ask; the slices whose `dependsOn` are all committed.
 
 **Escalation**:
-An implementer or investigator stopping with a named condition (can't go green after three attempts, ambiguous slice, new dependency, out-of-scope file) and two or three options for the user. Re-entered with `SendMessage`, never re-dispatched blind.
+An agent stopping with one **escalation reason** (`plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope`, `other`; defined in `orc:agent-rules`), the place, and two or three options for the user. Re-entered with `SendMessage`, never re-dispatched blind.
 
 **Evidence packet**:
 The artifacts in `.orc/<branch>/files/qa/` that back a "QA passed" claim: per-criterion screenshots, the stitched video, `qa-manifest.json`, console, HAR, narrated steps. No packet, no claim.
@@ -50,6 +50,9 @@ The browser automation behind `orc:browser-qa`: Playwright (primary), the agent-
 
 **Investigator / Executor**:
 The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, architects); an executor changes the tree (implementer, code-fixer, test-author, env-provisioner, QA validator). Investigators carry no Write or Edit.
+
+**Locked test**:
+A test file that exists on the default branch. An agent can add cases to it; it never deletes, renames, skips or weakens one. A conflict is a `plan_wrong` escalation.
 
 **Size budget**:
 The soft 3000 LOC per-PR limit (additions plus deletions after exclusions). Over budget means stack, abort, or open big with a `Size-budget-override:` trailer that records the reason.

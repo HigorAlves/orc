@@ -21,7 +21,7 @@ Approval phrases: approve, lgtm, looks good, no concerns, non-blocking. Case-ins
 Event rule (`orc:review-contract`):
 
 ```
-if no findings:                                   APPROVE
+if no findings or every severity == nit:          APPROVE
 elif any severity in {bug, security, api-surface}: REQUEST_CHANGES
 elif any severity == test and not --soft-tests:    REQUEST_CHANGES
 else:                                              COMMENT

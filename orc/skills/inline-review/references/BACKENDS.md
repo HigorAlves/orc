@@ -36,6 +36,8 @@ gh api repos/${OWNER}/${REPO}/pulls/${PR}/reviews \
 EOF
 ```
 
+Copy each comment's `side` from its finding (`orc:review-contract`); a removed line uses `"LEFT"`.
+
 Capture the returned review URL from `.html_url` for echoing to the user.
 
 ### Fallback: GitHub MCP (3-call protocol)
@@ -53,7 +55,7 @@ Call 2 — loop, once per finding:
     subjectType: "LINE"
     path: <path>
     line: <line>
-    side: "RIGHT"
+    side: <finding.side>   # "RIGHT", or "LEFT" for a removed line
     startLine: <start_line> | omit
     body: <body with optional suggestion block>
 
