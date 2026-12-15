@@ -20,7 +20,7 @@ The full catalog: every slash command, the specialist agents behind them, the sk
 | `/orc:fan-out` | Dispatch independent tasks in parallel sub-sessions |
 | `/orc:scaffold` | Bootstrap a new package/service with README + Diátaxis docs |
 | `/orc:resume` | Pick up an interrupted multi-phase command from its checkpoint |
-| `/orc:status` | Show all active `.orc/` workspaces |
+| `/orc:status` | Show all active `.orc/` workspaces; `--report` prints a status report from sessions, PRs and commits |
 | `/orc:adr` · `/orc:rfc` | Author an ADR / a system-design RFC |
 | `/orc:prd` · `/orc:trd` | Author a PRD / a TRD (supports `--from-jira` / `--from-prd`) |
 | `/orc:jira` | Manage Jira tickets via `acli`; bind/unbind a ticket to the current session |
@@ -47,7 +47,7 @@ Every command follows one anatomy: a one-sentence title, Arguments, Precondition
 
 ## Specialist agents (14)
 
-`orc-implementer` (writes code slice-by-slice), `orc-debug-investigator`, `orc-test-designer`, `orc-test-writer`, `orc-code-fixer`, `orc-pr-reviewer`, `orc-security-reviewer`, `orc-ci-investigator`, `orc-qa-validator`, `orc-env-provisioner`, `orc-prd-analyzer`, `orc-refactor-architect`, `orc-jira-architect`, `orc-reply-drafter`, `orc-stack-analyzer` — each a read-only investigator or a scoped executor, dispatched by the commands above. Every agent pins both a `model` (haiku for mechanical work, sonnet for senior-dev execution, opus for deep investigation) and a reasoning `effort` matched to its task shape.
+`orc-implementer` (writes code slice-by-slice), `orc-debug-investigator`, `orc-test-designer`, `orc-test-writer`, `orc-code-fixer`, `orc-pr-reviewer`, `orc-security-reviewer`, `orc-ci-investigator`, `orc-qa-validator`, `orc-env-provisioner`, `orc-prd-analyzer`, `orc-refactor-architect`, `orc-jira-architect`, `orc-reply-drafter`, `orc-stack-analyzer`, `orc-docs-keeper`, `orc-release-writer`, `orc-status-writer`, `orc-vuln-triager`, `orc-access-reviewer` (agent only: dispatch it directly or through `/orc:fan-out`) — each a read-only investigator or a scoped executor, dispatched by the commands above. Every agent pins both a `model` (haiku for mechanical work, sonnet for senior-dev execution, opus for deep investigation) and a reasoning `effort` matched to its task shape.
 
 ## Skills (88)
 

@@ -26,7 +26,7 @@ effort: high
 
 Review a pull request someone else authored. Post a real GitHub review: inline comments anchored to changed lines, one-click suggestion blocks, and an event computed from finding severities.
 
-`orc-pr-reviewer`, `orc-security-reviewer` and the council and compliance reviewers return JSON findings. This command merges them, checks verdict against severity, previews, then posts via `gh api` or the GitHub MCP.
+`orc-pr-reviewer`, `orc-security-reviewer`, `orc-docs-keeper` and the council and compliance reviewers return JSON findings. This command merges them, checks verdict against severity, previews, then posts via `gh api` or the GitHub MCP.
 
 ## Arguments
 

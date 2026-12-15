@@ -1,6 +1,6 @@
 ---
 description: Show all active and recently-completed orc workspaces from .orc/orc.json. Read-only — never modifies state. Workspace-aware.
-argument-hint: "[--all] [--branch <name>] [--repo <name>]"
+argument-hint: "[--all] [--branch <name>] [--repo <name>] [--report [<period>]]"
 model: haiku
 context: fork
 agent: Explore
@@ -10,6 +10,9 @@ allowed-tools:
   - Glob
   - Grep
   - Bash(date:*)
+  - Bash(gh pr view:*)
+  - Bash(gh pr checks:*)
+  - Bash(git log:*)
   - Bash(orc-workspace-detect:*)
 ---
 
@@ -22,6 +25,7 @@ Quick view of orc's workspace state. Useful when you've juggled multiple feature
 - `--all` — include completed and abandoned sessions (default: in-progress only).
 - `--branch <name>` — filter to a specific branch.
 - `--repo <name>` — workspace mode only: filter to one member repo (e.g. `--repo api`).
+- `--report [<period>]` — after the table, print a status report for the period (default `7 days`). See Phase 6.
 
 ## Workflow
 
@@ -96,6 +100,20 @@ End with:
 ```
 
 In workspace mode add to the same callout body: `Pass --repo <name> to /orc:resume to drill into one repo.`
+
+### Phase 6 — Report (`--report` only)
+
+This command runs in a forked context, and a fork cannot dispatch an agent. So gather and write the report here.
+
+1. Use the sessions from Phase 2, filtered to the period.
+2. Read each session's checkpoint `## Resume digest` and run `orc-state slice list --branch <b>`.
+3. For each linked PR, run `gh pr view <url> --json state,title,mergedAt,reviewDecision`.
+4. For each open linked PR, run `gh pr checks <url>`.
+5. Run `git log --since=<period> --oneline`.
+6. Print the report in the `orc-status-writer` shape: headline, Shipped, In flight, At risk, Asks.
+7. Print it before the Phase 5 resume hint.
+
+NOTE: use only these facts. Count a merged PR as shipped and an open PR as in flight. When a number is not known, leave it out. Print the report only; write no file.
 
 ## Iron rule
 
