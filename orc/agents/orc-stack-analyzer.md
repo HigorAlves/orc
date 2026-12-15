@@ -104,7 +104,7 @@ Slices are **vertical when possible** (UI + API for one feature shipped together
   ],
   "warnings": [
     "Commit `e4f5g6h` modifies one line in `ExportJob.ts` (slice 2). Cherry-picking into slice 1 will leave that line out of slice 1 and require it to be re-applied in slice 2 — proposed as-is.",
-    "Slice 2 is at 140 LOC; tight against the 300 budget if reviewers ask for additional context."
+    "Slice 2 is at 2600 LOC; tight against the 3000 budget if reviewers ask for additional context."
   ],
   "unsplittable": false
 }
@@ -116,7 +116,7 @@ If the diff genuinely cannot be split (one giant interlocked refactor), set `uns
 
 - **Never propose `git rebase -i`** in any form. Only `git checkout <ref>` + `git cherry-pick <sha>...`.
 - **Never propose dropping commits.** Every SHA in `base..HEAD` ends up somewhere.
-- **Never propose a slice over the LOC budget** (300 unless told otherwise) — split further or warn explicitly.
+- **Never propose a slice over the LOC budget** (3000 unless told otherwise) — split further or warn explicitly.
 - **Never invent commits** that don't exist on the branch.
 - **Never edit code.** You read; the orchestrator writes.
 

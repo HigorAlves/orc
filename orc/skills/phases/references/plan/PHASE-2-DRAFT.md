@@ -17,7 +17,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 The estimate is the implementer's contract, not a precise prediction.
 
 - Heuristic: `est_loc ≈ (new_files * 80) + (modified_files * 30) + boilerplate_test_lines`. Adjust for known-large files.
-- Budget: `${ORC_PR_LOC_BUDGET:-300}`; resolution order and exclusion list per `orc:pr-size-budget`.
+- Budget: `${ORC_PR_LOC_BUDGET:-3000}`; resolution order and exclusion list per `orc:pr-size-budget`.
 - `ships_as_stack: true` signals that the implementer invokes `/orc:stack-pr` at ship time.
 - In flow Phase 5, a slice whose diff exceeds `est_loc * 1.5` escalates instead of ballooning silently (`orc-implementer` escalation conditions).
 

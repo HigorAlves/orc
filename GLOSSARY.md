@@ -52,7 +52,7 @@ The browser automation behind `orc:browser-qa`: Playwright (primary), the agent-
 The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, architects); an executor changes the tree (implementer, code-fixer, test-author, env-provisioner, QA validator). Investigators carry no Write or Edit.
 
 **Size budget**:
-The soft 300 LOC per-PR limit (additions plus deletions after exclusions). Over budget means stack, abort, or open big with a `Size-budget-override:` trailer that records the reason.
+The soft 3000 LOC per-PR limit (additions plus deletions after exclusions). Over budget means stack, abort, or open big with a `Size-budget-override:` trailer that records the reason.
 
 **Train**:
 A release-sized batch of related changes landing as independent PRs, with the version bumped in the last one. A **mega-train** lands as one PR under a size-budget override.

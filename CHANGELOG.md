@@ -2,6 +2,11 @@
 
 All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tags; the CLI releases separately under plain `vX.Y.Z` tags. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each entry links the PR that landed it. The `plugin-release` workflow publishes a version's section as its GitHub Release notes when the tag is pushed.
 
+## [Unreleased]
+
+### Changed
+- The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
+
 ## [0.32.0] - 2026-11-05
 
 ### Added

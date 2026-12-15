@@ -25,7 +25,7 @@
       "type": "number",
       "title": "PR size budget (LOC)",
       "description": "Soft LOC budget per PR (additions+deletions, post-exclusion) enforced by the ship/flow/stack-pr gate",
-      "default": 300
+      "default": 3000
     },
     "protected_branches": {
       "type": "string",

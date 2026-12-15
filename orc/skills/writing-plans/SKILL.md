@@ -49,7 +49,7 @@ This structure informs the task decomposition. Each task produces self-contained
 
 ## LOC Budget Heuristic
 
-Each task produces a diff small enough to review in one sitting. Target **≤ 300 LOC per task** (additions + deletions, post-exclusion — lockfiles, generated code, snapshots, and migrations don't count). Defer to `orc:pr-size-budget` for the exclusion list and resolution order (env var, per-repo config, default).
+Each task produces a diff small enough to review in one sitting. Target **≤ `${ORC_PR_LOC_BUDGET:-3000}` LOC per task** (additions + deletions, post-exclusion — lockfiles, generated code, snapshots, and migrations don't count). Defer to `orc:pr-size-budget` for the exclusion list and resolution order (env var, per-repo config, default).
 
 Add an `est_loc: <int>` field to every task header. Read [LOC-BUDGET.md](references/LOC-BUDGET.md) for the estimate heuristic, the Graphify blast-radius refinement, the **1.5× budget** signal (split further, or mark `ships_as_stack: true`), and the budget-contract rule the implementer escalates on.
 

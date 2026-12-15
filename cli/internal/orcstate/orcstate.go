@@ -12,7 +12,7 @@ import (
 )
 
 // DefaultBudget is the plugin's default PR size budget.
-const DefaultBudget = 300
+const DefaultBudget = 3000
 
 // Options are the personalized settings written to pr-budget.json.
 type Options struct {

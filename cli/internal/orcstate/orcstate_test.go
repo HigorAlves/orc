@@ -119,3 +119,9 @@ func readJSON(t *testing.T, path string, dst any) {
 		t.Fatalf("parse %s: %v", path, err)
 	}
 }
+
+func TestDefaultBudgetIs3000(t *testing.T) {
+	if DefaultBudget != 3000 {
+		t.Errorf("DefaultBudget = %d; want 3000", DefaultBudget)
+	}
+}

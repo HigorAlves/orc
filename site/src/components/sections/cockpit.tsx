@@ -60,7 +60,7 @@ function DesktopWindow() {
           <div className="flex items-center justify-between text-[13px] font-semibold">orc cockpit <span className="font-mono text-[11px] font-normal text-muted-foreground">×</span></div>
           <div className="font-mono text-[11.5px] leading-normal text-muted-foreground"><b className="font-medium text-foreground">flow 5/9 implement</b> · slices 2/4 · guided · balanced · $1.94</div>
           <div><h6 className={`${label} mb-1.5`}>Touched</h6><Surface name="touched" alt="Files touched: ExportButton.tsx and csv.ts edited, api.ts and export.test.ts committed, types.ts read" /></div>
-          <div><h6 className={`${label} mb-1.5`}>Blast radius</h6><Surface name="radius" alt="288 of 300 lines, 6 files, 11 dependents" /></div>
+          <div><h6 className={`${label} mb-1.5`}>Blast radius</h6><Surface name="radius" alt="288 of 3000 lines, 6 files, 11 dependents" /></div>
           <div><h6 className={`${label} mb-1.5`}>Replay · slice 2</h6><Surface name="replay" alt="Replay of slice 2: an edit to src/reports/api.ts adding the export route" /></div>
           <div className="flex flex-col gap-0.5 font-mono text-[12.5px] leading-relaxed text-muted-foreground">
             {["QA", "PR", "Decisions", "Digest"].map((s) => (

@@ -19,7 +19,7 @@ Preview headline:
 ```markdown
 > **📋 Preview — stack plan**
 >
-> 3 PRs from feat/export, base = origin/main — 315 LOC total (avg 105 LOC/PR, all under 300 budget).
+> 3 PRs from feat/export, base = origin/main — 315 LOC total (avg 105 LOC/PR, all under 3000 budget).
 ```
 
 Preview payload (the stack table):
