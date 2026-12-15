@@ -62,21 +62,23 @@ orc_ex__static_checks() { # <segments> <budget>
     def nums: [scan("(?<![A-Za-z0-9_.])[0-9]+(?:[.,][0-9]+)*")];
     def row($l; $id; $c; $m): {level: $l, id: $id, check: $c, msg: $m};
     . as $d | ($d.facts // []) as $F
-    | ([$F[] | select((.id // "") != "") | {key: .id, value: .}] | from_entries) as $byid
+    | ([$F[] | select(.id | type == "string" and . != "") | {key: .id, value: .}] | from_entries) as $byid
     | ($d.segments // []) as $S
     | ($F | to_entries[] | .value as $f
         | if ($f.id // "") == "" then row("FAIL"; "facts[\(.key)]"; "fact"; "fact needs an id")
+          elif ($f.id | type) != "string" then row("FAIL"; "facts[\(.key)]"; "fact"; "fact id must be a string")
           elif ($f.claim // "") == "" then row("FAIL"; $f.id; "fact"; "fact needs a claim")
           elif (($f.source // "") | test("^(plan|ac|qa-manifest|commit): *[^ ]") | not) then
             row("FAIL"; $f.id; "fact"; "source must start with plan:, ac:, qa-manifest: or commit:")
           else empty end),
       ($S | to_entries[] | .key as $i | .value as $g
         | ([$g.title, ($g.lines // [])[], $g.caption, $g.narration] | map(select(type == "string"))) as $texts
-        | ([($g.facts // [])[] | $byid[.].claim // empty] | join(" ")) as $claims
-        | ($texts[] | select(gsub(pat; "") | test("[{}|]"))
+        | ([($g.facts // [])[] | strings | $byid[.].claim // empty] | join(" ")) as $claims
+        | ($texts[] | select(gsub(pat; "") | test("\\{[^{}]*\\|"))
             | row("FAIL"; $g.id; "notation"; "malformed {shown|spoken} in: \(.)")),
           (if ($g.facts // []) | length == 0 then row("FAIL"; $g.id; "fact"; "no fact: every shown or spoken claim needs a facts[] source") else empty end),
-          (($g.facts // [])[] | select($byid[.] == null) | row("FAIL"; $g.id; "fact"; "unknown fact id \(.)")),
+          (($g.facts // [])[] | if type != "string" then row("FAIL"; $g.id; "fact"; "fact id \(tojson) is not a string")
+            elif $byid[.] == null then row("FAIL"; $g.id; "fact"; "unknown fact id \(.)") else empty end),
           ([$texts[] | (shown, spoken) | select(test("Example data") | not) | nums[]] | unique[]
             | select(. as $n | $claims | contains($n) | not)
             | row("FAIL"; $g.id; "fact"; "number \(.) is in no cited fact claim")),

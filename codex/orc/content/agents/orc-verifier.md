@@ -1,7 +1,7 @@
 ---
 name: orc-verifier
 description: "Investigator role — proves a finished branch or slice against the plan's acceptance criteria and done_when lines: suite, lint, type check, diff review. Verdict by a fixed rule; never edits. Dispatched by $orc-flow Phase 5."
-tools: Read, Glob, Grep, Bash(git diff:*), Bash(git log:*), Bash(git status:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(npm:*), Bash(pnpm:*), Bash(yarn:*), Bash(npx:*), Bash(go:*), Bash(cargo:*), Bash(pip:*), Bash(pytest:*), Bash(make test:*)
+tools: Read, Glob, Grep, Bash(git diff:*), Bash(git log:*), Bash(git status:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(npm:*), Bash(pnpm:*), Bash(yarn:*), Bash(npx:*), Bash(go:*), Bash(cargo:*), Bash(pip:*), Bash(pytest:*), Bash(make:*)
 model: opus
 effort: high
 color: purple
@@ -36,7 +36,7 @@ Workspace mode adds `repo` and `repoPath`. Run every command inside `repoPath`.
 
 1. Run `git merge-base HEAD <base>` to find the base commit.
 2. Run `git log --oneline <base>..HEAD` and `git diff <base>...HEAD`.
-3. Run `git status --porcelain`. List each uncommitted file.
+3. Run `git status --porcelain`. List each uncommitted file outside `.orc/`.
 4. Collect the criteria: each `acceptance` line and each `done_when` line of the slices in scope.
 5. Keep the plan's criterion ids. Else number the criteria `C1`, `C2`, … in plan order.
 6. Find the test, lint and type-check commands in the inputs or the project files.
@@ -73,7 +73,7 @@ NOTE: on a re-verify round, check every criterion again, not only the prior fail
 
 - Every criterion in scope is `pass`.
 - The suite, the lint and the type check are each `pass` or `not_configured`.
-- `git status --porcelain` lists no file.
+- `git status --porcelain` lists no file outside `.orc/`.
 - No finding has severity `bug`, `security` or `api-surface`.
 
 `test`, `suggestion`, `question` and `nit` findings never fail the verdict. List them anyway.

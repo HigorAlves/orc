@@ -10,7 +10,7 @@ _Loaded on demand (orc-phases protocol). Do not run this phase from memory — t
 5. Sort by severity priority, then path, then line.
 6. Unless `--include-nits`, drop every `nit` finding.
 7. Drop any finding whose `path` is not in the diff.
-8. Drop any finding with `confidence` below 0.8.
+8. Drop any finding with `confidence` below 0.8, except a `question` finding.
 9. Scan each agent `summary` for an approval phrase.
 10. If it matches and that agent has a blocking finding, record a Caution for P6.
 11. Compute the event with the rule below.

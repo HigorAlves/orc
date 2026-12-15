@@ -50,11 +50,12 @@ JSON.stringify([...document.querySelectorAll("main *, [role=main] *, body > *")]
 
 15. Dispatch `orc-parity-reviewer` via `Task` with the inputs below.
 16. Save its JSON to `design/parity.json`, stamped with `headSha` and `generatedAt`.
-17. If it has no `bug` finding, go to step 21.
-18. If fewer than 2 fix rounds ran, dispatch `orc-ui-designer` with the `bug` findings.
-19. Capture the rows again, steps 10 to 14.
-20. Return to step 15.
-21. Run `orc-state phase set 4 --label parity`, then `orc-state digest write -`.
+17. If it has no `bug` finding, go to step 22.
+18. If 2 or more fix rounds ran, go to step 23.
+19. Dispatch `orc-ui-designer` with the `bug` findings.
+20. Capture the rows again, steps 10 to 14.
+21. Return to step 15.
+22. Run `orc-state phase set 4 --label parity`, then `orc-state digest write -`. Go to `orc-design/P5`.
 
 Inputs to the reviewer:
 
@@ -64,11 +65,11 @@ Inputs to the reviewer:
 
 ## Gate after 2 rounds
 
-22. If `bug` findings remain after 2 rounds, print `**⛔ Gate — parity**` with the open count.
-23. Ask with `the available user-question tool (or ask in chat)`, header `Parity`, the options below.
+23. Print `**⛔ Gate — parity**` with the open `bug` count.
+24. Ask with `the available user-question tool (or ask in chat)`, header `Parity`, the options below.
 
-- `Hand off with open findings (Recommended)`: its `preview` is the open findings, one line each.
-- `One more fix round`: runs steps 18 to 20 once more.
+- `Hand off with open findings (Recommended)`: its `preview` is the open findings, one line each. Then go to step 22.
+- `One more fix round`: run steps 19 to 21 once. Step 18 then returns to this gate.
 - `Stop here`: keep the commits and `parity.json`; skip the hand-off suggestions.
 
 NOTE: `question` findings go to the hand-off. The user answers them; the agents do not.

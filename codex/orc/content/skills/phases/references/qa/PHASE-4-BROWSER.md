@@ -26,7 +26,7 @@ After the protocol, audit the changed routes. This step belongs to `$orc-qa`, no
 6. Dispatch `orc-a11y-auditor` via `Task` with the inputs below.
 7. Save its JSON to `qa/a11y/a11y-report.json`.
 8. Add the `a11y` field below to `qa-manifest.json` with `jq`.
-9. Add each screenshot that the auditor names to the manifest `artifacts[]`.
+9. Add each screenshot that the auditor names to the manifest `artifacts[]`, prefixed with `a11y/`.
 10. If the auditor escalates, record `status: "not_run"` and its reason in the field.
 
 Auditor inputs: `baseUrl` of the resolved target, the routes and states, `a11yDir` (`qa/a11y/`), level `AA`, credential references.

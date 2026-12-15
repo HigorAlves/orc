@@ -27,6 +27,8 @@ Red fixer report → discard the landing answer and return the new evidence to t
 
 Quote up to 3 run-history evidence lines proving intermittency, then `the available user-question tool (or ask in chat)`: Re-run failed jobs (`gh run rerun <id> --failed`, then watch) / Re-run everything / Not convinced — treat as fixable or needs-debug / Skip.
 
+If the re-run fails, dispatch `orc-ci-investigator` again. Put `reruns: <n>` in the brief: `gh run view <id> --json attempt`, minus 1.
+
 ## `infra`
 
 No code changes to make. Surface the diagnosis path + the agent's recommendation (pin the action version, report to the platform team, wait out the outage) with its capped evidence. Offer a re-run only when the agent recommended one.
