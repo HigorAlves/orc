@@ -49,7 +49,7 @@ A named place browser QA runs against (`.orc/targets.json`): `local` boots the D
 The browser automation behind `orc:browser-qa`: Playwright (primary), the agent-browser CLI, or Claude-in-Chrome.
 
 **Investigator / Executor**:
-The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, architects); an executor changes the tree (implementer, code-fixer, test-author, env-provisioner, QA validator). Investigators carry no Write or Edit.
+The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, test designer, architects); an executor changes the tree (implementer, code-fixer, test writer, env-provisioner, QA validator). Investigators carry no Write or Edit.
 
 **Locked test**:
 A test file that exists on the default branch. An agent can add cases to it; it never deletes, renames, skips or weakens one. A conflict is a `plan_wrong` escalation.

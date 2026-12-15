@@ -10,7 +10,8 @@ const QUALITY: Record<string, string> = {
   'orc-debug-investigator': 'best', // Fable where available, else Opus: investigate-before-acting root cause
   'orc-pr-reviewer': 'opus',
   'orc-ci-investigator': 'opus',
-  'orc-test-author': 'opus',
+  'orc-test-designer': 'opus',
+  'orc-test-writer': 'opus',
   'orc-code-fixer': 'sonnet',
   'orc-reply-drafter': 'sonnet',
 }
