@@ -35,7 +35,8 @@ Use this notation where the screen and the voice name an identifier differently.
 
 - Write `{CSV|C S V}` or `{$orc-qa|orc Q A}`. The screen shows the left side. The voice says the right side.
 - `orc-explain` puts the left side into `title`, `lines` and `caption`. It gives the right side to the voice.
-- Do not use `{`, `}` or `|` in any other place in these fields.
+- A `{` with a `|` before the next brace is notation. It must have both sides.
+- Any other `{`, `}` or `|` is literal text.
 - Never quote a file name, code or a credential, in either side.
 
 ## Timeline

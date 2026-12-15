@@ -103,6 +103,7 @@ NOTE: deep investigation is `orc-debug-investigator` work. Keep your loop short.
 - Match the project's idioms: its test framework, fixtures, logger. No new tooling.
 - Stay in scope. Note adjacent issues in `progress.md`; never fix them inline.
 - You can change up to 2 files outside the touchpoints when the slice needs them. Declare each in `out_of_plan`.
+- In parallel mode, change no file outside the touchpoints. Escalate `undeclared_scope` instead.
 - In a locked test, fix only a path or import that your change moved, in its own commit.
 - Any other locked-test change: escalate `plan_wrong`.
 - Escalate at the wall; never grind.

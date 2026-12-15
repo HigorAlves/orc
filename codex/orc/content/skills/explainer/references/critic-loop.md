@@ -32,9 +32,10 @@ Each defect has a `scene` (a segment id) and an `element`. Map it to one action:
 
 Then:
 
-1. Run `orc-explain check --segments S` until it prints `ok`.
-2. Run the render steps again: narrate, graphics, assemble.
-3. Run the measured check and the sheets again, then dispatch the critic for the next round.
+1. Run `orc-explain check --segments S` until it prints `ok`. Make 3 attempts at most.
+2. After 3 attempts, stop. Show the remaining `FAIL` lines at the Explainer gate.
+3. Run the render steps again: narrate, graphics, assemble.
+4. Run the measured check and the sheets again, then dispatch the critic for the next round.
 
 ## Stop rules
 

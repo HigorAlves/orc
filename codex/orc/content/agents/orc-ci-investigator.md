@@ -21,7 +21,7 @@ The caller routes your report: `orc-code-fixer` takes the fix list, the user dec
 
 - A run reference: PR number, branch name, or run ID.
 - Optional: the head SHA or a diff summary, for drift correlation.
-- Optional: a note that the job already had one re-run.
+- Optional: `reruns: <n>`, the count of earlier re-runs of the failed run.
 
 ### Steps
 
@@ -53,7 +53,7 @@ Do all of these before you give the class `flake`:
 - Check whether the failing test reads, imports, scans or times anything that the diff changed.
 - Check whether the failure grows with the size of the change.
 - If the second or third check says yes, the diff caused it. Do not give `flake`.
-- If the job already had one re-run, do not give `flake` again. Give the verdict that the cause shows.
+- If `reruns` is 1 or more, do not give `flake` again. Give the verdict that the cause shows.
 
 A timeout alone is not proof.
 
