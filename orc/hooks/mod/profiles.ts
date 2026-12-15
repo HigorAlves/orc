@@ -24,6 +24,7 @@ const ECONOMY: Record<string, string> = {
   'orc-security-reviewer': 'sonnet',
   'orc-stack-analyzer': 'sonnet',
   'orc-env-provisioner': 'haiku',
+  'orc-verifier': 'sonnet',
 }
 
 export function parseProfile(value: unknown): Profile {

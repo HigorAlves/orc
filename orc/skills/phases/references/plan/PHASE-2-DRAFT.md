@@ -4,16 +4,18 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 # Phase 2 — Draft the plan
 
 1. Invoke `orc:writing-plans` and follow that skill exactly.
-2. Write the output to `${ORC_STATE_DIR}/<branch>/files/plan.md`.
-3. Score the risk and write the Risk line, per the risk contract below.
-4. Write the Rollback: the undo steps, and what a revert does not undo.
-5. Give every slice header an `est_loc: <int>` field, per the contract below.
-6. Give every slice `done_when` lines that a check can fail.
-7. If a slice's estimate exceeds the budget, split it further or mark it `ships_as_stack: true`.
-8. When a Graphify graph exists, sharpen `modified_files` with `graphify affected "<symbol>"` blast radius.
-9. Flag high-fan-in changes as `ships_as_stack: true` before implementation.
-10. When `targetRepos` has 2+ entries, add the workspace sections below to the plan.
-11. Update `checkpoint.md` (phase=2, last_artifact=plan.md).
+2. If `code-map.json` exists, take slice touchpoints from its `change` and `test` files.
+3. Give each touchpoint outside the map a reason in the plan.
+4. Write the output to `${ORC_STATE_DIR}/<branch>/files/plan.md`.
+5. Score the risk and write the Risk line, per the risk contract below.
+6. Write the Rollback: the undo steps, and what a revert does not undo.
+7. Give every slice header an `est_loc: <int>` field, per the contract below.
+8. Give every slice `done_when` lines that a check can fail.
+9. If a slice's estimate exceeds the budget, split it further or mark it `ships_as_stack: true`.
+10. When a Graphify graph exists, sharpen `modified_files` with `graphify affected "<symbol>"` blast radius.
+11. Flag high-fan-in changes as `ships_as_stack: true` before implementation.
+12. When `targetRepos` has 2+ entries, add the workspace sections below to the plan.
+13. Update `checkpoint.md` (phase=2, last_artifact=plan.md).
 
 NOTE: the plan holds no code and no pseudocode. Slices name files and checks; the implementer picks the code.
 

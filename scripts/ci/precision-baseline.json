@@ -189,7 +189,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3610,
+      "bytes": 3594,
       "desc": 186
     },
     "orc/commands/flow.md": {
@@ -197,7 +197,7 @@
       "long": 8,
       "notimp": 1,
       "passive": 6,
-      "bytes": 11422,
+      "bytes": 11475,
       "desc": 225
     },
     "orc/commands/wayfinder.md": {
@@ -280,6 +280,14 @@
       "bytes": 4039,
       "desc": 219
     },
+    "orc/agents/orc-code-mapper.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 2690,
+      "desc": 232
+    },
     "orc/agents/orc-refactor-architect.md": {
       "kind": "agent",
       "long": 0,
@@ -287,6 +295,14 @@
       "passive": 0,
       "bytes": 2571,
       "desc": 247
+    },
+    "orc/agents/orc-verifier.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 4848,
+      "desc": 224
     },
     "orc/agents/orc-qa-validator.md": {
       "kind": "agent",

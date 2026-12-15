@@ -66,7 +66,7 @@ Every flag records its answer as a settled decision (`orc-state decision set …
 | 2 | RFC | optional | `--rfc` absent and not flagged in triage |
 | 3 | Plan (+ slice ledger install) | yes | type=docs uses `/orc:scaffold` instead |
 | 4 | Start — worktree + failing test | for code | type=docs skips |
-| 5 | Implement — orc-implementer batches from the ledger | for code | type=docs writes docs in conversation |
+| 5 | Implement — orc-implementer batches from the ledger, then orc-verifier | for code | type=docs writes docs in conversation |
 | 6 | QA — `orc:browser-qa` for web + qa-verdict.json | yes | type=docs runs lint only |
 | 7 | Ship — `/orc:ship` logic; ship owns the size gate | yes | — |
 | 8 | Address — reviewer-comment loop | optional | no comments → exit note |
@@ -147,7 +147,7 @@ The resolved policy (flag > settled decision > env > userConfig > `manual`) sets
   3. **Jira link** (dropped when settled or the tracker layer has no Jira).
   4. **Run policy** — driver, PR mode (non-draft caveman body), size-over handling (auto-stack from slices — auto NEVER selects the size-budget override; that attestation stays human, iron rule 8), cleanup (standard plan).
 
-  On approval the contract is recorded in `decisions.json` and **Phases 4–9 run without inward gates**, stopping only for escalation-only conditions (implementer escalations, env `failed`, CI `needs-debug`/`infra`, QA `fail`/`partial`) or a criteria miss — either re-opens exactly that one decision with the evidence.
+  On approval the contract is recorded in `decisions.json` and **Phases 4–9 run without inward gates**, stopping only for escalation-only conditions (implementer escalations, verify `fail` after 2 fix rounds, env `failed`, CI `needs-debug`/`infra`, QA `fail`/`partial`) or a criteria miss — either re-opens exactly that one decision with the evidence.
 
 **Hard-outward gates ask at every level** — evidence publish to a tracker, posting PR reviews, tracker writes. `--auto` has no effect on them.
 
