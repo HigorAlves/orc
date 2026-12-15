@@ -11,6 +11,7 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - Review council for `/orc:code-review`: migration, IaC, supply-chain, privacy, patterns and second-opinion reviewers. Changed paths dispatch them; `--council` adds all six. When `docs/agents/compliance.md` declares regimes (SOC 2, HIPAA, GDPR, LGPD, US privacy), one `orc-compliance-reviewer` runs per regime. `/orc:setup` asks which regimes apply.
 - `/orc:design` builds UI from a Figma frame (when a Figma MCP server is present), screenshots or a brief: a design spec that lists every value it could not read under `missing`, a TDD build by `orc-ui-designer`, and a parity check by `orc-parity-reviewer` with at most two fix rounds.
 - `/orc:qa` runs `orc-a11y-auditor` on web changes (WCAG 2.2 checks, axe-core when installed). A WCAG A or AA failure fails QA; an audit that could not run makes QA partial.
+- `/orc:explain`: every spoken or shown claim cites a fact source, and `orc-explain check` verifies the timeline (no gap or overlap, narration fits its segment). `orc-demo-recorder` records the golden-path clips; `orc-video-critic` reviews the rendered film on nine axes and rejects when in doubt, with at most two fix rounds. The Explainer gate now approves the finished film, after the critic.
 - `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
 
 ### Changed

@@ -77,8 +77,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 2379,
-      "desc": 321
+      "bytes": 2699,
+      "desc": 320
     },
     "orc/commands/stack-pr.md": {
       "kind": "command",
@@ -264,6 +264,14 @@
       "bytes": 3807,
       "desc": 244
     },
+    "orc/agents/orc-video-critic.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3676,
+      "desc": 239
+    },
     "orc/agents/orc-jira-architect.md": {
       "kind": "agent",
       "long": 0,
@@ -327,6 +335,14 @@
       "passive": 1,
       "bytes": 3879,
       "desc": 226
+    },
+    "orc/agents/orc-demo-recorder.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3892,
+      "desc": 221
     },
     "orc/agents/orc-code-mapper.md": {
       "kind": "agent",
@@ -677,8 +693,8 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
-      "bytes": 3982,
-      "desc": 244
+      "bytes": 5713,
+      "desc": 238
     },
     "orc/skills/finishing-a-development-branch/SKILL.md": {
       "kind": "skill",
