@@ -77,7 +77,7 @@ This is the single most important UX rule. Auto-posting reviews is a trust-erodi
 2. **Max 15 inline comments per review.** Over-commenting erodes signal. If agents return > 15, surface the count and ask the user which to drop before posting.
 3. **Suggestion blocks ONLY when they meet all three rules** (length, completeness, mental compile). Don't smuggle refactors.
 4. **Preview gate is mandatory.** No flag bypasses it.
-5. **Comments are posted on lines the author actually modified in this PR.** Pre-existing bugs not touched by the diff get dropped at the agent layer (caveman-review rule); if any slip through, the orchestrator filters them by checking each `path:line` is in the diff before posting.
+5. **Comments are posted on lines the author actually modified in this PR.** Pre-existing bugs not touched by the diff get dropped at the agent layer (caveman-review rule); if any slip through, the orchestrator filters them by checking each `path:line` is in the diff before posting. A `LEFT` finding is checked against the removed lines.
 6. **No AI attribution in the review body or comments.** Same rule as everywhere else in orc — the comments speak for themselves.
 
 ## Tone

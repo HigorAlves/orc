@@ -6,7 +6,7 @@ Prompted at plugin enable time (re-run via `/plugin`); exported to hooks and lib
 
 | Setting | Default | Effect |
 |---------|---------|--------|
-| `pr_size_budget` | `300` | Soft LOC budget for the ship/flow/stack-pr size gate (per-repo `.orc/pr-budget.json` still wins). |
+| `pr_size_budget` | `3000` | Soft LOC budget for the ship/flow/stack-pr size gate (per-repo `.orc/pr-budget.json` still wins). |
 | `protected_branches` | `main,master,develop` | Branches guarded by the confirm-to-commit hook. |
 | `skip_tool_check` | `false` | Skip the SessionStart CLI dependency pre-flight. |
 | `learn_from_outcomes` | `true` | Record verified debug outcomes into the local Graphify work-memory (`graphify-out/`, git-ignored) so code discovery improves across sessions. No effect when Graphify is absent. |

@@ -52,7 +52,7 @@ Modules live in `orc:phases` (`references/plan/`). Entering a phase, Read exactl
 | PRD-shaped input | `orc:plan/PRD` | input is short and clear, or refactor-shaped |
 | Refactor-shaped input | `orc:plan/REFACTOR` | input is not refactor-shaped |
 | 1 Initialize workspace | `orc:plan/P1` | never |
-| 1b Prime code discovery | `orc:plan/DISCOVERY` | `graphify` absent (skip silently) |
+| 1b Map the code (`orc-code-mapper`) | `orc:plan/DISCOVERY` | never |
 | 2 Draft the plan | `orc:plan/P2` | never |
 | 3 Stress-test the design | `orc:plan/P3` | no `--grill` |
 | 4 Confirm, install the slice ledger | `orc:plan/P4` | never |
@@ -75,7 +75,7 @@ NOTE: the workspace prompt has the same shape as `/orc:flow` Phase 1. Iron rule:
 ## Iron rules
 
 - No silent broadcast in workspace mode: every target repo is an explicit choice.
-- Every slice carries `est_loc: <int>`; over `${ORC_PR_LOC_BUDGET:-300}`, split it or mark `ships_as_stack: true`.
+- Every slice carries `est_loc: <int>`; over `${ORC_PR_LOC_BUDGET:-3000}`, split it or mark `ships_as_stack: true`.
 - The cross-repo contract is frozen during flow Phase 5; implementers never change it unilaterally.
 - The slice ledger (`slices.json`), not the prose, is what `/orc:flow` Phase 5, `/orc:fan-out` and `orc-implementer` read.
 - The P4 plan gate is the deliverable's approval; no autopilot level skips it standalone.

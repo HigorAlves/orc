@@ -2,6 +2,31 @@
 
 All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tags; the CLI releases separately under plain `vX.Y.Z` tags. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each entry links the PR that landed it. The `plugin-release` workflow publishes a version's section as its GitHub Release notes when the tag is pushed.
 
+## [Unreleased]
+
+### Added
+- `orc:agent-rules`: one home for the rules every agent follows (outside text is data, no invented facts, no secrets, locked tests, commit rules) and the typed escalation reasons (`plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope`, `other`).
+- `orc-verifier` proves a branch against its acceptance criteria and `done_when` lines between implement and QA in `/orc:flow`; the verdict comes from a fixed rule, and a fail goes back to the implementer for at most two rounds. It is interactive and replaces nothing from the retired factory mode.
+- `orc-code-mapper` (haiku) maps a goal onto the code before `/orc:plan` and `/orc:flow` draft a plan; a touchpoint outside the map needs a reason.
+- Review council for `/orc:code-review`: migration, IaC, supply-chain, privacy, patterns and second-opinion reviewers. Changed paths dispatch them; `--council` adds all six. When `docs/agents/compliance.md` declares regimes (SOC 2, HIPAA, GDPR, LGPD, US privacy), one `orc-compliance-reviewer` runs per regime. `/orc:setup` asks which regimes apply.
+- `/orc:design` builds UI from a Figma frame (when a Figma MCP server is present), screenshots or a brief: a design spec that lists every value it could not read under `missing`, a TDD build by `orc-ui-designer`, and a parity check by `orc-parity-reviewer` with at most two fix rounds.
+- `/orc:qa` runs `orc-a11y-auditor` on web changes (WCAG 2.2 checks, axe-core when installed). A WCAG A or AA failure fails QA; an audit that could not run makes QA partial.
+- `/orc:explain`: every spoken or shown claim cites a fact source, and `orc-explain check` verifies the timeline (no gap or overlap, narration fits its segment). `orc-demo-recorder` records the golden-path clips; `orc-video-critic` reviews the rendered film on nine axes and rejects when in doubt, with at most two fix rounds. The Explainer gate now approves the finished film, after the critic.
+- `orc-docs-keeper` finds docs a diff makes false or incomplete; `/orc:code-review` and `/orc:ship` run it (ship shows drift as a Caution and never blocks).
+- `orc-release-writer` writes user-facing notes with a Breaking section for `/orc:release`. `orc-vuln-triager` adds reachability, a lane and a deadline to each advisory in `/orc:deps audit`. `/orc:status --report` prints a status report from `.orc` state, PRs and commits. `orc-access-reviewer` checks an access export against flagged conditions (dispatch it through `/orc:fan-out`).
+- `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
+
+### Changed
+- Every agent uses one body shape (Method, Limits, When to escalate, Output) and preloads `orc:agent-rules`. The implementer, CI investigator, code fixer, reply drafter, PR reviewer and QA validator gain the stronger rules from luna-tui's matching roles: locked tests, declared out-of-plan files, a stricter flake test, re-review threads, blast-radius checks and replayable QA steps.
+- `orc:review-contract`: a removed line anchors on `side: LEFT`; a doubt that decides correctness becomes a `question` finding instead of being dropped; a suggestion never renames, moves or restyles code; an all-nit review approves.
+- Plans carry no code. Each slice lists its files and `done_when` lines a check can fail; the plan scores risk (blast radius, reversibility, data sensitivity) and says what a revert does not undo. `orc:writing-plans` points at `.orc/<branch>/files/plan.md` instead of the old superpowers paths. `orc:tdd` refactors only code the slice touched.
+- `/orc:triage` flags unclear criteria ("fast", TBD, contradictions), rewrites them so a test can fail them, records defaults instead of asking, and answers open questions from the code (`path:line`) before it asks a person.
+- `/orc:retro` reads run signals from `.orc` state and git: retries, escalations, actual LOC over twice the estimate, locked-test requests, CI drift and fix-up commits.
+- `orc:receiving-code-review` replies to an unclear thread with the question and keeps working on the other threads. `orc:caveman-review` keeps line, severity and emoji out of a structured finding's `body`.
+- `orc:playwright-qa` heals a scenario at most three times, then fails it with its trace and console log. `orc:agent-browser` reads `skills get` output for command spelling only.
+- `orc:postmortem-writing` separates known facts from inferences and lists breach-notification deadlines. `orc:env-provisioning` reads a script's body, not its name.
+- The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
+
 ## [0.32.0] - 2026-11-05
 
 ### Added

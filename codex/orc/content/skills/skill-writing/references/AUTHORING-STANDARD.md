@@ -70,7 +70,7 @@ Tools live in `allowed-tools` frontmatter only; never restated in prose.
 
 **Entry size.** A command entry is at most 6 KB. Phases 2+ live in modules under `orc-phases` (`references/<command>/PHASE-<N>-<NAME>.md`) and load one at a time: "Entering phase N, Read exactly its module." Never run a phase from memory, never read ahead.
 
-**Agents** are at most 8 KB: role, inputs, workflow steps, what you do not do, output contract, iron rules, tone. Reference material an agent needs lives in a skill the agent preloads (`skills:` frontmatter) under that skill's `references/`.
+**Agents** are at most 8 KB: an identity line, then `## Method`, `## Limits`, `## When to escalate`, `## Output`, optional `## Tone` (`orc-agent-rules`, Agent body shape). Every agent preloads `agent-rules`. Reference material an agent needs lives in a skill the agent preloads (`skills:` frontmatter) under that skill's `references/`.
 
 **Skills** are at most 6 KB without a `references/` directory. Past that, disclose: the entry keeps the steps and the reference every branch needs; the rest moves behind a pointer (`orc-writing-for-agents`, Information hierarchy).
 

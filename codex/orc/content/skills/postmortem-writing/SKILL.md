@@ -8,7 +8,7 @@ when_to_use: Use after a production incident (outage, data loss, security event,
 
 > **Defer to `orc-doc-writing`** for the shared scaffolding: the doc-type map (postmortem vs PRD/TRD/RFC/ADR, and how it differs from `systematic-debugging`), the shared section outline, the publication & numbering convention, and the review gates. This skill carries only the postmortem-specific template, blameless rules, and tone. Note: postmortems are date-keyed, not monotonically numbered (see the publication note in `orc-doc-writing`).
 
-A postmortem is the artifact that turns an incident into organizational learning. The fix lands in code; the postmortem lands in the team's collective memory.
+A postmortem turns an incident into organizational learning. The fix lands in code; the postmortem lands in the team's memory.
 
 ## When to write one
 
@@ -34,26 +34,33 @@ A postmortem is **blameless**: it documents what *the system* (people + tools + 
 
 If you find yourself writing "should have", stop and reframe.
 
+## Known and inferred
+
+- Write what the facts show as plain statements.
+- Mark an inference "likely" and name the check that confirms it.
+- If the facts show no root cause, write that it is not known. Make finding it an action item.
+- Name an action item's owner only when the facts name one. Else leave the owner blank.
+
 ## Where they live
 
-`docs/postmortems/YYYY-MM-DD-<short-slug>.md`. Good for engineering-team-only postmortems; mirror to a shared doc tool (Notion, Confluence, Google Doc) when leadership, support, or non-engineering stakeholders need read access. For orc projects, default to in-repo (see the publication note in `orc-doc-writing`).
+`docs/postmortems/YYYY-MM-DD-<short-slug>.md`. Mirror to a shared doc tool (Notion, Confluence, Google Doc) when non-engineering stakeholders need read access. For orc projects, default to in-repo (publication note in `orc-doc-writing`).
 
 ## Template
 
-Read [TEMPLATE.md](references/TEMPLATE.md) when drafting (step 4): header block (severity, status, start/end, duration, impact, contributors), Summary, Timeline table with sources, What happened, Root cause(s) with why-chains, Contributing factors, What went well / poorly, Action items checklist (owner, P0–P2, tracking, done-when), Lessons.
+Read [TEMPLATE.md](references/TEMPLATE.md) when drafting (step 4): header block, Summary, sourced Timeline, What happened, Root cause(s) with why-chains, Contributing factors, What went well / poorly, Action items (owner, P0–P2, tracking, done-when), Lessons, Breach notification.
 
-## Severity definitions (project-dependent)
+## Severity definitions
 
-If the project doesn't have these defined, propose a minimal three-tier scheme during the postmortem and note that the definitions need an ADR/policy doc:
+Project-dependent. When the project has none, propose the three tiers in [TEMPLATE.md](references/TEMPLATE.md#severity-definitions).
 
-- **SEV-1** — Total outage or material customer harm (data loss, security breach). Pages everyone.
-- **SEV-2** — Partial outage or significant degradation. Pages the on-call.
-- **SEV-3** — Edge-case impact, recoverable by user, or near-miss. Doesn't page; still gets a postmortem if it's a real defect.
+## Breach notification
+
+If the incident exposed personal data, list each notification deadline and who must be told. Read [BREACH-NOTIFICATION.md](references/BREACH-NOTIFICATION.md). Give no legal conclusion.
 
 ## Process discipline
 
 1. **Write within 48 hours.** Memory fades fast and so do the relevant chat/log transcripts.
-2. **Draft alone, then circulate.** Same as RFC — opinionated draft sharpens the discussion.
+2. **Draft alone, then circulate.** As with an RFC, a draft sharpens the discussion.
 3. **Action items are the deliverable.** A postmortem with a great narrative and no action items has failed. A postmortem with three concrete action items and a sloppy narrative is succeeding.
 4. **Track action items in the same tracker as feature work.** They die in a separate "tech debt" board.
 5. **Status: Final ≠ done.** Mark "Action items in flight" while items are open. Move to Final only when all P0 items are closed (or explicitly punted with rationale).

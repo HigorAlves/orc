@@ -42,11 +42,13 @@ the posting layer computes APPROVE from the empty list.
 - **Required per finding:** `path`, `line`, `severity`, `title`, `body`, `confidence`.
 - **Optional:** `start_line` (multi-line spans: `start_line: 45, line: 47`; else `null`), `suggestion_code` (see gate below; else `null`).
 - **`path`** — repo-relative POSIX path. NOT a URL, NOT `a/`- or `b/`-prefixed. In workspace mode, still repo-relative; the orchestrator prefixes `[repo:<name>]`.
-- **`line`** — line number in the **NEW** file (post-change), computed from the diff hunk header `@@ -OLD,N +NEW,N @@` plus offset within the hunk. NOT the hunk offset.
-- **`side`** — always `"RIGHT"` (the new/changed code).
+- **`line`** — line number in the file of `side`, computed from the diff hunk header `@@ -OLD,N +NEW,N @@` plus offset within the hunk. NOT the hunk offset.
+- **`side`** — `"RIGHT"` for a new-file line; `"LEFT"` for a removed line, numbered in the old file.
+- **Anchor** — only on a line the diff changes. GitHub refuses the whole review for one bad anchor.
 - **`title`** — ≤ 80 chars, one line.
 - **`body`** — `orc:caveman-review` tone: terse, actionable, signal-only.
-- **`confidence`** — 0–1. **Drop the finding entirely if < 0.8.** A noisy review burns the author's time; false positives erode trust faster than misses.
+- **`confidence`** — 0–1. Report a finding at 0.8 or more.
+- **Doubt** — below 0.8, drop the finding. If the answer decides correctness, write a `question` finding instead.
 
 ### `suggestion_code` gate
 
@@ -55,6 +57,7 @@ Set only when ALL hold; otherwise `null` and describe in `body`:
 1. **Length** — ≤ 6 lines. Longer "fixes" are refactors disguised as fixes.
 2. **Completeness** — committing it FULLY resolves the issue.
 3. **Mental compile** — syntactically valid, references only symbols visible at that line, no imports the author must add separately.
+4. **No reshaping** — it does not rename, move or restyle code.
 
 ## Severity enum → event mapping (the iron rule)
 
@@ -70,7 +73,7 @@ ignored for the verdict:
 | `security` | Auth bypass, injection, secret leak, unsafe deserialization, SSRF, … | **Forces REQUEST_CHANGES** |
 | `api-surface` | Wrongly exposed endpoint, breaking API change, dead public path | **Forces REQUEST_CHANGES** |
 | `test` | Real test gap on the changed surface | **Forces REQUEST_CHANGES**; `--soft-tests` relaxes to COMMENT |
-| `nit` | Style/naming the linter doesn't catch | COMMENT only |
+| `nit` | Style/naming the linter doesn't catch | COMMENT; an all-nit review is APPROVE |
 | `suggestion` | Improvement opportunity, no correctness concern | COMMENT only |
 | `question` | Not sure it's a bug — asking the author | COMMENT only |
 
@@ -78,7 +81,7 @@ ignored for the verdict:
 def compute_event(findings, soft_tests=False):
     severities = {f.severity for f in findings}
     blocking = {"bug", "security", "api-surface"}
-    if not findings:
+    if not findings or severities == {"nit"}:
         return "APPROVE"
     if severities & blocking:
         return "REQUEST_CHANGES"
@@ -101,12 +104,13 @@ Documented standards (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `CLAUDE.md`) are
 ## Universal reviewer rules
 
 - **Only the diff.** Never flag pre-existing issues the change didn't touch or surface.
-- **Confidence ≥ 0.8 or drop.** Applies to every finding, every reviewer.
+- **Confidence ≥ 0.8, or a `question`.** Turn a doubt that decides correctness into a `question`; drop any other doubt.
 - **JSON-only output** from agents; the orchestrator parses it directly.
+- **Report only what this change adds or makes visible.** Read the code around a problem before you report it.
 - **Severity is by impact, not ease of fix.** A one-line-fix auth bypass is still `security`.
 
 ## Consumers
 
-- `orc-pr-reviewer` / `orc-security-reviewer` — preload this skill (`skills:` frontmatter) and emit the schema above.
+- `orc-pr-reviewer`, `orc-security-reviewer`, `orc-verifier` and the council reviewers that `orc:code-review` dispatches — preload this skill and emit the schema above.
 - `orc:inline-review` — converts findings to a posted GitHub review; owns the posting mechanics (backends, preview gate, ≤15-comment cap) and defers to this contract for schema + event rule.
 - New reviewer agents (e.g. CI or docs lenses) — preload this skill; add only their lens-specific taxonomy.

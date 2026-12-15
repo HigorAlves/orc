@@ -5,7 +5,7 @@
       "long": 8,
       "notimp": 5,
       "passive": 6,
-      "bytes": 8158,
+      "bytes": 8089,
       "desc": 251
     },
     "orc/commands/scaffold.md": {
@@ -61,7 +61,7 @@
       "long": 16,
       "notimp": 1,
       "passive": 7,
-      "bytes": 8089,
+      "bytes": 8918,
       "desc": 226
     },
     "orc/commands/qa.md": {
@@ -69,7 +69,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 4371,
+      "bytes": 4383,
       "desc": 274
     },
     "orc/commands/explain.md": {
@@ -77,15 +77,15 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 2379,
-      "desc": 321
+      "bytes": 2699,
+      "desc": 320
     },
     "orc/commands/stack-pr.md": {
       "kind": "command",
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3558,
+      "bytes": 3559,
       "desc": 210
     },
     "orc/commands/evidence.md": {
@@ -101,7 +101,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 4,
-      "bytes": 3831,
+      "bytes": 4758,
       "desc": 126
     },
     "orc/commands/ship.md": {
@@ -109,7 +109,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3227,
+      "bytes": 3229,
       "desc": 225
     },
     "orc/commands/retro.md": {
@@ -149,7 +149,7 @@
       "long": 8,
       "notimp": 0,
       "passive": 1,
-      "bytes": 5880,
+      "bytes": 6288,
       "desc": 192
     },
     "orc/commands/address.md": {
@@ -181,7 +181,7 @@
       "long": 10,
       "notimp": 1,
       "passive": 4,
-      "bytes": 4985,
+      "bytes": 5611,
       "desc": 160
     },
     "orc/commands/plan.md": {
@@ -189,7 +189,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3609,
+      "bytes": 3594,
       "desc": 186
     },
     "orc/commands/flow.md": {
@@ -197,7 +197,7 @@
       "long": 8,
       "notimp": 1,
       "passive": 6,
-      "bytes": 11388,
+      "bytes": 11475,
       "desc": 225
     },
     "orc/commands/wayfinder.md": {
@@ -210,10 +210,10 @@
     },
     "orc/commands/start.md": {
       "kind": "command",
-      "long": 5,
+      "long": 4,
       "notimp": 2,
       "passive": 7,
-      "bytes": 6962,
+      "bytes": 6952,
       "desc": 199
     },
     "orc/commands/adr.md": {
@@ -229,7 +229,7 @@
       "long": 6,
       "notimp": 2,
       "passive": 3,
-      "bytes": 4526,
+      "bytes": 4611,
       "desc": 242
     },
     "orc/commands/fan-out.md": {
@@ -237,120 +237,296 @@
       "long": 7,
       "notimp": 3,
       "passive": 4,
-      "bytes": 6551,
+      "bytes": 6666,
       "desc": 204
     },
     "orc/agents/orc-code-fixer.md": {
       "kind": "agent",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 2563,
+      "passive": 0,
+      "bytes": 2530,
       "desc": 176
+    },
+    "orc/agents/orc-docs-keeper.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3834,
+      "desc": 221
+    },
+    "orc/agents/orc-patterns-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3326,
+      "desc": 206
     },
     "orc/agents/orc-ci-investigator.md": {
       "kind": "agent",
-      "long": 8,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 3652,
+      "passive": 0,
+      "bytes": 3817,
       "desc": 244
+    },
+    "orc/agents/orc-video-critic.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3676,
+      "desc": 239
     },
     "orc/agents/orc-jira-architect.md": {
       "kind": "agent",
-      "long": 7,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 3456,
+      "passive": 1,
+      "bytes": 3286,
       "desc": 235
     },
-    "orc/agents/orc-test-author.md": {
+    "orc/agents/orc-parity-reviewer.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3557,
+      "desc": 245
+    },
+    "orc/agents/orc-a11y-auditor.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3637,
+      "desc": 225
+    },
+    "orc/agents/orc-supply-chain-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 4292,
+      "desc": 217
+    },
+    "orc/agents/orc-release-writer.md": {
+      "kind": "agent",
+      "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 5403,
-      "desc": 203
+      "bytes": 2486,
+      "desc": 209
+    },
+    "orc/agents/orc-migration-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 4050,
+      "desc": 212
+    },
+    "orc/agents/orc-test-designer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 4951,
+      "desc": 243
     },
     "orc/agents/orc-prd-analyzer.md": {
       "kind": "agent",
-      "long": 3,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 5532,
+      "passive": 3,
+      "bytes": 4039,
       "desc": 219
+    },
+    "orc/agents/orc-vuln-triager.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 3660,
+      "desc": 214
+    },
+    "orc/agents/orc-design-spec-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3879,
+      "desc": 226
+    },
+    "orc/agents/orc-demo-recorder.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3892,
+      "desc": 221
+    },
+    "orc/agents/orc-status-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 2621,
+      "desc": 217
+    },
+    "orc/agents/orc-code-mapper.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 2690,
+      "desc": 232
     },
     "orc/agents/orc-refactor-architect.md": {
       "kind": "agent",
-      "long": 4,
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 2571,
+      "desc": 247
+    },
+    "orc/agents/orc-iac-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 4248,
+      "desc": 226
+    },
+    "orc/agents/orc-verifier.md": {
+      "kind": "agent",
+      "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 2645,
-      "desc": 247
+      "bytes": 4880,
+      "desc": 224
     },
     "orc/agents/orc-qa-validator.md": {
       "kind": "agent",
-      "long": 1,
+      "long": 0,
       "notimp": 0,
-      "passive": 5,
-      "bytes": 5322,
+      "passive": 0,
+      "bytes": 6521,
       "desc": 264
+    },
+    "orc/agents/orc-test-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 4471,
+      "desc": 229
+    },
+    "orc/agents/orc-ui-designer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 4226,
+      "desc": 242
+    },
+    "orc/agents/orc-privacy-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3752,
+      "desc": 224
     },
     "orc/agents/orc-env-provisioner.md": {
       "kind": "agent",
-      "long": 4,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 3778,
+      "passive": 0,
+      "bytes": 3736,
       "desc": 255
     },
     "orc/agents/orc-reply-drafter.md": {
       "kind": "agent",
-      "long": 3,
+      "long": 0,
       "notimp": 0,
-      "passive": 4,
-      "bytes": 2994,
+      "passive": 0,
+      "bytes": 2979,
       "desc": 157
+    },
+    "orc/agents/orc-second-opinion.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 2352,
+      "desc": 214
+    },
+    "orc/agents/orc-access-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3132,
+      "desc": 209
     },
     "orc/agents/orc-stack-analyzer.md": {
       "kind": "agent",
-      "long": 5,
+      "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 4377,
+      "passive": 0,
+      "bytes": 3444,
       "desc": 191
     },
     "orc/agents/orc-security-reviewer.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 5478,
+      "passive": 0,
+      "bytes": 4712,
       "desc": 246
     },
     "orc/agents/orc-pr-reviewer.md": {
       "kind": "agent",
-      "long": 8,
+      "long": 0,
       "notimp": 0,
-      "passive": 3,
-      "bytes": 4444,
+      "passive": 0,
+      "bytes": 4420,
       "desc": 191
     },
     "orc/agents/orc-debug-investigator.md": {
       "kind": "agent",
-      "long": 6,
+      "long": 0,
       "notimp": 0,
-      "passive": 5,
-      "bytes": 4578,
+      "passive": 1,
+      "bytes": 3765,
       "desc": 247
+    },
+    "orc/agents/orc-compliance-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 1976,
+      "desc": 225
     },
     "orc/agents/orc-implementer.md": {
       "kind": "agent",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 5135,
+      "passive": 0,
+      "bytes": 5923,
       "desc": 256
+    },
+    "orc/skills/a11y/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 4052,
+      "desc": 156
     },
     "orc/skills/adr-writing/SKILL.md": {
       "kind": "skill",
@@ -365,8 +541,16 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 1460,
+      "bytes": 1458,
       "desc": 130
+    },
+    "orc/skills/agent-rules/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 3256,
+      "desc": 199
     },
     "orc/skills/architecture-patterns/SKILL.md": {
       "kind": "skill_refs",
@@ -401,11 +585,11 @@
       "desc": 175
     },
     "orc/skills/caveman-review/SKILL.md": {
-      "kind": "skill",
+      "kind": "skill_refs",
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3001,
+      "bytes": 2816,
       "desc": 199
     },
     "orc/skills/ci-routing/SKILL.md": {
@@ -413,7 +597,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 4,
-      "bytes": 2872,
+      "bytes": 3008,
       "desc": 266
     },
     "orc/skills/cleanup/SKILL.md": {
@@ -437,7 +621,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 3,
-      "bytes": 3314,
+      "bytes": 3502,
       "desc": 236
     },
     "orc/skills/codebase-design/SKILL.md": {
@@ -448,13 +632,29 @@
       "bytes": 5370,
       "desc": 282
     },
+    "orc/skills/compliance-review/SKILL.md": {
+      "kind": "skill_refs",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 2843,
+      "desc": 195
+    },
     "orc/skills/dependency-management/SKILL.md": {
       "kind": "skill_refs",
       "long": 4,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3409,
+      "bytes": 3525,
       "desc": 226
+    },
+    "orc/skills/design/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 4381,
+      "desc": 198
     },
     "orc/skills/dispatching-parallel-agents/SKILL.md": {
       "kind": "skill_refs",
@@ -501,7 +701,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 1,
-      "bytes": 6580,
+      "bytes": 6566,
       "desc": 235
     },
     "orc/skills/error-handling-patterns/SKILL.md": {
@@ -525,7 +725,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3631,
+      "bytes": 3654,
       "desc": 249
     },
     "orc/skills/explainer/SKILL.md": {
@@ -533,8 +733,8 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
-      "bytes": 3982,
-      "desc": 244
+      "bytes": 5826,
+      "desc": 238
     },
     "orc/skills/finishing-a-development-branch/SKILL.md": {
       "kind": "skill",
@@ -629,7 +829,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 5,
-      "bytes": 5862,
+      "bytes": 5917,
       "desc": 184
     },
     "orc/skills/jira-cli/SKILL.md": {
@@ -653,7 +853,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3711,
+      "bytes": 3842,
       "desc": 99
     },
     "orc/skills/mobile-ios-design/SKILL.md": {
@@ -693,7 +893,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3249,
+      "bytes": 3444,
       "desc": 191
     },
     "orc/skills/playwright-qa/SKILL.md": {
@@ -701,7 +901,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5921,
+      "bytes": 5918,
       "desc": 283
     },
     "orc/skills/postgresql-optimization/SKILL.md": {
@@ -733,8 +933,8 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5330,
-      "desc": 169
+      "bytes": 5331,
+      "desc": 170
     },
     "orc/skills/prd-writing/SKILL.md": {
       "kind": "skill_refs",
@@ -781,7 +981,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2647,
+      "bytes": 2623,
       "desc": 197
     },
     "orc/skills/release-management/SKILL.md": {
@@ -818,10 +1018,10 @@
     },
     "orc/skills/review-contract/SKILL.md": {
       "kind": "skill_refs",
-      "long": 4,
+      "long": 3,
       "notimp": 0,
       "passive": 1,
-      "bytes": 4537,
+      "bytes": 4992,
       "desc": 236
     },
     "orc/skills/rfc-writing/SKILL.md": {
@@ -908,8 +1108,8 @@
       "kind": "skill_refs",
       "long": 4,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4795,
+      "passive": 0,
+      "bytes": 4574,
       "desc": 174
     },
     "orc/skills/to-issues/SKILL.md": {
@@ -941,7 +1141,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 2,
-      "bytes": 2002,
+      "bytes": 2048,
       "desc": 280
     },
     "orc/skills/trd-writing/SKILL.md": {
@@ -981,7 +1181,7 @@
       "long": 6,
       "notimp": 0,
       "passive": 2,
-      "bytes": 4468,
+      "bytes": 4469,
       "desc": 144
     },
     "orc/skills/vercel-composition-patterns/SKILL.md": {
@@ -1050,10 +1250,10 @@
     },
     "orc/skills/writing-plans/SKILL.md": {
       "kind": "skill_refs",
-      "long": 2,
+      "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 5854,
+      "bytes": 4842,
       "desc": 261
     }
   }

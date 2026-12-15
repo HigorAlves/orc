@@ -1,6 +1,6 @@
 ---
 name: orc-writing-plans
-description: "Write a comprehensive implementation plan of bite-sized TDD tasks that an engineer with zero codebase context could execute \u2014 exact files, code, tests, and verification steps"
+description: "Cut a spec into vertical slices that an engineer with no context can build \u2014 files, done_when checks, est_loc, dependencies, a risk score and a rollback. No code in the plan."
 ---
 
 Read `../../RUNTIME.md` first, then `../../content/skills/writing-plans/SKILL.md` and follow that workflow.

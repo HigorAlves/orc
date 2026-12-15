@@ -49,6 +49,8 @@ Often there's more than one. List each.
 
 For each, do a brief "why?" chain (3–5 deep). Stop when "fix this" becomes a credible action item, not when "an engineer made a mistake."
 
+Mark an inference "likely" and name the check that confirms it. If the facts show no root cause, write "Not known" and add an action item to find it.
+
 ## Contributing factors
 
 Things that made the incident worse but weren't root causes. (Slow rollback because of stale runbook? Alert was noisy so it was muted? Backup failed silently last week?)
@@ -65,7 +67,7 @@ Honest. ("Alert fired on a metric that was a lagging indicator." "Runbook step 3
 
 Each action item gets:
 
-- **Owner:** <role or name>
+- **Owner:** <role or name — only when the facts name one; else blank>
 - **Severity:** P0 (must do this week) / P1 (this month) / P2 (this quarter)
 - **Tracking:** <issue / PR link>
 - **Done when:** <observable outcome>
@@ -86,4 +88,16 @@ What did we learn that future-us should know?
 - "The system has more coupling between A and B than we'd documented."
 
 These often spawn ADRs or doc updates downstream.
+
+## Breach notification
+
+Only when the incident exposed personal data. One row per regime, per BREACH-NOTIFICATION.md. No legal conclusion.
 ```
+
+## Severity definitions
+
+If the project has none, propose this minimal three-tier scheme during the postmortem. Note that the definitions need an ADR or a policy doc:
+
+- **SEV-1** — Total outage or material customer harm (data loss, security breach). Pages everyone.
+- **SEV-2** — Partial outage or significant degradation. Pages the on-call.
+- **SEV-3** — Edge-case impact, recoverable by user, or near-miss. Doesn't page; still gets a postmortem if it's a real defect.
