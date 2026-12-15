@@ -45,13 +45,13 @@ Three of these (`/orc:code-review`, `/orc:cleanup`, `/orc:incident`) are piloted
 
 Every command follows one anatomy: a one-sentence title, Arguments, Preconditions (the warnings for the whole run), a Phases table with Phase 0 resident, Iron rules, Output. Phases past Phase 0 are modules loaded one at a time from `orc:phases` (`references/<command>/PHASE-<N>-<NAME>.md`), so a command costs a few KB on entry and the rest only when reached. Every gate is an `AskUserQuestion` with a header chip naming its class: hard-outward gates (tracker writes, PR posts, evidence publish) always ask; soft-inward ones follow the `interaction_policy` ladder. The writing rules are in the [authoring standard](../orc/skills/skill-writing/references/AUTHORING-STANDARD.md).
 
-## Specialist agents (14)
+## Specialist agents (35)
 
-`orc-implementer` (writes code slice-by-slice), `orc-debug-investigator`, `orc-test-designer`, `orc-test-writer`, `orc-code-fixer`, `orc-pr-reviewer`, `orc-security-reviewer`, `orc-ci-investigator`, `orc-qa-validator`, `orc-env-provisioner`, `orc-prd-analyzer`, `orc-refactor-architect`, `orc-jira-architect`, `orc-reply-drafter`, `orc-stack-analyzer`, `orc-docs-keeper`, `orc-release-writer`, `orc-status-writer`, `orc-vuln-triager`, `orc-access-reviewer` (agent only: dispatch it directly or through `/orc:fan-out`) — each a read-only investigator or a scoped executor, dispatched by the commands above. Every agent pins both a `model` (haiku for mechanical work, sonnet for senior-dev execution, opus for deep investigation) and a reasoning `effort` matched to its task shape.
+`orc-implementer` (writes code slice-by-slice), `orc-debug-investigator`, `orc-test-designer`, `orc-test-writer`, `orc-code-fixer`, `orc-pr-reviewer`, `orc-security-reviewer`, `orc-ci-investigator`, `orc-qa-validator`, `orc-env-provisioner`, `orc-prd-analyzer`, `orc-refactor-architect`, `orc-jira-architect`, `orc-reply-drafter`, `orc-stack-analyzer`, `orc-verifier`, `orc-code-mapper`, `orc-migration-reviewer`, `orc-iac-reviewer`, `orc-supply-chain-reviewer`, `orc-privacy-reviewer`, `orc-patterns-reviewer`, `orc-second-opinion`, `orc-compliance-reviewer`, `orc-design-spec-writer`, `orc-ui-designer`, `orc-parity-reviewer`, `orc-a11y-auditor`, `orc-demo-recorder`, `orc-video-critic`, `orc-docs-keeper`, `orc-release-writer`, `orc-status-writer`, `orc-vuln-triager`, `orc-access-reviewer` (agent only: dispatch it directly or through `/orc:fan-out`) — each a read-only investigator or a scoped executor, dispatched by the commands above. Every agent pins both a `model` (haiku for mechanical work, sonnet for senior-dev execution, opus for deep investigation) and a reasoning `effort` matched to its task shape.
 
-## Skills (88)
+## Skills (92)
 
-Under the commands and agents sit 88 curated skills: progressively disclosed playbooks the model pulls in on demand. Each carries a `description` (what it does) and a `when_to_use` (the triggers), which is how the model routes to it; the body loads only when it fires. **Total: 88 skills.**
+Under the commands and agents sit 92 curated skills: progressively disclosed playbooks the model pulls in on demand. Each carries a `description` (what it does) and a `when_to_use` (the triggers), which is how the model routes to it; the body loads only when it fires. **Total: 92 skills.**
 
 | Family | Skills |
 |---|---|
