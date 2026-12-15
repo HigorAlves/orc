@@ -10,7 +10,8 @@ The full catalog: every slash command, the specialist agents behind them, the sk
 | `/orc:plan` | Plan a feature/refactor; writes a TDD-shaped plan to `.orc/<branch>/files/` |
 | `/orc:start` | Worktree + plan + first failing test (TDD red light) |
 | `/orc:debug` | Root-cause investigation, then fix with TDD; never papers over |
-| `/orc:qa` | Pre-PR quality gate; web changes run Playwright-first browser QA against a named target (`--target`) with a stitched step-tagged video, traces, and committed e2e specs/tests |
+| `/orc:design` | Build a screen from a Figma frame, screenshots or a brief: a spec that lists every unread value, a TDD build, then a measured parity review |
+| `/orc:qa` | Pre-PR quality gate; web changes run Playwright-first browser QA against a named target (`--target`) with a stitched step-tagged video, traces, committed e2e specs/tests, and a WCAG 2.2 audit (`orc-a11y-auditor`) |
 | `/orc:env` | Provision a containerized dev environment; `up`/`status`/`down`; reused across QA runs |
 | `/orc:code-review` | Review someone else's open PR; terse, signal-only output |
 | `/orc:address` | Answer reviewer comments on YOUR PR; parallel code-fixer + reply-drafter |

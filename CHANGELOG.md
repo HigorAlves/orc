@@ -9,6 +9,8 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - `orc-verifier` proves a branch against its acceptance criteria and `done_when` lines between implement and QA in `/orc:flow`; the verdict comes from a fixed rule, and a fail goes back to the implementer for at most two rounds. It is interactive and replaces nothing from the retired factory mode.
 - `orc-code-mapper` (haiku) maps a goal onto the code before `/orc:plan` and `/orc:flow` draft a plan; a touchpoint outside the map needs a reason.
 - Review council for `/orc:code-review`: migration, IaC, supply-chain, privacy, patterns and second-opinion reviewers. Changed paths dispatch them; `--council` adds all six. When `docs/agents/compliance.md` declares regimes (SOC 2, HIPAA, GDPR, LGPD, US privacy), one `orc-compliance-reviewer` runs per regime. `/orc:setup` asks which regimes apply.
+- `/orc:design` builds UI from a Figma frame (when a Figma MCP server is present), screenshots or a brief: a design spec that lists every value it could not read under `missing`, a TDD build by `orc-ui-designer`, and a parity check by `orc-parity-reviewer` with at most two fix rounds.
+- `/orc:qa` runs `orc-a11y-auditor` on web changes (WCAG 2.2 checks, axe-core when installed). A WCAG A or AA failure fails QA; an audit that could not run makes QA partial.
 - `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
 
 ### Changed

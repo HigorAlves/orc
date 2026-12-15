@@ -19,6 +19,8 @@ const QUALITY: Record<string, string> = {
   'orc-supply-chain-reviewer': 'opus',
   'orc-privacy-reviewer': 'opus',
   'orc-patterns-reviewer': 'opus',
+  'orc-design-spec-writer': 'opus',
+  'orc-a11y-auditor': 'opus',
 }
 
 const ECONOMY: Record<string, string> = {
@@ -32,6 +34,7 @@ const ECONOMY: Record<string, string> = {
   'orc-verifier': 'sonnet',
   'orc-second-opinion': 'sonnet',
   'orc-compliance-reviewer': 'sonnet',
+  'orc-parity-reviewer': 'sonnet',
 }
 
 export function parseProfile(value: unknown): Profile {

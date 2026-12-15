@@ -117,6 +117,7 @@ Written by whichever browser driver ran (`orc:browser-qa`), and the only machine
 - `result` enum: `pass` · `fail` · `skipped`. A `skipped` row MUST carry a non-empty `note` — un-scoreable criteria stay visible rather than silently dropping out of the verdict.
 - `evidence` paths are relative to the packet dir. Driver A names an `ac-<sliceId>-<idx>-<slug>.png`; Driver B, which cannot write binary from the session, names `qa-<branch>.gif#step-<N>` pointing at the numbered heading in `steps.md`.
 - `curated` is the publish payload — `orc:evidence-publish` takes it verbatim.
+- `a11y` (additive, `/orc:qa` only): `{ report, status, level, axe, findings, blocking, pages, reason }` from `orc-a11y-auditor`; `orc:qa/P5` turns it into one `kind: "a11y"` check.
 
 ## Settled decisions: `.orc/<sessionId>/files/decisions.json`
 
