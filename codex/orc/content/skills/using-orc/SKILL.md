@@ -32,7 +32,7 @@ Use the bundled skill instructions — never `Read` a skill file. Every skill's 
 5. **No AI attribution** — never reference Claude/AI/automation, and never add `Co-Authored-By` trailers, in code, commits, or PRs. The PreToolUse hook blocks it.
 6. **No multi-phase work without `.orc/` state** — register and checkpoint via `orc-state` after every phase (schema + rules: `orc-state-protocol`), so `$orc-resume` survives interruption.
 7. **No silent broadcast in workspace mode** — when the SessionStart banner says `workspace[…]`, repo-touching commands need an explicit `--repos` / `--repo` / `--all-repos` / `--this-repo` or a confirming `the available user-question tool (or ask in chat)`. → `orc-workspace-mode`
-8. **No PR over the size budget without a recorded choice** — default **300 LOC** (additions+deletions, post-exclusion); over budget → stack / open-big with a `Size-budget-override:` trailer / abort. → `orc-pr-size-budget`. A web change → browser QA with `.orc/<branch>/files/qa/` artifacts, no exceptions. → `orc-qa` (drives `orc-agent-browser`)
+8. **No PR over the size budget without a recorded choice** — default **3000 LOC** (additions+deletions, post-exclusion); over budget → stack / open-big with a `Size-budget-override:` trailer / abort. → `orc-pr-size-budget`. A web change → browser QA with `.orc/<branch>/files/qa/` artifacts, no exceptions. → `orc-qa` (drives `orc-agent-browser`)
 
 ## Gate taxonomy (interaction policy)
 

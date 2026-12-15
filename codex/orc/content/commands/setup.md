@@ -30,6 +30,7 @@ Scaffold the per-repo configuration that orc's tracker-aware surfaces assume:
 - **Issue tracker** — where issues live and how to create/query them → `docs/agents/issue-tracker.md`
 - **Triage labels** — the label vocabulary for the triage state machine → `docs/agents/triage-labels.md`
 - **Domain docs** — where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them (per `orc-domain-modeling`) → `docs/agents/domain.md`
+- **Compliance regimes** — optional; the regimes `$orc-code-review` checks each PR against → `docs/agents/compliance.md`
 
 These files are read by `orc-to-issues`, `orc-to-prd`, `$orc-triage`, `$orc-wayfinder`, and the Jira adapters (`orc-jira-cli`, `orc-evidence-publish`) — the tracker choice recorded here decides whether they call `gh`, `acli`, or write local markdown.
 
@@ -70,6 +71,8 @@ The GitHub template carries a "PRs as a request surface" flag defaulted **off** 
 
 **Section C — Domain docs.** Default to **single-context** — one `GLOSSARY.md` + `docs/adr/` at the repo root — and write it **without asking**; this fits almost every repo. Only when Phase 1 found monorepo signals, ask single- vs multi-context (`GLOSSARY-MAP.md` pointing at per-context `GLOSSARY.md` files, per `orc-domain-modeling`).
 
+**Section D — Compliance regimes.** Skip on an update run when `docs/agents/compliance.md` exists; show it instead. Otherwise ask one `the available user-question tool (or ask in chat)` call, header `Compliance`, with two `multiSelect` questions (`orc-gates` §4). Security and health: **None (Recommended)**, SOC 2, HIPAA. Privacy law: **None (Recommended)**, GDPR, LGPD, US privacy. None on both means no compliance file. For each regime picked, ask for optional notes in the same call's notes field: control page paths or links.
+
 ### Phase 3 — Preview and confirm
 
 Print `**📋 Preview — tracker layer**` (per `orc-callouts`) followed by drafts of:
@@ -78,12 +81,13 @@ Print `**📋 Preview — tracker layer**` (per `orc-callouts`) followed by draf
 2. `docs/agents/triage-labels.md`
 3. `docs/agents/domain.md`
 4. The `## Agent skills` block for `AGENTS.md` / `AGENTS.md`
+5. `docs/agents/compliance.md`, when Section D picked a regime
 
 Then `the available user-question tool (or ask in chat)`: **Write them** / **Edit first — tell me what to change** / **Cancel**.
 
 ### Phase 4 — Write
 
-1. Write the three `docs/agents/*.md` files.
+1. Write the three `docs/agents/*.md` files, and `compliance.md` when Section D picked a regime.
 2. Pick the memory file: edit `AGENTS.md` if it exists, else `AGENTS.md` if it exists; if **neither** exists, ask which to create — never pick silently, and never create one when the other is already there. If an `## Agent skills` block already exists, update it in place rather than appending a duplicate; don't touch surrounding sections. The block:
 
    ```markdown
@@ -107,7 +111,7 @@ Then `the available user-question tool (or ask in chat)`: **Write them** / **Edi
 
 ## Seed templates
 
-The seed templates live in `orc-tracker-config` (`references/templates/{GITHUB,JIRA,LOCAL,TRIAGE-LABELS,DOMAIN}.md`) — read ONLY the chosen tracker's template plus the labels/domain seeds, fill the bracketed slots, trim sections that don't apply. For "Other" trackers, write `docs/agents/issue-tracker.md` from scratch out of the user's description, keeping the same headings. Every other command reads the written layer through `orc-tracker-config`'s protocol — never re-implement the detection or the missing-config gate here.
+The seed templates live in `orc-tracker-config` (`references/templates/{GITHUB,JIRA,LOCAL,TRIAGE-LABELS,DOMAIN,COMPLIANCE}.md`) — read ONLY the chosen tracker's template plus the labels/domain seeds, fill the bracketed slots, trim sections that don't apply. For "Other" trackers, write `docs/agents/issue-tracker.md` from scratch out of the user's description, keeping the same headings. Every other command reads the written layer through `orc-tracker-config`'s protocol — never re-implement the detection or the missing-config gate here.
 
 ## Iron rules
 
@@ -118,6 +122,7 @@ The seed templates live in `orc-tracker-config` (`references/templates/{GITHUB,J
 ## Output
 
 - `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `docs/agents/domain.md`
+- `docs/agents/compliance.md`, only when the user picked a compliance regime
 - An `## Agent skills` block in `AGENTS.md` or `AGENTS.md`
 - Missing triage labels created on the tracker, when the user approved the preview
 - No `.orc/` session state — this is run-once repo configuration with nothing to resume; the written files ARE the durable state.

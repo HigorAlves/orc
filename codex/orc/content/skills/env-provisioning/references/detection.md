@@ -56,6 +56,8 @@ Sources, in trust order:
 3. **Makefile** — targets named `dev`, `up`, `start`, `db`, `services`: read their recipes for the same signals.
 4. **package.json scripts** (or equivalent) — `dev` script is the host-mode app command; `engines.node` / `.nvmrc` pins the node image for `--containerize-app`.
 
+NOTE: read the script body, not its name. Pick the start or test command from what the body runs. `"test": "vitest"` starts a watcher; the one-shot test command is `vitest run`. A `dev` script that only builds, or that chains a watcher with a migration, is not the app command as named: use the command in its body that serves the app.
+
 ## App port / URL resolution
 
 Priority: explicit `--web <url>` from caller > compose `ports:` on the app service > devcontainer `forwardPorts` > framework default (next/vite: 3000/5173, rails: 3000, django: 8000, spring: 8080) > `PORT` in `.env.example`. Resulting `appUrl` is always recorded in state and probed before any ready claim.

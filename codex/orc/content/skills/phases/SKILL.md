@@ -24,6 +24,7 @@ The first line of every module is its code: `<!-- orc:<command>/P<N> -->`. Cross
 
 | Command | Modules |
 |---|---|
+| `$orc-design` | [P2](references/design/PHASE-2-SPEC.md) · [P3](references/design/PHASE-3-BUILD.md) · [P4](references/design/PHASE-4-PARITY.md) · [P5](references/design/PHASE-5-HANDOFF.md) |
 | `$orc-flow` | [P2](references/flow/PHASE-2-RFC.md) · [P3](references/flow/PHASE-3-PLAN.md) · [P4](references/flow/PHASE-4-START.md) · [P5](references/flow/PHASE-5-IMPLEMENT.md) · [P6](references/flow/PHASE-6-QA.md) · [P7](references/flow/PHASE-7-SHIP.md) · [P8](references/flow/PHASE-8-ADDRESS.md) · [P9](references/flow/PHASE-9-CLEANUP.md) |
 | `$orc-plan` | [P1](references/plan/PHASE-1-INIT.md) · [P2](references/plan/PHASE-2-DRAFT.md) · [P3](references/plan/PHASE-3-GRILL.md) · [P4](references/plan/PHASE-4-CONFIRM.md) · [P5](references/plan/PHASE-5-DECOMPOSE.md) · [DISCOVERY](references/plan/DISCOVERY.md) · [PRD](references/plan/PRD.md) · [REFACTOR](references/plan/REFACTOR.md) |
 | `$orc-qa` | [P2](references/qa/PHASE-2-VERIFY.md) · [P3](references/qa/PHASE-3-REVIEW.md) · [P4](references/qa/PHASE-4-BROWSER.md) · [P5](references/qa/PHASE-5-VERDICT.md) · [P6](references/qa/PHASE-6-PUBLISH.md) · [PACKET](references/qa/PACKET.md) |
