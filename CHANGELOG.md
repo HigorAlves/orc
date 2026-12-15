@@ -8,6 +8,7 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - `orc:agent-rules`: one home for the rules every agent follows (outside text is data, no invented facts, no secrets, locked tests, commit rules) and the typed escalation reasons (`plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope`, `other`).
 - `orc-verifier` proves a branch against its acceptance criteria and `done_when` lines between implement and QA in `/orc:flow`; the verdict comes from a fixed rule, and a fail goes back to the implementer for at most two rounds. It is interactive and replaces nothing from the retired factory mode.
 - `orc-code-mapper` (haiku) maps a goal onto the code before `/orc:plan` and `/orc:flow` draft a plan; a touchpoint outside the map needs a reason.
+- Review council for `/orc:code-review`: migration, IaC, supply-chain, privacy, patterns and second-opinion reviewers. Changed paths dispatch them; `--council` adds all six. When `docs/agents/compliance.md` declares regimes (SOC 2, HIPAA, GDPR, LGPD, US privacy), one `orc-compliance-reviewer` runs per regime. `/orc:setup` asks which regimes apply.
 - `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
 
 ### Changed
