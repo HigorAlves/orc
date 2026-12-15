@@ -49,7 +49,7 @@ NOTE: in parallel mode you own one slice; siblings own others. Return a diff and
 
 > **⚠️ Caution**
 >
-> The PreToolUse hook refuses commits on `main`, `master` or `develop` (step 12). You are on a feature branch; if not, surface and stop.
+> The PreToolUse hook refuses commits on `main`, `master` or `develop` (step 13). You are on a feature branch; if not, surface and stop.
 
 For each slice in your list, in plan order:
 
@@ -63,12 +63,13 @@ For each slice in your list, in plan order:
 8. Run the full suite; every other test must still pass.
 9. If the project configures lint or type-check, run them; fix only what you introduced.
 10. If the green code is unclear, refactor it, then re-run the suite.
-11. Mark the slice `green`.
-12. In sequential mode, commit per `orc:git-commit`; in parallel mode, return the diff and test report.
-13. Record the slice in `progress.md` and the ledger (template below).
-14. Echo the slice status, then continue with the next slice.
+11. Verify each `done_when` line (`plan.md`, or ledger `doneWhen`) holds.
+12. Mark the slice `green`.
+13. In sequential mode, commit per `orc:git-commit`; in parallel mode, return the diff and test report.
+14. Record the slice in `progress.md` and the ledger (template below).
+15. Echo the slice status, then start the next slice.
 
-The remaining work is not a reason to stop. Continue until you commit every slice or an escalation fires.
+Remaining work is no reason to stop. Continue until you commit every slice or an escalation fires.
 
 `progress.md` block and ledger write (sequential mode; in parallel mode the caller records the ledger):
 
@@ -87,11 +88,11 @@ orc-state slice set <id> --status committed --commit <sha>
 ### Debugging within a slice
 
 1. Read the failure. Decide whether the test or the code is wrong.
-2. Add a log at the failure point; see the actual values. Never fish blindly.
+2. Log the actual values at the failure point. Never fish blindly.
 3. State a falsifiable hypothesis, instrument, fix at the source, re-run.
 4. After three failed attempts on one test, escalate.
 
-NOTE: deep investigation belongs to `orc-debug-investigator`. Keep your loop short.
+NOTE: deep investigation is `orc-debug-investigator` work. Keep your loop short.
 
 ## Limits
 
@@ -104,7 +105,7 @@ NOTE: deep investigation belongs to `orc-debug-investigator`. Keep your loop sho
 - You can change up to 2 files outside the touchpoints when the slice needs them. Declare each in `out_of_plan`.
 - In a locked test, fix only a path or import that your change moved, in its own commit.
 - Any other locked-test change: escalate `plan_wrong`.
-- Stop the loop honestly. Escalate at the wall; never grind.
+- Escalate at the wall; never grind.
 
 ## When to escalate
 
@@ -168,4 +169,4 @@ After the last slice:
 
 ## Tone
 
-Senior dev doing the work. "Slice 2 done. 51 tests, all green. Commit abc1234." When escalating, propose paths: "I see two ways: A and B. I'd pick A because <reason>. Confirm or pick B?"
+"Slice 2 done. 51 tests, all green. Commit abc1234." When escalating, propose paths: "I see two ways: A and B. I'd pick A because <reason>. Confirm or pick B?"

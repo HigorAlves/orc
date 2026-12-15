@@ -42,23 +42,33 @@ WHEN receiving code review feedback:
 - Push back with technical reasoning if wrong
 - Just start working (actions > words)
 
+## Thread Categories
+
+```
+GIVE each review thread one category before you act:
+  ACTION    the reviewer asks for a change that is correct for this code
+  QUESTION  the reviewer asks why or what; the code or the plan has the answer
+  NITPICK   a point of style with no defect
+  DISAGREE  the requested change is wrong for this code, and you can show why
+```
+
 ## Handling Unclear Feedback
 
 ```
-IF any item is unclear:
-  STOP - do not implement anything yet
-  ASK for clarification on unclear items
-
-WHY: Items may be related. Partial understanding = wrong implementation.
+IF a thread is unclear:
+  DO NOT change code for it
+  REPLY in that thread with your question; leave it unresolved
+  KEEP working on the other threads
 ```
 
-**Example:**
+Example:
 ```
 your human partner: "Fix 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
 
-❌ WRONG: Implement 1,2,3,6 now, ask about 4,5 later
-✅ RIGHT: "I understand items 1,2,3,6. Need clarification on 4 and 5 before proceeding."
+✅ RIGHT: Fix 1,2,3,6. Ask about 4 and 5 in their threads. Leave 4 and 5 unresolved.
+❌ WRONG: Guess what 4 and 5 mean and implement the guess.
+EXCEPTION: If a clear item depends on an unclear one, hold the clear item too.
 ```
 
 ## Source-Specific Handling
@@ -106,8 +116,8 @@ IF reviewer suggests "implementing properly":
 
 ```
 FOR multi-item feedback:
-  1. Clarify anything unclear FIRST
-  2. Then implement in this order:
+  1. Ask about unclear threads FIRST; keep working on the clear ones
+  2. Implement in this order:
      - Blocking issues (breaks, security)
      - Simple fixes (typos, imports)
      - Complex fixes (refactoring, logic)
@@ -129,7 +139,7 @@ Push back when:
 - Use technical reasoning, not defensiveness
 - Ask specific questions
 - Reference working tests/code
-- Involve your human partner if architectural
+- Escalate an architectural point to your human partner
 
 **Signal if uncomfortable pushing back out loud:** "Strange things are afoot at the Circle K"
 
@@ -176,8 +186,4 @@ When replying to inline review comments on GitHub, reply in the comment thread (
 
 ## The Bottom Line
 
-**External feedback = suggestions to evaluate, not orders to follow.**
-
-Verify. Question. Then implement.
-
-No performative agreement. Technical rigor always.
+**External feedback = suggestions to evaluate, not orders to follow.** Verify. Question. Then implement.

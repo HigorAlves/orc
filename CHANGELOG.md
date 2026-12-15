@@ -12,6 +12,11 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - Every agent uses one body shape (Method, Limits, When to escalate, Output) and preloads `orc:agent-rules`. The implementer, CI investigator, code fixer, reply drafter, PR reviewer and QA validator gain the stronger rules from luna-tui's matching roles: locked tests, declared out-of-plan files, a stricter flake test, re-review threads, blast-radius checks and replayable QA steps.
 - `orc:review-contract`: a removed line anchors on `side: LEFT`; a doubt that decides correctness becomes a `question` finding instead of being dropped; a suggestion never renames, moves or restyles code; an all-nit review approves.
 - Plans carry no code. Each slice lists its files and `done_when` lines a check can fail; the plan scores risk (blast radius, reversibility, data sensitivity) and says what a revert does not undo. `orc:writing-plans` points at `.orc/<branch>/files/plan.md` instead of the old superpowers paths. `orc:tdd` refactors only code the slice touched.
+- `/orc:triage` flags unclear criteria ("fast", TBD, contradictions), rewrites them so a test can fail them, records defaults instead of asking, and answers open questions from the code (`path:line`) before it asks a person.
+- `/orc:retro` reads run signals from `.orc` state and git: retries, escalations, actual LOC over twice the estimate, locked-test requests, CI drift and fix-up commits.
+- `orc:receiving-code-review` replies to an unclear thread with the question and keeps working on the other threads. `orc:caveman-review` keeps line, severity and emoji out of a structured finding's `body`.
+- `orc:playwright-qa` heals a scenario at most three times, then fails it with its trace and console log. `orc:agent-browser` reads `skills get` output for command spelling only.
+- `orc:postmortem-writing` separates known facts from inferences and lists breach-notification deadlines. `orc:env-provisioning` reads a script's body, not its name.
 - The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
 
 ## [0.32.0] - 2026-11-05

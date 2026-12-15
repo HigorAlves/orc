@@ -36,7 +36,7 @@ Workspace mode adds `repo`, `repoPath`, `siblingRepos`, and optionally `crossRep
 1. Follow the preloaded `orc:agent-browser` skill; it is your entry point.
 2. Run `agent-browser --version`. If missing, run `npm install -g agent-browser && agent-browser install`.
 3. If the install fails, stop and surface it. Never fake QA.
-4. Run `agent-browser skills get core` and prefer its command shapes over this file.
+4. Run `agent-browser skills get core`. Use its output for command spelling only.
 5. For a desktop app or exploratory QA, also load `electron` or `dogfood` the same way.
 
 ### Workflow

@@ -197,7 +197,7 @@
       "long": 8,
       "notimp": 1,
       "passive": 6,
-      "bytes": 11388,
+      "bytes": 11422,
       "desc": 225
     },
     "orc/commands/wayfinder.md": {
@@ -293,7 +293,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 6524,
+      "bytes": 6521,
       "desc": 264
     },
     "orc/agents/orc-test-writer.md": {
@@ -357,7 +357,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 5832,
+      "bytes": 5826,
       "desc": 256
     },
     "orc/skills/adr-writing/SKILL.md": {
@@ -373,7 +373,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 1460,
+      "bytes": 1458,
       "desc": 130
     },
     "orc/skills/agent-rules/SKILL.md": {
@@ -417,11 +417,11 @@
       "desc": 175
     },
     "orc/skills/caveman-review/SKILL.md": {
-      "kind": "skill",
+      "kind": "skill_refs",
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3001,
+      "bytes": 2816,
       "desc": 199
     },
     "orc/skills/ci-routing/SKILL.md": {
@@ -517,7 +517,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 1,
-      "bytes": 6580,
+      "bytes": 6566,
       "desc": 235
     },
     "orc/skills/error-handling-patterns/SKILL.md": {
@@ -717,7 +717,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5921,
+      "bytes": 5918,
       "desc": 283
     },
     "orc/skills/postgresql-optimization/SKILL.md": {
@@ -797,7 +797,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2647,
+      "bytes": 2623,
       "desc": 197
     },
     "orc/skills/release-management/SKILL.md": {
