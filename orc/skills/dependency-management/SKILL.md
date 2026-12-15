@@ -35,6 +35,8 @@ Report findings ranked **critical → high → moderate → low**, never alphabe
 - **No fix yet** — report it; suggest mitigations (overrides/constraints per references) only with user sign-off.
 - **Dev-only vs production** — call out the dependency class; production trumps dev at equal severity.
 
+To triage reachability, lane and deadline per advisory, dispatch `orc-vuln-triager` (`/orc:deps` audit does this).
+
 ## Outdated
 
 Survey with the ecosystem's outdated command. Report as a table: package, current, wanted (in-range), latest, and the bump class (patch/minor/major). Recommend a batch of safe bumps (patch + minor) — but the batch is still **applied one bump at a time** via the upgrade loop.

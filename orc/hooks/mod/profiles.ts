@@ -22,6 +22,11 @@ const QUALITY: Record<string, string> = {
   'orc-design-spec-writer': 'opus',
   'orc-a11y-auditor': 'opus',
   'orc-video-critic': 'sonnet',
+  'orc-docs-keeper': 'sonnet',
+  'orc-release-writer': 'sonnet',
+  'orc-status-writer': 'sonnet',
+  'orc-vuln-triager': 'sonnet',
+  'orc-access-reviewer': 'opus',
 }
 
 const ECONOMY: Record<string, string> = {
@@ -37,6 +42,7 @@ const ECONOMY: Record<string, string> = {
   'orc-compliance-reviewer': 'sonnet',
   'orc-parity-reviewer': 'sonnet',
   'orc-demo-recorder': 'haiku',
+  'orc-access-reviewer': 'haiku',
 }
 
 export function parseProfile(value: unknown): Profile {

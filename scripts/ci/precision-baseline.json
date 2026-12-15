@@ -101,7 +101,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 4,
-      "bytes": 3831,
+      "bytes": 4758,
       "desc": 126
     },
     "orc/commands/ship.md": {
@@ -149,7 +149,7 @@
       "long": 8,
       "notimp": 0,
       "passive": 1,
-      "bytes": 5880,
+      "bytes": 6288,
       "desc": 192
     },
     "orc/commands/address.md": {
@@ -181,7 +181,7 @@
       "long": 10,
       "notimp": 1,
       "passive": 4,
-      "bytes": 4985,
+      "bytes": 5510,
       "desc": 160
     },
     "orc/commands/plan.md": {
@@ -237,7 +237,7 @@
       "long": 7,
       "notimp": 3,
       "passive": 4,
-      "bytes": 6551,
+      "bytes": 6666,
       "desc": 204
     },
     "orc/agents/orc-code-fixer.md": {
@@ -247,6 +247,14 @@
       "passive": 0,
       "bytes": 2530,
       "desc": 176
+    },
+    "orc/agents/orc-docs-keeper.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 3834,
+      "desc": 221
     },
     "orc/agents/orc-patterns-reviewer.md": {
       "kind": "agent",
@@ -304,6 +312,14 @@
       "bytes": 4292,
       "desc": 217
     },
+    "orc/agents/orc-release-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 2486,
+      "desc": 209
+    },
     "orc/agents/orc-migration-reviewer.md": {
       "kind": "agent",
       "long": 0,
@@ -328,6 +344,14 @@
       "bytes": 4039,
       "desc": 219
     },
+    "orc/agents/orc-vuln-triager.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 3561,
+      "desc": 214
+    },
     "orc/agents/orc-design-spec-writer.md": {
       "kind": "agent",
       "long": 0,
@@ -343,6 +367,14 @@
       "passive": 0,
       "bytes": 3892,
       "desc": 221
+    },
+    "orc/agents/orc-status-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 2621,
+      "desc": 217
     },
     "orc/agents/orc-code-mapper.md": {
       "kind": "agent",
@@ -431,6 +463,14 @@
       "passive": 0,
       "bytes": 2352,
       "desc": 214
+    },
+    "orc/agents/orc-access-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3132,
+      "desc": 209
     },
     "orc/agents/orc-stack-analyzer.md": {
       "kind": "agent",
@@ -581,7 +621,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 3,
-      "bytes": 3483,
+      "bytes": 3502,
       "desc": 236
     },
     "orc/skills/codebase-design/SKILL.md": {
@@ -605,7 +645,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3409,
+      "bytes": 3525,
       "desc": 226
     },
     "orc/skills/design/SKILL.md": {

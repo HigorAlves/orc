@@ -12,6 +12,8 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - `/orc:design` builds UI from a Figma frame (when a Figma MCP server is present), screenshots or a brief: a design spec that lists every value it could not read under `missing`, a TDD build by `orc-ui-designer`, and a parity check by `orc-parity-reviewer` with at most two fix rounds.
 - `/orc:qa` runs `orc-a11y-auditor` on web changes (WCAG 2.2 checks, axe-core when installed). A WCAG A or AA failure fails QA; an audit that could not run makes QA partial.
 - `/orc:explain`: every spoken or shown claim cites a fact source, and `orc-explain check` verifies the timeline (no gap or overlap, narration fits its segment). `orc-demo-recorder` records the golden-path clips; `orc-video-critic` reviews the rendered film on nine axes and rejects when in doubt, with at most two fix rounds. The Explainer gate now approves the finished film, after the critic.
+- `orc-docs-keeper` finds docs a diff makes false or incomplete; `/orc:code-review` and `/orc:ship` run it (ship shows drift as a Caution and never blocks).
+- `orc-release-writer` writes user-facing notes with a Breaking section for `/orc:release`. `orc-vuln-triager` adds reachability, a lane and a deadline to each advisory in `/orc:deps audit`. `/orc:status --report` prints a status report from `.orc` state, PRs and commits. `orc-access-reviewer` checks an access export against flagged conditions (dispatch it through `/orc:fan-out`).
 - `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria without reading the plan steps; the writer proves each test red for the right reason before it hands back.
 
 ### Changed

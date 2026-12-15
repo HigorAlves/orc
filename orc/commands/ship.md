@@ -7,6 +7,7 @@ allowed-tools:
   - Glob
   - Grep
   - Skill
+  - Task
   - AskUserQuestion
   - Bash(git:*)
   - Bash(gh pr create:*)
