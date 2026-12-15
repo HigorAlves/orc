@@ -69,7 +69,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 4371,
+      "bytes": 4383,
       "desc": 274
     },
     "orc/commands/explain.md": {
@@ -272,6 +272,22 @@
       "bytes": 3286,
       "desc": 235
     },
+    "orc/agents/orc-parity-reviewer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3557,
+      "desc": 245
+    },
+    "orc/agents/orc-a11y-auditor.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3637,
+      "desc": 225
+    },
     "orc/agents/orc-supply-chain-reviewer.md": {
       "kind": "agent",
       "long": 0,
@@ -303,6 +319,14 @@
       "passive": 3,
       "bytes": 4039,
       "desc": 219
+    },
+    "orc/agents/orc-design-spec-writer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 3879,
+      "desc": 226
     },
     "orc/agents/orc-code-mapper.md": {
       "kind": "agent",
@@ -351,6 +375,14 @@
       "passive": 2,
       "bytes": 4471,
       "desc": 229
+    },
+    "orc/agents/orc-ui-designer.md": {
+      "kind": "agent",
+      "long": 0,
+      "notimp": 0,
+      "passive": 0,
+      "bytes": 4226,
+      "desc": 242
     },
     "orc/agents/orc-privacy-reviewer.md": {
       "kind": "agent",
@@ -431,6 +463,14 @@
       "passive": 0,
       "bytes": 5826,
       "desc": 256
+    },
+    "orc/skills/a11y/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 1,
+      "bytes": 4052,
+      "desc": 156
     },
     "orc/skills/adr-writing/SKILL.md": {
       "kind": "skill",
@@ -551,6 +591,14 @@
       "passive": 0,
       "bytes": 3409,
       "desc": 226
+    },
+    "orc/skills/design/SKILL.md": {
+      "kind": "skill",
+      "long": 0,
+      "notimp": 0,
+      "passive": 2,
+      "bytes": 4381,
+      "desc": 198
     },
     "orc/skills/dispatching-parallel-agents/SKILL.md": {
       "kind": "skill_refs",
@@ -749,7 +797,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3711,
+      "bytes": 3842,
       "desc": 99
     },
     "orc/skills/mobile-ios-design/SKILL.md": {
@@ -789,7 +837,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3249,
+      "bytes": 3444,
       "desc": 191
     },
     "orc/skills/playwright-qa/SKILL.md": {
@@ -917,7 +965,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 1,
-      "bytes": 5000,
+      "bytes": 4992,
       "desc": 236
     },
     "orc/skills/rfc-writing/SKILL.md": {
