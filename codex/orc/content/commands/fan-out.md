@@ -61,7 +61,11 @@ Create `${ORC_STATE_DIR}/<branch>/files/fan-out/` with one subdir per task. In w
 For each task, pick the right agent:
 
 - **Plan-slice-shaped tasks** (the task is a vertical slice from a plan, with file ownership and a failing test) — dispatch `orc-implementer` with a 1-slice list and `mode: parallel`. The implementer returns a diff + test report rather than committing directly; phase 5 below merges and commits them in plan order. This is the right choice when fan-out tasks were derived from an `$orc-plan --issues` decomposition.
-- **Other tasks** (research, doc updates, exploratory investigation, anything not a plan slice) — dispatch `general-purpose` (or a more specific orc agent if one fits, e.g. `orc-debug-investigator` for a paralleled bug-investigation, `orc-pr-reviewer` for paralleled review of multiple PRs, `orc-access-reviewer` for one access export per org or system, `orc-status-writer` for one status report per repo).
+- **Other tasks** (research, doc updates, exploratory investigation, anything not a plan slice): dispatch `general-purpose`, or a better-fit orc agent, for example:
+  - `orc-debug-investigator` for a parallel bug investigation
+  - `orc-pr-reviewer` for a parallel review of multiple PRs
+  - `orc-access-reviewer` for one access export per org or system
+  - `orc-status-writer` for one status report per repo
 
 Each `Task` dispatch gets:
 - The task description (or slice ID for implementer)

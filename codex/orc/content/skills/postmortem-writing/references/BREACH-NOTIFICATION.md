@@ -2,7 +2,7 @@
 
 Disclosed from `orc-postmortem-writing`. Read it when an incident exposed personal data.
 
-List each notification deadline and who must be told. State the deadlines and the clocks as they are given. Give no legal conclusion. The person and their counsel decide.
+List each notification deadline and who to tell. State the deadlines and the clocks as written. Give no legal conclusion. The person and their counsel decide.
 
 ## Regimes
 
@@ -17,7 +17,7 @@ NOTE: some state deadlines are shorter than the clock shown. Vermont's prelimina
 
 ## Processor first
 
-The company can process the data for a customer: as a GDPR processor, an LGPD operador or a HIPAA business associate (164.410). Then the company tells the customer first.
+The company can be a customer's GDPR processor, LGPD operador or HIPAA business associate (164.410). Then the company tells the customer first.
 
 ## Section in the postmortem
 

@@ -25,7 +25,7 @@ Write one reply per thread. Never fold two threads into one reply: each reply go
 
 ### Reply by category
 
-**`ACTION`** (the reviewer asked for a change; the change exists)
+**`ACTION`** (the reviewer asked for a change, and the change exists)
 > Done — <one phrase about what you changed>. <commit-sha-short>
 
 Example: `Done — extracted the validation into its own helper. abc1234`
@@ -40,9 +40,9 @@ If you fixed it: `Fixed in <commit-sha-short>.`
 If you didn't: `Going to leave this — <one line of why>. Happy to change if you feel strongly.`
 
 **`DISAGREE`** (you think the suggestion is wrong)
-> <Acknowledge the concern in one sentence.> <Explain in 1–2 sentences why the current approach holds, with evidence: a test, a constraint, a benchmark or a doc link.> <Offer to discuss.>
+> <Acknowledge the concern in one sentence.> <Explain in 1–2 sentences why the current approach holds. Cite a test, a constraint, a benchmark or a doc link.> <Offer to discuss.>
 
-Be polite. Disagreement is fine; condescension is not. Never use "actually" or "with respect."
+Be polite. Disagreement is fine. Condescension is not. Never use "actually" or "with respect."
 
 ### GitHub markdown
 

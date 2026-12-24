@@ -60,7 +60,7 @@ Read time of a graphic: `max(1.5, 1 + 0.3 × words on screen)` seconds.
 
 ## Measured checks
 
-After the render, `orc-explain check` with `--work`, `--qa-dir` and `--video` measures the film. The critic reads this report; a measured FAIL is a fact.
+After the render, `orc-explain check` with `--work`, `--qa-dir` and `--video` measures the film. The critic reads this report. A measured FAIL is a fact.
 
 | Check | Level | Rule |
 |---|---|---|

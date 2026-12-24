@@ -100,4 +100,4 @@ If the project has none, propose this minimal three-tier scheme during the postm
 
 - **SEV-1** — Total outage or material customer harm (data loss, security breach). Pages everyone.
 - **SEV-2** — Partial outage or significant degradation. Pages the on-call.
-- **SEV-3** — Edge-case impact, recoverable by user, or near-miss. Doesn't page; still gets a postmortem if it's a real defect.
+- **SEV-3** — Edge-case impact, recoverable by user, or near-miss. Doesn't page. It still gets a postmortem if it's a real defect.

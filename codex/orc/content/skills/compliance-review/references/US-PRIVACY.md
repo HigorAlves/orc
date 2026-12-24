@@ -1,6 +1,6 @@
 # US privacy — state privacy law
 
-Review one diff for US state privacy law only: the CCPA as amended by the CPRA, and the acts of other states. The diff touches personal information of US residents.
+Review one diff for US state privacy law only: the CCPA, as amended by the CPRA, and other state acts. The diff touches personal information of US residents.
 
 Set `regime` to `"us_privacy"`. Write `clause` as in "CCPA Cal. Civ. Code 1798.135" or "Colorado CPA, universal opt-out".
 
@@ -16,12 +16,12 @@ Set `regime` to `"us_privacy"`. Write `clause` as in "CCPA Cal. Civ. Code 1798.1
   - 1798.135: opt-out links, and honoring the Global Privacy Control (GPC) signal.
   - 1798.150: a private right of action for a breach of nonencrypted and nonredacted personal information (1798.150(a)(1)).
 - **The acts of other states**:
-  - the Virginia VCDPA, the Colorado CPA (with its universal opt-out mechanism) and the Connecticut CTDPA;
+  - the Virginia VCDPA, the Colorado CPA (with its universal opt-out mechanism) and the Connecticut CTDPA.
   - the Utah UCPA, the Texas TDPSA, the Oregon act, and the others in force.
 - Most of these laws share these duties:
-  - opt-out of the sale of personal data, of targeted advertising and of profiling;
-  - opt-in consent to process sensitive data, in most states other than California;
-  - data protection assessments for targeted advertising, sale, profiling and sensitive data;
+  - opt-out of the sale of personal data, of targeted advertising and of profiling.
+  - opt-in consent to process sensitive data, in most states other than California.
+  - data protection assessments for targeted advertising, sale, profiling and sensitive data.
   - special rules for the data of children and, in some states, of teens.
 - The Utah UCPA has no profiling opt-out and no assessments. It uses opt-out, not opt-in, for sensitive data.
 

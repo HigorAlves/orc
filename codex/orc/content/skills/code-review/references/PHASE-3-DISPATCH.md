@@ -41,4 +41,4 @@ Inputs for every agent:
 
 NOTE: `orc-docs-keeper` runs on haiku, so it runs on every code diff, not only on public-surface paths. A docs-only or tests-only diff cannot drift docs. Its findings merge in orc-code-review/P4 like any other reviewer's.
 
-NOTE: brief discipline per `orc-dispatching-parallel-agents`: pass content by path, never inline the diff. Every agent returns strict JSON per `orc-review-contract` (`summary`, `findings[]`). The security paths stay as they are; the council path rules add reviewers, never remove one.
+NOTE: brief discipline per `orc-dispatching-parallel-agents`: pass content by path, never inline the diff. Every agent returns strict JSON per `orc-review-contract` (`summary`, `findings[]`). The security paths stay as they are. The council path rules add reviewers, never remove one.

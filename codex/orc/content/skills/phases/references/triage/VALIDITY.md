@@ -3,7 +3,7 @@ _Loaded on demand via orc-phases. Do not run this phase from memory — this fil
 
 # Validity check
 
-Five questions decide whether a report deserves work: is it real (steps 1–3), a duplicate (4), already done (5–6), in scope (7), detailed enough (8–11)? Step 12 adds a severity. `orc-triage/P2` and `orc-triage/P4` run every step.
+Five questions decide whether a report deserves work. Is it real (steps 1–3), a duplicate (4) or already done (5–6)? Is it in scope (7) and detailed enough (8–11)? Step 12 adds a severity. `orc-triage/P2` and `orc-triage/P4` run every step.
 
 > **⚠️ Caution**
 >

@@ -9,7 +9,7 @@ The brief is the contract an AFK agent works from; the original body and discuss
 
 - Durable over precise — the item can sit for weeks while the codebase moves. Describe interfaces, types and behavioral contracts; never file paths or line numbers.
 - Behavioral, not procedural — what the system must do, not how to implement it; the agent explores fresh.
-- Testable acceptance criteria — rewrite each reporter criterion so a test can fail it ("running `x` returns `y`", not "works correctly"). Add the criteria the change needs.
+- Testable acceptance criteria — rewrite each reporter criterion so a test can fail it. Example: "running `x` returns `y`", not "works correctly". Add the criteria the change needs.
 - Stated defaults — list each default from `orc-triage/VALIDITY` with its reason, so the maintainer can overturn it.
 - Constraints apart — an implementation that the reporter names ("use Postgres") is a constraint, not a criterion.
 - Explicit scope boundaries — name what must NOT change, so the agent does not gold-plate.

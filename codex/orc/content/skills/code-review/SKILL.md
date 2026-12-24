@@ -37,7 +37,7 @@ Review a pull request someone else authored. Post a real GitHub review: inline c
 - `--soft-tests` — `test` findings become COMMENT instead of REQUEST_CHANGES.
 - `--dry-run` — run through the preview, print the payload as JSON, post nothing.
 - `--include-nits` — keep `nit` findings (default: drop them). Never changes the event.
-- `--council` — add all six council reviewers; path rules add some of them without it. See `references/COUNCIL.md`.
+- `--council` — add all six council reviewers. Path rules add some of them without it. See `references/COUNCIL.md`.
 - `--audit` — repo-wide security audit, no PR. See the Audit module.
 
 ## Preconditions

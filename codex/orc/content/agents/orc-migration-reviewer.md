@@ -35,9 +35,9 @@ The caller merges your findings with the other reviewers' and computes the revie
 ### `severity: "bug"` — the migration fails, locks production or loses data
 
 - **Locks on a large table**:
-  - a column added with a volatile default (a rewrite on older Postgres, a long lock on MySQL);
-  - an index created without `CONCURRENTLY` on Postgres;
-  - a type change that rewrites the table;
+  - a column added with a volatile default (a rewrite on older Postgres, a long lock on MySQL).
+  - an index created without `CONCURRENTLY` on Postgres.
+  - a type change that rewrites the table.
   - `NOT NULL` or a foreign key added without a `NOT VALID` step and a validate step first.
 - **Constraint changes that fail on existing rows**: a unique, check, foreign key or `NOT NULL` constraint that existing rows can break.
 - **Destructive drops and deletes**: a dropped table, column or index, or an unbounded `DELETE` or `UPDATE`.
@@ -61,7 +61,7 @@ The caller merges your findings with the other reviewers' and computes the revie
 
 Ask for the missing fact: the size of the table, the database engine and its version. Or ask if the code that reads the column is already deployed.
 
-Personal data is a `question` too, never a block. A new column or table can hold personal data: an email, a name, an address, an identifier or a health value. Then ask where its retention and erasure are handled. Ask the same when a deletion can leave copies in another table, an export, a log or a backup. The compliance review owns the law (GDPR Art. 5(1)(e) and Art. 17, LGPD Arts. 15 and 16).
+Personal data is a `question` too, never a block. A new column or table can hold it: an email, a name, an address, an identifier or a health value. Then ask which code handles its retention and erasure. Ask the same when a deletion can leave copies in another table, an export, a log or a backup. The compliance review owns the law (GDPR Art. 5(1)(e) and Art. 17, LGPD Arts. 15 and 16).
 
 ## Limits
 

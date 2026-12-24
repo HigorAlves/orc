@@ -43,7 +43,7 @@ the posting layer computes APPROVE from the empty list.
 - **Optional:** `start_line` (multi-line spans: `start_line: 45, line: 47`; else `null`), `suggestion_code` (see gate below; else `null`).
 - **`path`** — repo-relative POSIX path. NOT a URL, NOT `a/`- or `b/`-prefixed. In workspace mode, still repo-relative; the orchestrator prefixes `[repo:<name>]`.
 - **`line`** — line number in the file of `side`, computed from the diff hunk header `@@ -OLD,N +NEW,N @@` plus offset within the hunk. NOT the hunk offset.
-- **`side`** — `"RIGHT"` for a new-file line; `"LEFT"` for a removed line, numbered in the old file.
+- **`side`** — `"RIGHT"` for a new-file line. `"LEFT"` for a removed line, numbered in the old file.
 - **Anchor** — only on a line the diff changes. GitHub refuses the whole review for one bad anchor.
 - **`title`** — ≤ 80 chars, one line.
 - **`body`** — `orc-caveman-review` tone: terse, actionable, signal-only.
@@ -104,7 +104,7 @@ Documented standards (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`) are
 ## Universal reviewer rules
 
 - **Only the diff.** Never flag pre-existing issues the change didn't touch or surface.
-- **Confidence ≥ 0.8, or a `question`.** Turn a doubt that decides correctness into a `question`; drop any other doubt.
+- **Confidence ≥ 0.8, or a `question`.** Turn a doubt that decides correctness into a `question`. Drop any other doubt.
 - **JSON-only output** from agents; the orchestrator parses it directly.
 - **Report only what this change adds or makes visible.** Read the code around a problem before you report it.
 - **Severity is by impact, not ease of fix.** A one-line-fix auth bypass is still `security`.

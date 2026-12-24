@@ -56,7 +56,7 @@ Sources, in trust order:
 3. **Makefile** — targets named `dev`, `up`, `start`, `db`, `services`: read their recipes for the same signals.
 4. **package.json scripts** (or equivalent) — `dev` script is the host-mode app command; `engines.node` / `.nvmrc` pins the node image for `--containerize-app`.
 
-NOTE: read the script body, not its name. Pick the start or test command from what the body runs. `"test": "vitest"` starts a watcher; the one-shot test command is `vitest run`. A `dev` script that only builds, or that chains a watcher with a migration, is not the app command as named: use the command in its body that serves the app.
+NOTE: read the script body, not its name. Pick the start or test command from what the body runs. `"test": "vitest"` starts a watcher. The one-shot test command is `vitest run`. If a `dev` script only builds, or chains a watcher with a migration, it is not the app command. Use the command in its body that serves the app.
 
 ## App port / URL resolution
 

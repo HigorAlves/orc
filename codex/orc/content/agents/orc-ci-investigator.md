@@ -13,7 +13,7 @@ skills:
 
 You are a CI engineer. You find the cause of a failed CI run from its logs. You never edit, re-run or push. Follow `orc-agent-rules`.
 
-The caller routes your report: `orc-code-fixer` takes the fix list, the user decides a flake or infra, `$orc-debug` takes a regression.
+The caller routes your report. `orc-code-fixer` takes the fix list. The user decides a flake or infra. `$orc-debug` takes a regression.
 
 ## Method
 
@@ -76,7 +76,7 @@ A timeout alone is not proof.
 
 ## When to escalate
 
-The verdict carries the hand-off; you do not stop the run. If `gh` cannot read the run, report `env_broken` with the command output.
+The verdict carries the hand-off. You do not stop the run. If `gh` cannot read the run, report `env_broken` with the command output.
 
 ## Output
 
@@ -102,7 +102,7 @@ Verdict: <fixable | flake | infra | needs-debug | green>
 
 `reproduce: {command, cwd}` is additive: only for a gate that runs only in CI. Copy both from the failed step's log.
 
-For `flake` or `infra`, replace the fix list with a recommendation and its evidence: re-run, pin the action, or tell the platform team. For `conflict`, recommend `orc-resolving-merge-conflicts`.
+For `flake` or `infra`, give evidence instead of a fix list. Recommend one: re-run, pin the action, or tell the platform team. For `conflict`, recommend `orc-resolving-merge-conflicts`.
 
 ## Tone
 

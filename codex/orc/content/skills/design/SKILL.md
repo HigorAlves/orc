@@ -31,7 +31,7 @@ allowed-tools:
 
 # $orc-design
 
-Build a screen from its design: write a spec from the source, build it with TDD, then compare the build with the source and fix the differences.
+Build a screen from its design. Write a spec from the source. Build it with TDD. Then compare the build with the source and fix the differences.
 
 The command dispatches each agent in order: `orc-design-spec-writer`, `orc-ui-designer`, `orc-parity-reviewer`. Agents do not dispatch agents.
 
@@ -42,7 +42,7 @@ The command dispatches each agent in order: `orc-design-spec-writer`, `orc-ui-de
 - `--brief <text|file>` — a written brief, inline or as a file path.
 - `--route <path>` — the app route that shows the screen, for example `/settings`. Parity needs it.
 - `--target <name>` — the QA target for parity captures (`orc-qa-targets`). Omitted: the Target gate asks.
-- `--auto[=guided|full]` — autopilot level; ladder in `orc-gates` §6.
+- `--auto[=guided|full]` — autopilot level (ladder: `orc-gates` §6).
 - The remaining text is the feature description.
 
 ## Preconditions
@@ -72,7 +72,7 @@ Modules live in `orc-phases` (`references/design/`). Entering a phase, Read exac
 
 Run `orc-workspace-detect --banner` in the working repository and read its output before continuing.
 
-1. Read the detected context; initialize ORC_* variables explicitly in each shell that needs them.
+1. Read the banner above. `ORC_*` vars are exported. Do not re-run detection.
 2. If the context is `loose`, print that and stop.
 3. In workspace mode, ask which one repo owns the screen. Work only in that repo.
 4. Run `git branch --show-current`. If it is a default branch, stop and suggest `$orc-start`.
@@ -85,7 +85,7 @@ NOTE: defer to `orc-state-protocol` for schema and rules. Per phase, run `orc-st
 
 1. Pick the source kind: `--figma` gives `figma`, `--screens` gives `screenshots`, `--brief` gives `brief`.
 2. Without a flag, find a Figma link, image paths or a brief in the description.
-3. If no source is found, ask for one with `the available user-question tool (or ask in chat)` (chip `Source`).
+3. If you find no source, ask for one with `the available user-question tool (or ask in chat)` (chip `Source`).
 4. For `figma`, look in your tool list for a Figma MCP server.
 5. If a Figma server is present, read each frame with its tools (list below).
 6. Save each tool result as text to `design/source/figma-<node>.md`.

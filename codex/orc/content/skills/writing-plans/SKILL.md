@@ -24,7 +24,7 @@ If the spec covers several independent subsystems, plan the one that the spec is
 
 ## Files
 
-Before you cut the slices, list the files that the change creates or changes, and what each file is for. In an existing codebase, follow `orc-code-discovery`: when a Graphify graph exists, `graphify query` and `graphify path` show the modules that a change touches. Otherwise use Glob and Grep.
+Before you cut the slices, list the files that the change creates or changes, and what each file is for. In an existing codebase, follow `orc-code-discovery`. When a Graphify graph exists, `graphify query` and `graphify path` show the modules that a change touches. Otherwise use Glob and Grep.
 
 - Give each file one clear purpose. Prefer small, focused files to large files that do too much.
 - Keep files that change together in the same place. Split by purpose, not by technical layer.
@@ -36,7 +36,7 @@ Before you cut the slices, list the files that the change creates or changes, an
 - Do not plan a horizontal layer. Make slice 1 the thinnest end-to-end path that proves the approach.
 - List the files of the slice in `touchpoints`. Confirm each file with the graph or Grep.
 - Write in `done_when` the lines that a check can fail: a test or command and its result.
-- Set `depends_on` only when the slice cannot be built and tested without the other slice.
+- Set `depends_on` only when you cannot build and test the slice without the other slice.
 - Write what the slice changes in one or two sentences. Do not write code.
 
 ## LOC budget

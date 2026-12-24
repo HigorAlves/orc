@@ -28,8 +28,10 @@ the available user-question tool (or ask in chat) (after plan drafted):
 
 The `Plan looks good — proceed` option carries a `preview` (`orc-gates` §3), as in `orc-plan/P4`:
 
-- Risk block: the plan's `Risk` level with its three scores, then its `Rollback` line and what a revert does not undo.
+- Risk block, in this order:
+  - the plan's `Risk` level and its three scores
+  - its `Rollback` line and what a revert does not undo
 - Slice table: `#`, title, `est_loc`, `parallel_group`, `depends_on`.
 
-NOTE: at `full`, the contract gate shows the same risk block above its slice list. For `--type=bug`, the diagnosis has no risk block; omit it.
+NOTE: at `full`, the contract gate shows the same risk block above its slice list. For `--type=bug`, the diagnosis has no risk block. Omit it.
 

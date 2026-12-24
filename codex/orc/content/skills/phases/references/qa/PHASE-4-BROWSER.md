@@ -31,7 +31,7 @@ After the protocol, audit the changed routes. This step belongs to `$orc-qa`, no
 
 Auditor inputs: `baseUrl` of the resolved target, the routes and states, `a11yDir` (`qa/a11y/`), level `AA`, credential references.
 
-Manifest field (additive; `orc-qa/P5` reads it):
+Manifest field (additive). `orc-qa/P5` reads it:
 
 ```json
 "a11y": { "report": "a11y/a11y-report.json", "status": "ran", "level": "AA", "axe": "ran",

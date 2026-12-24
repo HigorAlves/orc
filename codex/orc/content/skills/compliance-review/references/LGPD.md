@@ -1,6 +1,6 @@
 # LGPD — Lei 13.709/2018 (Brazil)
 
-Review one diff for the LGPD only (Lei Geral de Proteção de Dados, Lei 13.709/2018): the diff touches personal data.
+Review one diff for the LGPD only (Lei Geral de Proteção de Dados, Lei 13.709/2018). The diff touches personal data.
 
 Set `regime` to `"lgpd"`. Write `clause` as in "LGPD Art. 6, III (necessidade)".
 
@@ -36,7 +36,7 @@ Set `regime` to `"lgpd"`. Write `clause` as in "LGPD Art. 6, III (necessidade)".
 - Sensitive data.
 - Personal data in logs.
 - A Brazilian identifier, such as the CPF or the RG. It is personal data.
-- Data of a child or an adolescent collected with no legal basis and no sign that it is in their best interest.
+- Child or adolescent data collected with no legal basis and no sign that it serves their best interest.
   - Missing parental consent alone is a `question`.
 
 ## Escalation

@@ -7,7 +7,7 @@ _Loaded on demand via orc-phases. Do not run this phase from memory — this fil
 2. Run `orc-state phase set done --label design-complete`.
 3. Run `orc-state digest write -`, then `orc-state status set completed`.
 4. Print the hand-off block to the user.
-5. If code was built, suggest `$orc-qa`, then `$orc-ship`.
+5. If the run built code, suggest `$orc-qa`, then `$orc-ship`.
 
 Hand-off block:
 

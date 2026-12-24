@@ -16,7 +16,7 @@ Set `regime` to `"hipaa"`. Write `clause` as in "HIPAA 45 CFR 164.312(b)".
   - (d) person or entity authentication.
   - (e)(1) transmission security: ePHI that goes over a network is protected.
   - (e)(2)(ii) encryption in transit is addressable.
-- **Privacy Rule 164.502(b), minimum necessary**: a use or a disclosure of PHI is limited to what the purpose needs.
+- **Privacy Rule 164.502(b), minimum necessary**: a use or disclosure of PHI is limited to what the purpose needs.
 - **164.514(b), de-identification**: data is de-identified only under one of two methods.
   - The Safe Harbor method removes the 18 identifiers below.
   - Or an expert determination holds.
@@ -40,7 +40,7 @@ Set `regime` to `"hipaa"`. Write `clause` as in "HIPAA 45 CFR 164.312(b)".
 - PHI stored or sent without encryption.
 - A shared or generic account that reads PHI, or no timeout on a session that shows PHI.
 - A query, a response or an export that returns more PHI than the feature needs.
-- A field that is called de-identified and still holds an identifier.
+- A field labeled de-identified that still holds an identifier.
 
 ## Escalation
 

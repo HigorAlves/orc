@@ -4,11 +4,11 @@ Dispatch `playwright-test-planner` via `Task` with the prompt in `references/dis
 
 **Plan gate** (soft-inward, header `Plan`; pre-approved under `guided`/`full` with the one-liner `➡️ auto: plan approved — <N> scenarios`): preview = the spec file. Options: **Approve plan (Recommended)** · **Edit, then re-plan** (user edits the file or says what to change; re-dispatch with the delta) · **Skip web QA** (logged, only with rationale).
 
-Re-runs on the same branch with an existing `specs/<feature-slug>.md`: skip planning unless new acceptance criteria appeared (compare criterion ids with the spec's `AC` ids) — then dispatch the planner with "extend the existing plan, do not rewrite".
+Re-runs on the same branch with an existing `specs/<feature-slug>.md`: compare criterion ids with the spec's `AC` ids. If new criteria appeared, dispatch the planner with "extend the existing plan, do not rewrite". Otherwise skip planning.
 
 ## 3. Generate (generator agent)
 
-For each scenario in the spec: dispatch `playwright-test-generator` with `#generator` — includes the mandatory `test.step('AC <sliceId>.<idx> — <criterion>', …)` wrapping rule (one step per criterion moment, plain steps for other actions), the `@golden` / `@mutating` tag rule in the test title, and `import { test, expect } from '../fixtures'`. Run independent generators in parallel (`orc-dispatching-parallel-agents`).
+For each scenario in the spec, dispatch `playwright-test-generator` with `#generator`. Include the mandatory `test.step('AC <sliceId>.<idx> — <criterion>', …)` wrapping rule: one step per criterion moment, plain steps for other actions. Include the `@golden` / `@mutating` tag rule in the test title, and `import { test, expect } from '../fixtures'`. Run independent generators in parallel (`orc-dispatching-parallel-agents`).
 
 ## 4. Run
 

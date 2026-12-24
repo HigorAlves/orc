@@ -68,8 +68,8 @@ What the level changes:
 
 Write the steps that undo the change, in order. Then name what a revert does not undo:
 
-- rows that a migration wrote or deleted;
-- external state: a queue, a bucket, a third-party record, a webhook;
+- rows that a migration wrote or deleted.
+- external state: a queue, a bucket, a third-party record, a webhook.
 - messages already sent: email, notifications, events that other services consumed.
 
 If a revert undoes everything, say so in one sentence.
@@ -78,7 +78,7 @@ If a revert undoes everything, say so in one sentence.
 
 - **`touchpoints`**: the files that this slice owns, as paths from the repository root. Mark a file that the slice creates with `(new)`. Confirm each file with the graph (`graphify affected`) or Grep. Do not guess. These files are the file-ownership boundary of the implementer.
 - **`parallel_group`**: two slices share a group only when no `depends_on` edge connects them and their touchpoints do not overlap. Groups run in ascending order. Slices in one group can run as parallel implementer dispatches. If you have a doubt, give the slice its own group.
-- **`depends_on`**: the ids of the earlier slices that this slice needs. Name a slice only when this slice cannot be built and tested without it. It sets the group order.
+- **`depends_on`**: the ids of the earlier slices that this slice needs. Name a slice only when you cannot build and test this slice without it. It sets the group order.
 - **`acceptance`**: two to five testable criteria, each a command to run or a behaviour to observe. Never "works correctly". They are the contract of the implementer and the rubric of QA.
 - **`done_when`**: one to five lines that a check can fail. Each line names a test or a command and its expected result. Each `acceptance` line has a `done_when` line that proves it.
 - **`est_loc`**: see [LOC-BUDGET.md](LOC-BUDGET.md).

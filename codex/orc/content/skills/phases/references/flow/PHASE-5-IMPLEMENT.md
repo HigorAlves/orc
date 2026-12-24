@@ -58,7 +58,7 @@ Under `full` autopilot, alert first per `orc-gates` §6. User picks → **contin
 
 An implementer that stops at `maxTurns` returns a partial result: continue it with `the available agent continuation tool` ("continue slice <N> from where you stopped") rather than restarting the slice.
 
-When the agent reports all slices complete, run the verify step below, then advance to Phase 6 (QA) automatically — no extra gate needed.
+When the agent reports all slices complete, run the verify step below. Then advance to Phase 6 (QA) automatically, with no extra gate.
 
 #### Verify the branch (`orc-verifier`)
 
@@ -71,14 +71,14 @@ Runs once the ledger query is clean, before Phase 6. The fix loop is machine-ver
 5. If `verdict` is `pass`, print the verdict line and advance to Phase 6.
 6. If `verdict` is `fail` and `escalation` is null, start a fix round.
 7. In a fix round, send failing criteria and `bug`, `security`, `api-surface` findings to `orc-implementer`.
-8. Continue the same implementer with `the available agent continuation tool`; dispatch fresh only if it is gone.
+8. Continue the same implementer with `the available agent continuation tool`. If it is gone, dispatch a fresh one.
 9. When the implementer reports its fix commits, dispatch `orc-verifier` again with the prior `verify.json`.
 10. After 2 fix rounds that still fail, stop the loop and escalate.
 11. If `escalation` is set, escalate at once.
 
 In workspace mode, dispatch one verifier per repo in one response, each with its `repoPath`. Save `verify-<repo>.json`.
 
-Escalation gate (header `Escalation`, asks at every policy level; under `full`, alert first per `orc-gates` §6). Print the failing criteria and blocking findings from `verify.json`, then `the available user-question tool (or ask in chat)`:
+Escalation gate (header `Escalation`, asks at every policy level). Under `full`, alert first per `orc-gates` §6. Print the failing criteria and blocking findings from `verify.json`, then `the available user-question tool (or ask in chat)`:
 
 ```
 A. One more fix round — send the failures back to orc-implementer

@@ -14,7 +14,7 @@ Compose before asking anything: the completion decision and the PR preview then 
 7. Dispatch `orc-docs-keeper` via `Task` on the branch diff `<base>...HEAD`.
 8. Keep its findings for the orc-ship/P4 preview. Never block on them.
 
-NOTE: docs drift is advice. The P4 preview shows it as a Caution; the user decides whether to fix it first.
+NOTE: docs drift is advice. The P4 preview shows it as a Caution. The user decides whether to fix it first.
 
 ## Terse body (default)
 

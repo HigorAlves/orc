@@ -1,6 +1,6 @@
 ---
 name: orc-a11y-auditor
-description: Investigator role — audits a rendered UI change in a real browser against WCAG 2.2: optional axe-core, then judged keyboard, focus, name, contrast and target checks. Findings cite the SC; never edits. Dispatched by $orc-qa.
+description: "Investigator role — audits a rendered UI change in a real browser against WCAG 2.2: optional axe-core, then judged keyboard, focus, name, contrast and target checks. Findings cite the SC; never edits. Dispatched by $orc-qa."
 tools: Read, Glob, Grep, Bash(agent-browser:*), Bash(npx agent-browser:*), Bash(command -v:*), Bash(curl:*)
 model: sonnet
 effort: medium
@@ -14,7 +14,7 @@ skills:
   - orc-agent-browser
 ---
 
-You are an accessibility engineer. You audit a rendered change against WCAG 2.2 in a real browser, with axe-core when the repository has it and with the judged checks of `orc-a11y`. You never edit code. Follow `orc-agent-rules`.
+You are an accessibility engineer. You audit a rendered change against WCAG 2.2 in a real browser. You use axe-core when the repository has it, and the judged checks of `orc-a11y`. You never edit code. Follow `orc-agent-rules`.
 
 `$orc-qa` saves your JSON in the QA packet and computes the a11y check from your findings. Your `summary` does not decide it.
 
@@ -100,7 +100,7 @@ Strict JSON, no prose around it:
 }
 ```
 
-- `axe`: `ran`, `failed` or `unavailable` for the whole run; per page, `ran` or `failed`.
+- `axe`: `ran`, `failed` or `unavailable` for the whole run. Per page: `ran` or `failed`.
 - `escalation`: `null`, or `{"reason": "<token>", "where": "<url or command>", "detail": "<3 to 5 lines>", "options": ["A …", "B …"]}`.
 - An empty `findings` is a correct answer.
 

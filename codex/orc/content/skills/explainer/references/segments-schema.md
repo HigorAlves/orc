@@ -15,15 +15,15 @@
 | `branch` | doc | sanitized branch, used in the output filename |
 | `style` | doc | one of animate's seven: `cut-paper`, `crosshatch`, `isometric`, `math`, `pixel`, `riso`, `sketchbook` |
 | `voice` | doc | kokoro voice id; `af_heart` default, `pf_dora` / `pm_alex` for pt-BR |
-| `facts[]` | doc | `{id, claim, source}`; `source` starts with `plan:`, `ac:`, `qa-manifest:` or `commit:` |
+| `facts[]` | doc | `{id, claim, source}`. `source` starts with `plan:`, `ac:`, `qa-manifest:` or `commit:` |
 | `id` | segment | slug, unique within the doc |
 | `kind` | segment | `graphic` or `clip` |
 | `title`, `lines[]` | graphic only | `title` required; `lines` optional beat lines |
 | `source` | clip only | required; path relative to `<qa-dir>` |
 | `caption` | clip | optional burned-in caption |
 | `narration` | segment | required; spoken text, ≤ 25 words |
-| `facts[]` | segment | ids of the doc facts that the segment shows or says; at least one |
-| `start`, `end` | segment | planned seconds; contiguous from `0`; last `end` ≤ budget |
+| `facts[]` | segment | ids of the doc facts that the segment shows or says (at least one) |
+| `start`, `end` | segment | planned seconds, contiguous from `0`, with the last `end` ≤ budget |
 
 Text fields can hold `{shown|spoken}` (`director.md`).
 

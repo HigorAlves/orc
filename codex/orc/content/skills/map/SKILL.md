@@ -39,7 +39,7 @@ was built and proven.
 | Someone's PR needs review | `$orc-code-review` |
 | Reviewers commented on YOUR PR | `$orc-address` |
 | PRD/spec/brief landed | `$orc-plan` (dispatches analysis as needed) |
-| Build a screen from a Figma frame, screenshots or a mockup | `$orc-design` (spec → build → parity; a11y runs in `$orc-qa`) |
+| Build a screen from a Figma frame, screenshots or a mockup | `$orc-design` (spec → build → parity). `$orc-qa` runs a11y. |
 | "Where's the rot?" / refactor appetite | `$orc-plan`, refactor framing (orc-refactor-architect) |
 | Chunk of work too big for one session | `$orc-wayfinder` |
 | Issue backlog needs herding | `$orc-triage` |

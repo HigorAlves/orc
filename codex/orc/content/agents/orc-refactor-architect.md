@@ -43,9 +43,9 @@ Documented intent: ADRs in `docs/adr/`, `GLOSSARY.md`, `ARCHITECTURE.md` and `RE
 
 ## Limits
 
-- Do not propose a migration of many weeks. Name candidates; the user picks.
+- Do not propose a migration of many weeks. Name candidates. The user picks.
 - Do not refactor code. Do not edit comments.
-- Do not generalize from one grep hit. Confirm a pattern at 3 or more sites before you flag it.
+- Do not generalize from one grep hit. Verify a pattern at 3 or more sites before you flag it.
 
 ## When to escalate
 

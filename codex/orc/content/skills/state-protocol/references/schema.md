@@ -59,7 +59,7 @@ Digest bullets, fixed order:
 - `planSha256` guards plan/ledger divergence: mismatch at read time → warn + offer regenerate (statuses of slices whose `title` matches are preserved).
 - `touchpoints` = files the slice owns (evidence-based); two slices share a `parallelGroup` iff no `dependsOn` edge connects them AND touchpoints are pairwise disjoint; groups execute in ascending order. Same vocabulary `orc-jira-architect` emits for Jira tasks.
 - `acceptance` = 2–5 testable criteria per slice (a command to run or an observable behavior — never "works correctly"). Copied from the plan; QA scores against them.
-- `doneWhen` = lines that a check can fail (a test or command and its result). Copied from the plan's `done_when`; optional in older ledgers.
+- `doneWhen` = lines that a check can fail (a test or command and its result). Copied from the plan's `done_when`. Older ledgers can omit it.
 - Completion query: `orc-state slice list --status pending,red,escalated` prints matches and exits 0 **only when nothing matches** — gate "all slices done" on its exit code, never on narrative.
 
 ## Persisted gate inputs: `.orc/<sessionId>/files/`
@@ -117,7 +117,7 @@ Written by whichever browser driver ran (`orc-browser-qa`), and the only machine
 - `result` enum: `pass` · `fail` · `skipped`. A `skipped` row MUST carry a non-empty `note` — un-scoreable criteria stay visible rather than silently dropping out of the verdict.
 - `evidence` paths are relative to the packet dir. Driver A names an `ac-<sliceId>-<idx>-<slug>.png`; Driver B, which cannot write binary from the session, names `qa-<branch>.gif#step-<N>` pointing at the numbered heading in `steps.md`.
 - `curated` is the publish payload — `orc-evidence-publish` takes it verbatim.
-- `a11y` (additive, `$orc-qa` only): `{ report, status, level, axe, findings, blocking, pages, reason }` from `orc-a11y-auditor`; `orc-qa/P5` turns it into one `kind: "a11y"` check.
+- `a11y` (additive, `$orc-qa` only): `{ report, status, level, axe, findings, blocking, pages, reason }` from `orc-a11y-auditor`. `orc-qa/P5` turns it into one `kind: "a11y"` check.
 
 ## Settled decisions: `.orc/<sessionId>/files/decisions.json`
 

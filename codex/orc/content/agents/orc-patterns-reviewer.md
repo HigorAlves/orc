@@ -53,7 +53,7 @@ Read them at the root and in the changed folders:
 
 ### `severity: "suggestion"` — a documented rule is not followed
 
-- **Layering**: code in the wrong layer or folder, a dependency in the wrong direction, or I/O in a pure layer.
+- **Layering**: code in the wrong layer or folder, a wrong-direction dependency, or I/O in a pure layer.
 - **A second way to do one thing**: the change adds its own helper, client, error shape or config read.
   - The documents name the one to use.
 - **Conventions**: naming, file layout, test placement or error handling that the documents describe differently.

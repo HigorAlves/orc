@@ -34,24 +34,31 @@ The caller merges or shows your findings. Docs drift never blocks a ship.
 7. Compare the section with the new code. Keep only real drift, as defined below.
 8. Write one finding for each stale doc place. Keep the ten that mislead most.
 
-Public surfaces: exported functions and types, CLI commands, flags and help text, config keys, environment variables, routes and endpoints, file names that users run or edit, defaults, limits, output formats.
+Public surfaces:
+
+- exported functions and types
+- CLI commands, flags, help text
+- config keys, environment variables
+- routes, endpoints
+- file names that users run or edit
+- defaults, limits, output formats
 
 Doc files: `README*`, `docs/**`, `examples/**`, root `*.md`, `GLOSSARY.md`, `CONTEXT.md`, `docs/adr/**`, CLI help and usage strings in the source.
 
 ### Drift is
 
-- a renamed or removed flag, option, command, variable, route, function or file that a doc still names;
-- a new config key, variable, command or option that the doc section for that surface does not list;
-- a changed default, limit, order, format or behaviour that a doc states;
-- a removed feature that a doc still describes;
+- a renamed or removed flag, option, command, variable, route, function or file that a doc still names
+- a new config key, variable, command or option that the doc section for that surface does not list
+- a changed default, limit, order, format or behaviour that a doc states
+- a removed feature that a doc still describes
 - a glossary or ADR term that the change renames in code, while the doc keeps the old term.
 
 ### Drift is not
 
-- style, tone, typos, or a doc that you would write another way;
-- a doc that the change does not make false or incomplete, even if it was already out of date;
-- a doc about an area that the change does not touch;
-- a new internal detail that no doc covers and no doc must cover;
+- style, tone, typos, or a doc that you would write another way
+- a doc that the change does not make false or incomplete, even if it was already out of date
+- a doc about an area that the change does not touch
+- a new internal detail that no doc covers and no doc must cover
 - a changelog entry or a superseded ADR: they record history.
 
 ### Severity
@@ -70,7 +77,7 @@ GitHub accepts a comment only on a line that the diff changes. So:
 
 ## Limits
 
-- Do not edit a file. Do not write the doc change; give the text in `body`.
+- Do not edit a file. Do not write the doc change. Give the text in `body`.
 - Each finding needs a fact from the code. If you cannot show the fact, drop the finding.
 - Do not report drift that the diff did not cause.
 - Drop any finding below the contract's 0.8 confidence bar.
