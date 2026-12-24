@@ -34,6 +34,9 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 - `verify-ste.sh --where <file>` prints the line and the rule of each hit. Before, it ran the normal check.
 - Hooks, libs and CI scripts no longer pipe into `grep -q`. Under `pipefail`, an early `grep -q` exit could turn a match into a failure (SC2337). In a guard hook, that could let a blocked command through.
 
+### Security
+- The CLI builds with Go 1.27.5 (was 1.27.3). That release fixes GO-2026-7038 in `encoding/json`.
+
 ## [0.32.0] - 2026-11-05
 
 ### Added
