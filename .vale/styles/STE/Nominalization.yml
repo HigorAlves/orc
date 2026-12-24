@@ -1,0 +1,8 @@
+# ASD-STE100 Rule 3.7: use a verb for an action.
+# Pattern from danyuchn/asd-ste100-skill (MIT) @ d0840dc.
+extends: existence
+message: "'%s' hides an action in a noun (STE Rule 3.7). Use the verb."
+level: error
+ignorecase: true
+tokens:
+  - '(?:perform(?:s|ed)?|conduct(?:s|ed)?|carr(?:y|ies|ied) out) (?:a|an|the) \w+(?:tion|sion|ment|ance|ence|ysis)'

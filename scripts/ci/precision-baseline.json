@@ -5,7 +5,8 @@
       "long": 8,
       "notimp": 5,
       "passive": 6,
-      "bytes": 8089,
+      "semi": 4,
+      "bytes": 8070,
       "desc": 251
     },
     "orc/commands/scaffold.md": {
@@ -13,6 +14,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 2028,
       "desc": 179
     },
@@ -21,6 +23,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 4,
+      "semi": 2,
       "bytes": 6208,
       "desc": 203
     },
@@ -29,6 +32,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 3,
+      "semi": 3,
       "bytes": 3836,
       "desc": 197
     },
@@ -37,6 +41,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 3,
+      "semi": 1,
       "bytes": 4082,
       "desc": 202
     },
@@ -45,6 +50,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 4,
       "bytes": 2836,
       "desc": 105
     },
@@ -53,15 +59,17 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 11,
       "bytes": 4300,
       "desc": 198
     },
     "orc/commands/setup.md": {
       "kind": "command",
-      "long": 16,
-      "notimp": 1,
-      "passive": 7,
-      "bytes": 8918,
+      "long": 7,
+      "notimp": 0,
+      "passive": 2,
+      "semi": 2,
+      "bytes": 4333,
       "desc": 226
     },
     "orc/commands/qa.md": {
@@ -69,6 +77,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 16,
       "bytes": 4383,
       "desc": 274
     },
@@ -77,7 +86,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 2699,
+      "semi": 7,
+      "bytes": 2696,
       "desc": 320
     },
     "orc/commands/stack-pr.md": {
@@ -85,6 +95,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 9,
       "bytes": 3559,
       "desc": 210
     },
@@ -93,6 +104,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 3,
+      "semi": 11,
       "bytes": 5585,
       "desc": 227
     },
@@ -101,7 +113,8 @@
       "long": 5,
       "notimp": 0,
       "passive": 4,
-      "bytes": 4758,
+      "semi": 4,
+      "bytes": 4753,
       "desc": 126
     },
     "orc/commands/ship.md": {
@@ -109,6 +122,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 8,
       "bytes": 3229,
       "desc": 225
     },
@@ -117,6 +131,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 5,
       "bytes": 3342,
       "desc": 358
     },
@@ -125,6 +140,7 @@
       "long": 5,
       "notimp": 2,
       "passive": 6,
+      "semi": 7,
       "bytes": 5140,
       "desc": 173
     },
@@ -133,6 +149,7 @@
       "long": 5,
       "notimp": 1,
       "passive": 7,
+      "semi": 4,
       "bytes": 4688,
       "desc": 165
     },
@@ -141,15 +158,17 @@
       "long": 8,
       "notimp": 0,
       "passive": 2,
+      "semi": 4,
       "bytes": 4605,
       "desc": 153
     },
     "orc/commands/release.md": {
       "kind": "command",
-      "long": 8,
+      "long": 3,
       "notimp": 0,
       "passive": 1,
-      "bytes": 6288,
+      "semi": 5,
+      "bytes": 3915,
       "desc": 192
     },
     "orc/commands/address.md": {
@@ -157,6 +176,7 @@
       "long": 7,
       "notimp": 1,
       "passive": 7,
+      "semi": 14,
       "bytes": 6518,
       "desc": 140
     },
@@ -165,6 +185,7 @@
       "long": 11,
       "notimp": 3,
       "passive": 3,
+      "semi": 17,
       "bytes": 7083,
       "desc": 220
     },
@@ -173,6 +194,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 4,
+      "semi": 3,
       "bytes": 5298,
       "desc": 180
     },
@@ -181,6 +203,7 @@
       "long": 10,
       "notimp": 1,
       "passive": 4,
+      "semi": 8,
       "bytes": 5611,
       "desc": 160
     },
@@ -189,15 +212,17 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 7,
       "bytes": 3594,
       "desc": 186
     },
     "orc/commands/flow.md": {
       "kind": "command",
-      "long": 8,
+      "long": 7,
       "notimp": 1,
-      "passive": 6,
-      "bytes": 11475,
+      "passive": 5,
+      "semi": 24,
+      "bytes": 11508,
       "desc": 225
     },
     "orc/commands/wayfinder.md": {
@@ -205,15 +230,17 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 6,
       "bytes": 3213,
       "desc": 300
     },
     "orc/commands/start.md": {
       "kind": "command",
       "long": 4,
-      "notimp": 2,
-      "passive": 7,
-      "bytes": 6952,
+      "notimp": 1,
+      "passive": 6,
+      "semi": 6,
+      "bytes": 6947,
       "desc": 199
     },
     "orc/commands/adr.md": {
@@ -221,6 +248,7 @@
       "long": 0,
       "notimp": 1,
       "passive": 2,
+      "semi": 0,
       "bytes": 2619,
       "desc": 193
     },
@@ -229,6 +257,7 @@
       "long": 6,
       "notimp": 2,
       "passive": 3,
+      "semi": 6,
       "bytes": 4611,
       "desc": 242
     },
@@ -237,7 +266,8 @@
       "long": 7,
       "notimp": 3,
       "passive": 4,
-      "bytes": 6666,
+      "semi": 5,
+      "bytes": 6665,
       "desc": 204
     },
     "orc/agents/orc-code-fixer.md": {
@@ -245,7 +275,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2530,
+      "semi": 0,
+      "bytes": 2529,
       "desc": 176
     },
     "orc/agents/orc-docs-keeper.md": {
@@ -253,7 +284,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3834,
+      "semi": 1,
+      "bytes": 3827,
       "desc": 221
     },
     "orc/agents/orc-patterns-reviewer.md": {
@@ -261,7 +293,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3326,
+      "semi": 0,
+      "bytes": 3319,
       "desc": 206
     },
     "orc/agents/orc-ci-investigator.md": {
@@ -269,7 +302,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3817,
+      "semi": 0,
+      "bytes": 3808,
       "desc": 244
     },
     "orc/agents/orc-video-critic.md": {
@@ -277,6 +311,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 3676,
       "desc": 239
     },
@@ -284,16 +319,18 @@
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 3286,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 3278,
       "desc": 235
     },
     "orc/agents/orc-parity-reviewer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 3557,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 3546,
       "desc": 245
     },
     "orc/agents/orc-a11y-auditor.md": {
@@ -301,7 +338,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3637,
+      "semi": 1,
+      "bytes": 3636,
       "desc": 225
     },
     "orc/agents/orc-supply-chain-reviewer.md": {
@@ -309,23 +347,26 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 4292,
+      "semi": 0,
+      "bytes": 4289,
       "desc": 217
     },
     "orc/agents/orc-release-writer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 2486,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 2472,
       "desc": 209
     },
     "orc/agents/orc-migration-reviewer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 4050,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 4040,
       "desc": 212
     },
     "orc/agents/orc-test-designer.md": {
@@ -333,6 +374,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 4951,
       "desc": 243
     },
@@ -341,6 +383,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 3,
+      "semi": 1,
       "bytes": 4039,
       "desc": 219
     },
@@ -348,16 +391,18 @@
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 3660,
+      "passive": 1,
+      "semi": 0,
+      "bytes": 3648,
       "desc": 214
     },
     "orc/agents/orc-design-spec-writer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 3879,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 3877,
       "desc": 226
     },
     "orc/agents/orc-demo-recorder.md": {
@@ -365,7 +410,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3892,
+      "semi": 0,
+      "bytes": 3888,
       "desc": 221
     },
     "orc/agents/orc-status-writer.md": {
@@ -373,6 +419,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 2621,
       "desc": 217
     },
@@ -380,8 +427,9 @@
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 2690,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 2687,
       "desc": 232
     },
     "orc/agents/orc-refactor-architect.md": {
@@ -389,23 +437,26 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2571,
+      "semi": 0,
+      "bytes": 2570,
       "desc": 247
     },
     "orc/agents/orc-iac-reviewer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4248,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 4242,
       "desc": 226
     },
     "orc/agents/orc-verifier.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 4880,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 4864,
       "desc": 224
     },
     "orc/agents/orc-qa-validator.md": {
@@ -413,15 +464,17 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 6521,
+      "semi": 2,
+      "bytes": 6515,
       "desc": 264
     },
     "orc/agents/orc-test-writer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4471,
+      "passive": 1,
+      "semi": 0,
+      "bytes": 4470,
       "desc": 229
     },
     "orc/agents/orc-ui-designer.md": {
@@ -429,7 +482,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 4226,
+      "semi": 0,
+      "bytes": 4218,
       "desc": 242
     },
     "orc/agents/orc-privacy-reviewer.md": {
@@ -437,7 +491,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3752,
+      "semi": 0,
+      "bytes": 3736,
       "desc": 224
     },
     "orc/agents/orc-env-provisioner.md": {
@@ -445,7 +500,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3736,
+      "semi": 0,
+      "bytes": 3735,
       "desc": 255
     },
     "orc/agents/orc-reply-drafter.md": {
@@ -453,7 +509,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2979,
+      "semi": 0,
+      "bytes": 2973,
       "desc": 157
     },
     "orc/agents/orc-second-opinion.md": {
@@ -461,15 +518,17 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2352,
+      "semi": 0,
+      "bytes": 2336,
       "desc": 214
     },
     "orc/agents/orc-access-reviewer.md": {
       "kind": "agent",
       "long": 0,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 3132,
+      "passive": 0,
+      "semi": 0,
+      "bytes": 3131,
       "desc": 209
     },
     "orc/agents/orc-stack-analyzer.md": {
@@ -477,7 +536,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3444,
+      "semi": 2,
+      "bytes": 3436,
       "desc": 191
     },
     "orc/agents/orc-security-reviewer.md": {
@@ -485,6 +545,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 2,
       "bytes": 4712,
       "desc": 246
     },
@@ -493,7 +554,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 4420,
+      "semi": 0,
+      "bytes": 4419,
       "desc": 191
     },
     "orc/agents/orc-debug-investigator.md": {
@@ -501,7 +563,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3765,
+      "semi": 0,
+      "bytes": 3762,
       "desc": 247
     },
     "orc/agents/orc-compliance-reviewer.md": {
@@ -509,6 +572,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 1976,
       "desc": 225
     },
@@ -517,7 +581,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 5923,
+      "semi": 1,
+      "bytes": 5921,
       "desc": 256
     },
     "orc/skills/a11y/SKILL.md": {
@@ -525,6 +590,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 4052,
       "desc": 156
     },
@@ -533,6 +599,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 5,
+      "semi": 3,
       "bytes": 3329,
       "desc": 197
     },
@@ -541,6 +608,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 1458,
       "desc": 130
     },
@@ -549,7 +617,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3256,
+      "semi": 0,
+      "bytes": 3254,
       "desc": 199
     },
     "orc/skills/architecture-patterns/SKILL.md": {
@@ -557,6 +626,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 3400,
       "desc": 200
     },
@@ -565,6 +635,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 2,
+      "semi": 12,
       "bytes": 4979,
       "desc": 271
     },
@@ -573,6 +644,7 @@
       "long": 7,
       "notimp": 0,
       "passive": 1,
+      "semi": 5,
       "bytes": 4010,
       "desc": 231
     },
@@ -581,6 +653,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 0,
+      "semi": 5,
       "bytes": 4808,
       "desc": 175
     },
@@ -589,6 +662,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 1,
       "bytes": 2816,
       "desc": 199
     },
@@ -597,6 +671,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 4,
+      "semi": 2,
       "bytes": 3008,
       "desc": 266
     },
@@ -605,6 +680,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 10,
       "bytes": 4041,
       "desc": 205
     },
@@ -613,6 +689,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 1,
+      "semi": 7,
       "bytes": 3205,
       "desc": 264
     },
@@ -621,6 +698,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 3,
+      "semi": 3,
       "bytes": 3502,
       "desc": 236
     },
@@ -629,7 +707,8 @@
       "long": 6,
       "notimp": 0,
       "passive": 1,
-      "bytes": 5370,
+      "semi": 4,
+      "bytes": 5368,
       "desc": 282
     },
     "orc/skills/compliance-review/SKILL.md": {
@@ -637,6 +716,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 2843,
       "desc": 195
     },
@@ -645,6 +725,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 0,
+      "semi": 3,
       "bytes": 3525,
       "desc": 226
     },
@@ -652,8 +733,9 @@
       "kind": "skill",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4381,
+      "passive": 1,
+      "semi": 0,
+      "bytes": 4380,
       "desc": 198
     },
     "orc/skills/dispatching-parallel-agents/SKILL.md": {
@@ -661,6 +743,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 2553,
       "desc": 241
     },
@@ -669,6 +752,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 3,
+      "semi": 5,
       "bytes": 4771,
       "desc": 192
     },
@@ -677,6 +761,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 0,
+      "semi": 1,
       "bytes": 3421,
       "desc": 187
     },
@@ -685,6 +770,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 2471,
       "desc": 168
     },
@@ -693,6 +779,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 4,
+      "semi": 1,
       "bytes": 3108,
       "desc": 254
     },
@@ -700,8 +787,9 @@
       "kind": "skill_refs",
       "long": 5,
       "notimp": 0,
-      "passive": 1,
-      "bytes": 6566,
+      "passive": 0,
+      "semi": 12,
+      "bytes": 6554,
       "desc": 235
     },
     "orc/skills/error-handling-patterns/SKILL.md": {
@@ -709,7 +797,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 2404,
+      "semi": 1,
+      "bytes": 2397,
       "desc": 183
     },
     "orc/skills/evidence-publish/SKILL.md": {
@@ -717,6 +806,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 2,
+      "semi": 10,
       "bytes": 5736,
       "desc": 171
     },
@@ -725,6 +815,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 1,
+      "semi": 1,
       "bytes": 3654,
       "desc": 249
     },
@@ -733,7 +824,8 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5826,
+      "semi": 1,
+      "bytes": 5823,
       "desc": 238
     },
     "orc/skills/finishing-a-development-branch/SKILL.md": {
@@ -741,6 +833,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 2,
       "bytes": 3873,
       "desc": 205
     },
@@ -749,6 +842,7 @@
       "long": 6,
       "notimp": 0,
       "passive": 3,
+      "semi": 8,
       "bytes": 4116,
       "desc": 278
     },
@@ -757,6 +851,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 3,
       "bytes": 3739,
       "desc": 170
     },
@@ -765,6 +860,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 2491,
       "desc": 194
     },
@@ -773,6 +869,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 2,
+      "semi": 2,
       "bytes": 3404,
       "desc": 194
     },
@@ -781,6 +878,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 64,
       "desc": 108
     },
@@ -789,6 +887,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 71,
       "desc": 153
     },
@@ -797,6 +896,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 1674,
       "desc": 261
     },
@@ -805,6 +905,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 1,
       "bytes": 767,
       "desc": 217
     },
@@ -813,6 +914,7 @@
       "long": 5,
       "notimp": 0,
       "passive": 7,
+      "semi": 1,
       "bytes": 7025,
       "desc": 199
     },
@@ -821,6 +923,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 8,
       "bytes": 3332,
       "desc": 233
     },
@@ -828,8 +931,9 @@
       "kind": "skill_refs",
       "long": 5,
       "notimp": 0,
-      "passive": 5,
-      "bytes": 5917,
+      "passive": 4,
+      "semi": 6,
+      "bytes": 5900,
       "desc": 184
     },
     "orc/skills/jira-cli/SKILL.md": {
@@ -837,6 +941,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 6,
       "bytes": 3623,
       "desc": 190
     },
@@ -845,6 +950,7 @@
       "long": 6,
       "notimp": 0,
       "passive": 2,
+      "semi": 4,
       "bytes": 3556,
       "desc": 297
     },
@@ -853,7 +959,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 2,
-      "bytes": 3842,
+      "semi": 3,
+      "bytes": 3840,
       "desc": 99
     },
     "orc/skills/mobile-ios-design/SKILL.md": {
@@ -861,6 +968,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 2,
       "bytes": 2608,
       "desc": 174
     },
@@ -869,6 +977,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 4175,
       "desc": 184
     },
@@ -877,6 +986,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 3773,
       "desc": 198
     },
@@ -885,6 +995,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 1,
       "bytes": 2387,
       "desc": 147
     },
@@ -893,7 +1004,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
-      "bytes": 3444,
+      "semi": 2,
+      "bytes": 3800,
       "desc": 191
     },
     "orc/skills/playwright-qa/SKILL.md": {
@@ -901,7 +1013,8 @@
       "long": 3,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5918,
+      "semi": 9,
+      "bytes": 5908,
       "desc": 283
     },
     "orc/skills/postgresql-optimization/SKILL.md": {
@@ -909,6 +1022,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 3316,
       "desc": 194
     },
@@ -917,6 +1031,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 1,
+      "semi": 10,
       "bytes": 2676,
       "desc": 184
     },
@@ -925,7 +1040,8 @@
       "long": 9,
       "notimp": 0,
       "passive": 3,
-      "bytes": 5266,
+      "semi": 0,
+      "bytes": 5259,
       "desc": 196
     },
     "orc/skills/pr-size-budget/SKILL.md": {
@@ -933,6 +1049,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 3,
+      "semi": 4,
       "bytes": 5331,
       "desc": 170
     },
@@ -941,6 +1058,7 @@
       "long": 12,
       "notimp": 0,
       "passive": 2,
+      "semi": 4,
       "bytes": 5156,
       "desc": 190
     },
@@ -949,6 +1067,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 1828,
       "desc": 143
     },
@@ -957,6 +1076,7 @@
       "long": 8,
       "notimp": 0,
       "passive": 2,
+      "semi": 2,
       "bytes": 2775,
       "desc": 287
     },
@@ -965,6 +1085,7 @@
       "long": 10,
       "notimp": 0,
       "passive": 4,
+      "semi": 10,
       "bytes": 4569,
       "desc": 244
     },
@@ -973,6 +1094,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 1227,
       "desc": 193
     },
@@ -981,6 +1103,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 2623,
       "desc": 197
     },
@@ -989,6 +1112,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 2,
+      "semi": 6,
       "bytes": 4417,
       "desc": 185
     },
@@ -997,6 +1121,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 1890,
       "desc": 225
     },
@@ -1005,7 +1130,8 @@
       "long": 2,
       "notimp": 0,
       "passive": 0,
-      "bytes": 524,
+      "semi": 1,
+      "bytes": 522,
       "desc": 283
     },
     "orc/skills/resolving-merge-conflicts/SKILL.md": {
@@ -1013,6 +1139,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 2,
+      "semi": 1,
       "bytes": 795,
       "desc": 267
     },
@@ -1021,6 +1148,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 1,
+      "semi": 11,
       "bytes": 4992,
       "desc": 236
     },
@@ -1029,6 +1157,7 @@
       "long": 7,
       "notimp": 0,
       "passive": 3,
+      "semi": 3,
       "bytes": 3362,
       "desc": 197
     },
@@ -1037,6 +1166,7 @@
       "long": 1,
       "notimp": 0,
       "passive": 0,
+      "semi": 1,
       "bytes": 3972,
       "desc": 181
     },
@@ -1045,6 +1175,7 @@
       "long": 11,
       "notimp": 0,
       "passive": 4,
+      "semi": 1,
       "bytes": 12191,
       "desc": 189
     },
@@ -1053,6 +1184,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 1,
+      "semi": 6,
       "bytes": 3617,
       "desc": 240
     },
@@ -1061,6 +1193,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 6,
+      "semi": 9,
       "bytes": 6176,
       "desc": 204
     },
@@ -1069,6 +1202,7 @@
       "long": 2,
       "notimp": 0,
       "passive": 5,
+      "semi": 10,
       "bytes": 5345,
       "desc": 282
     },
@@ -1077,6 +1211,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 2126,
       "desc": 191
     },
@@ -1085,6 +1220,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 4,
+      "semi": 0,
       "bytes": 3358,
       "desc": 161
     },
@@ -1093,6 +1229,7 @@
       "long": 12,
       "notimp": 3,
       "passive": 4,
+      "semi": 6,
       "bytes": 10451,
       "desc": 235
     },
@@ -1101,14 +1238,16 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 13,
       "bytes": 4162,
       "desc": 179
     },
     "orc/skills/tdd/SKILL.md": {
       "kind": "skill_refs",
-      "long": 4,
+      "long": 3,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 4574,
       "desc": 174
     },
@@ -1117,6 +1256,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 2,
+      "semi": 2,
       "bytes": 4802,
       "desc": 171
     },
@@ -1125,6 +1265,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 7,
+      "semi": 0,
       "bytes": 2928,
       "desc": 153
     },
@@ -1133,6 +1274,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 2,
+      "semi": 1,
       "bytes": 2778,
       "desc": 186
     },
@@ -1141,6 +1283,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 2,
+      "semi": 3,
       "bytes": 2048,
       "desc": 280
     },
@@ -1149,6 +1292,7 @@
       "long": 9,
       "notimp": 0,
       "passive": 4,
+      "semi": 4,
       "bytes": 5578,
       "desc": 187
     },
@@ -1157,6 +1301,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 4732,
       "desc": 221
     },
@@ -1165,7 +1310,8 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
-      "bytes": 3323,
+      "semi": 8,
+      "bytes": 3314,
       "desc": 214
     },
     "orc/skills/using-git-worktrees/SKILL.md": {
@@ -1173,6 +1319,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 5,
+      "semi": 0,
       "bytes": 3681,
       "desc": 174
     },
@@ -1181,6 +1328,7 @@
       "long": 6,
       "notimp": 0,
       "passive": 2,
+      "semi": 8,
       "bytes": 4469,
       "desc": 144
     },
@@ -1189,6 +1337,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 2,
       "bytes": 2368,
       "desc": 203
     },
@@ -1197,6 +1346,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 1,
       "bytes": 1637,
       "desc": 189
     },
@@ -1205,6 +1355,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 2821,
       "desc": 258
     },
@@ -1213,6 +1364,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 1,
+      "semi": 0,
       "bytes": 2929,
       "desc": 174
     },
@@ -1221,6 +1373,7 @@
       "long": 0,
       "notimp": 0,
       "passive": 0,
+      "semi": 0,
       "bytes": 204,
       "desc": 106
     },
@@ -1229,6 +1382,7 @@
       "long": 3,
       "notimp": 0,
       "passive": 5,
+      "semi": 2,
       "bytes": 3807,
       "desc": 298
     },
@@ -1237,6 +1391,7 @@
       "long": 4,
       "notimp": 0,
       "passive": 1,
+      "semi": 4,
       "bytes": 4624,
       "desc": 191
     },
@@ -1245,6 +1400,7 @@
       "long": 13,
       "notimp": 0,
       "passive": 4,
+      "semi": 14,
       "bytes": 10879,
       "desc": 280
     },
@@ -1252,8 +1408,9 @@
       "kind": "skill_refs",
       "long": 0,
       "notimp": 0,
-      "passive": 2,
-      "bytes": 4842,
+      "passive": 1,
+      "semi": 0,
+      "bytes": 4841,
       "desc": 261
     }
   }

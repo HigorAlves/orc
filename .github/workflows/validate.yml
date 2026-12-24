@@ -135,6 +135,19 @@ jobs:
       - name: Authoring standard (controlled language, size caps, ratchet)
         run: bash scripts/ci/verify-ste.sh
 
+      - name: Install Vale (pinned, checksum-verified)
+        env:
+          VALE_VERSION: 3.30.0
+          VALE_SHA256: 7405d6da97dc2484650a96fefad003f844ff968def2d7a816e6953f001ab4819
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/vale.tgz" "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          echo "${VALE_SHA256}  $RUNNER_TEMP/vale.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/vale.tgz" -C "$RUNNER_TEMP" vale
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Prose lint (Vale, ASD-STE100 rules on the lines a PR adds)
+        run: bash scripts/ci/verify-vale.sh
+
       - name: Always-on context cost ratchet
         run: bash scripts/ci/verify-context-cost.sh
 

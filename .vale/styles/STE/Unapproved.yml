@@ -1,0 +1,22 @@
+# AUTHORING-STANDARD.md §1, unapproved words.
+extends: substitution
+message: "Unapproved word: write '%s', not '%s'."
+level: error
+ignorecase: true
+swap:
+  should: must, or delete the sentence
+  might: can, or state the condition
+  'to leverage|leverag(?:es|ed|ing)': use
+  'utili[sz](?:e|es|ed|ing)': use
+  'ensure(?:s|d)?': verify
+  in order to: to
+  prior to: before
+  subsequently: then
+  'employ(?:s|ed|ing)?': use
+  make sure: verify
+  'terminate(?:s|d)?': stop
+  'commence(?:s|d)?': start
+  perhaps: nothing, and state the condition
+  ascertain: determine
+  approximately: about
+  'facilitate(?:s|d)?': allow or help

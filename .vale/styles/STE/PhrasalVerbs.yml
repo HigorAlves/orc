@@ -1,0 +1,14 @@
+# ASD-STE100 Rule 9.3. Tokens from danyuchn/asd-ste100-skill (MIT) @ d0840dc.
+extends: existence
+message: "'%s' is a phrasal verb (STE Rule 9.3). Use one plain verb: start, contact, read or return."
+level: error
+ignorecase: true
+tokens:
+  - 'spin(?:ning|s)? up'
+  - spun up
+  - 'kick(?:ing|s|ed)? off'
+  - 'reach(?:ing|es|ed)? out'
+  - 'div(?:e|es|ing|ed) into'
+  - dove into
+  - 'circl(?:e|es|ing|ed) back'
+  - 'touch(?:ing|es|ed)? base'

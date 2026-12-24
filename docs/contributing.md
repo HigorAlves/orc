@@ -18,15 +18,23 @@ Every command, agent and skill follows the **authoring standard** in [`orc/skill
 | Rule | Means |
 |---|---|
 | Restricted vocabulary | Use the term in [GLOSSARY.md](../GLOSSARY.md); never a synonym it lists under *Avoid*. |
-| No unapproved words | should, might, perhaps, ensure, in order to, prior to, subsequently, leverage as a verb. The lint fails on them. |
+| No unapproved words | should, might, perhaps, ensure, in order to, prior to, subsequently, leverage as a verb, phrasal verbs (spin up, kick off), marketing adjectives (robust, seamless). Vale fails on them. |
+| Short sentences, no semicolons | 20 words at most and one em-dash at most for each sentence. STE Rule 8.1 bans the semicolon: write two sentences. |
 | Steps of 15 words, one action, verb first | "Run the suite." A condition can open the step: "If the diff is empty, stop." Paths, flags and reasons go in a `NOTE:` line below. |
 | Notices before the step | `🛑` for irreversible or outward actions, `⚠️ Caution` for damage to the tree, `💡 Insight` for a fact the step depends on. |
 | Size caps | Command entry 6 KB, agent 8 KB, skill 6 KB without `references/`. |
 | Phase modules | A command keeps Phase 0 and the phase index resident; each later phase is a module under `orc/skills/phases/references/<command>/PHASE-<N>-<NAME>.md`, headed by `<!-- orc:<command>/P<N> -->`. |
 
-`scripts/ci/verify-ste.sh` enforces this as a ratchet against `scripts/ci/precision-baseline.json`: unapproved words fail outright; for an existing file the long-step, non-imperative, passive, byte and description counts may only fall; a new file meets every cap. Useful invocations:
+Two scripts enforce the standard:
+
+- `scripts/ci/verify-ste.sh` checks the structure and the counts as a ratchet against `scripts/ci/precision-baseline.json`. For an existing file, the long-step, non-imperative, passive, semicolon, byte and description counts may only fall. A new file meets every cap.
+- `scripts/ci/verify-vale.sh` runs [Vale](https://vale.sh) with the ASD-STE100 rules in `.vale/styles/STE`. Unapproved words fail in every agent-facing file. Semicolons, long sentences and a second em-dash fail on the lines that your branch adds or changes.
+
+Install Vale with `brew install vale`. Useful invocations:
 
 ```bash
+bash scripts/ci/verify-vale.sh                      # Vale on the lines your branch adds, uncommitted edits too
+vale orc/commands/qa.md                             # every Vale hit in one file, old lines too
 bash scripts/ci/verify-ste.sh --report              # worst files first
 bash scripts/ci/verify-ste.sh --where orc/commands/qa.md   # the offending lines in one file
 bash scripts/ci/verify-ste.sh --update              # tighten the baseline after a rewrite; commit it
