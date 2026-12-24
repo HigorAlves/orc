@@ -54,8 +54,8 @@ run link-pr --repo orc --url "https://github.com/o/r/pull/45" --number 45 --bran
 if jq -e '.sessions[0].linkedPRs[0].number == 45' "$reg" >/dev/null; then ok; else fail "link-pr: entry not recorded"; fi
 
 # --- sessions (route-from-state surface) ----------------------------------
-if run sessions --status paused | grep -q "feat-x"; then ok; else fail "sessions --status paused must list feat-x"; fi
-if run sessions --status in_progress | grep -q "feat-x"; then fail "sessions --status in_progress must NOT list a paused session"; else ok; fi
+if sessions_out="$(run sessions --status paused)" && grep -q "feat-x" <<< "$sessions_out"; then ok; else fail "sessions --status paused must list feat-x"; fi
+if sessions_out="$(run sessions --status in_progress)" && grep -q "feat-x" <<< "$sessions_out"; then fail "sessions --status in_progress must NOT list a paused session"; else ok; fi
 
 # --- digest write: replaces section, enforces 30-line/2KB cap -------------
 printf -- '- Done: phases 1-4\n- Next: phase 5 — dispatch implementer (plan.md)\n- Open decisions: none\n- Artifacts: plan.md\n- Suite: green @ abc1234\n' | run digest write - --branch feat/x >/dev/null

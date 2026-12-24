@@ -221,7 +221,7 @@ orc_ex__dur() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1" 
 orc_ex__font() { local f; for f in /System/Library/Fonts/Helvetica.ttc /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; do [ -f "$f" ] && { printf '%s' "$f"; return; }; done; }
 
 # drawtext needs an ffmpeg built with libfreetype; Homebrew-minimal builds lack it.
-orc_ex__has_drawtext() { ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' drawtext '; }
+orc_ex__has_drawtext() { grep -q ' drawtext ' < <(ffmpeg -hide_banner -filters 2>/dev/null); }
 
 orc_ex__card() { # <out.mp4> <title> <lines-joined-by-\n> <seconds>
   local out="$1" title="$2" lines="$3" secs="$4" ff="" font t1 t2

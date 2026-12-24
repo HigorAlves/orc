@@ -3,7 +3,8 @@
 #   skills:   name == dir name, kebab-case, <=64 chars; description present, <=1024 chars.
 #   agents:   name present and orc- prefixed; description present.
 #   commands: description present.
-#   all three: model/effort, when set, are values Claude Code accepts.
+#   all three: model/effort, when set, are values Claude Code accepts;
+#              a description with colon-space is quoted (ADR 0005).
 # Run from the repo root. An optional first argument lints another tree
 # (used by verify-frontmatter-fixtures.sh).
 set -euo pipefail
@@ -32,16 +33,31 @@ check_model_effort() {
   local file="$1" model effort
   model="$(fm_value "$file" model)"
   effort="$(fm_value "$file" effort)"
-  if [ -n "$model" ] && ! printf '%s' "$model" | grep -qE '^(inherit|haiku|sonnet|opus|fable|best|claude-[a-z0-9-]+)$'; then
+  if [ -n "$model" ] && ! grep -qE '^(inherit|haiku|sonnet|opus|fable|best|claude-[a-z0-9-]+)$' <<< "$model"; then
     echo "verify-frontmatter: $file model '$model' is not an alias (haiku|sonnet|opus|fable|best), inherit, or a claude-* ID"; status=1
   fi
-  if [ -n "$effort" ] && ! printf '%s' "$effort" | grep -qE '^(low|medium|high|xhigh|max)$'; then
+  if [ -n "$effort" ] && ! grep -qE '^(low|medium|high|xhigh|max)$' <<< "$effort"; then
     echo "verify-frontmatter: $file effort '$effort' is not one of low|medium|high|xhigh|max"; status=1
   fi
 }
 
+# ADR 0005: a plain (unquoted) description or when_to_use with ": " or a final ":"
+# is a second YAML mapping, so the whole frontmatter stops loading. Quote it.
+check_colon_space() {
+  local file="$1" key raw
+  for key in description when_to_use; do
+    raw="$(fm_value "$file" "$key")"
+    case "$raw" in ''|\"*|\'*|'>'*|'|'*) continue ;; esac
+    case "$raw" in
+      *': '*|*':') echo "verify-frontmatter: $file $key has an unquoted colon-space; quote the value (ADR 0005)"; status=1 ;;
+    esac
+  done
+}
+
 for f in orc/skills/*/SKILL.md orc/agents/*.md orc/commands/*.md; do
-  [ -f "$f" ] && check_model_effort "$f"
+  [ -f "$f" ] || continue
+  check_model_effort "$f"
+  check_colon_space "$f"
 done
 
 # Skills
@@ -55,7 +71,7 @@ for skill_md in orc/skills/*/SKILL.md; do
   if [ "$name" != "$dir" ]; then
     echo "verify-frontmatter: $skill_md name '$name' != directory '$dir'"; status=1
   fi
-  if ! printf '%s' "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+  if ! grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' <<< "$name"; then
     echo "verify-frontmatter: skill name '$name' is not kebab-case"; status=1
   fi
   if [ "${#name}" -gt 64 ]; then

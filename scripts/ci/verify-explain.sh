@@ -20,14 +20,14 @@ EOF
 bash "$cli" validate --segments "$tmp/good.json" >/dev/null && ok || fail "validate good"
 jq '.segments[1] |= del(.source)' "$tmp/good.json" > "$tmp/bad1.json"
 set +e; err="$(bash "$cli" validate --segments "$tmp/bad1.json" 2>&1)"; rc=$?; set -e
-[ "$rc" -eq 2 ] && printf '%s' "$err" | grep -q 's02' && ok || fail "clip without source must exit 2 naming s02"
+[ "$rc" -eq 2 ] && grep -q 's02' <<< "$err" && ok || fail "clip without source must exit 2 naming s02"
 jq '.segments[0] |= del(.narration)' "$tmp/good.json" > "$tmp/bad2.json"
 set +e; err="$(bash "$cli" validate --segments "$tmp/bad2.json" 2>&1)"; rc=$?; set -e
-[ "$rc" -eq 2 ] && printf '%s' "$err" | grep -q 's01' && ok || fail "missing narration must exit 2 naming s01"
+[ "$rc" -eq 2 ] && grep -q 's01' <<< "$err" && ok || fail "missing narration must exit 2 naming s01"
 
 jq '.segments[0].id = "../x"' "$tmp/good.json" > "$tmp/bad3.json"
 set +e; err="$(bash "$cli" validate --segments "$tmp/bad3.json" 2>&1)"; rc=$?; set -e
-[ "$rc" -eq 2 ] && printf '%s' "$err" | grep -q 'must be a slug' && ok || fail "non-slug id must exit 2 (path traversal guard)"
+[ "$rc" -eq 2 ] && grep -q 'must be a slug' <<< "$err" && ok || fail "non-slug id must exit 2 (path traversal guard)"
 cat > "$tmp/timed.json" <<'EOF'
 { "schema": 1, "branch": "feat-x", "style": "isometric", "voice": "af_heart",
   "facts": [ { "id": "f1", "claim": "Reports export to CSV", "source": "plan: slice 1" },
@@ -59,7 +59,7 @@ bash "$cli" setup >/dev/null
 [ -f "$XDG_CACHE_HOME/orc/explain/package-lock.json" ] && jq -e '.packages["node_modules/kokoro-js"].version == "1.2.1"' "$XDG_CACHE_HOME/orc/explain/package-lock.json" >/dev/null && ok || fail "setup must stage a lockfile pinning kokoro-js"
 [ -f "$XDG_CACHE_HOME/orc/explain/narrate.mjs" ] && [ -f "$XDG_CACHE_HOME/orc/explain/package.json" ] && ok || fail "setup must stage narrate.mjs + package.json"
 [ -f "$XDG_CACHE_HOME/orc/explain/animate-piece.mjs" ] && [ -f "$XDG_CACHE_HOME/orc/explain/animate.lock" ] && ok || fail "setup must stage animate-piece.mjs + animate.lock"
-ORC_ANIMATE_ROOT=/nonexistent bash "$cli" graphics --segments "$tmp/good.json" --work "$tmp/work" | grep -q 'fallback cards' && ok || fail "graphics without animate must exit 0 printing fallback cards"
+gfx_out="$(ORC_ANIMATE_ROOT=/nonexistent bash "$cli" graphics --segments "$tmp/good.json" --work "$tmp/work")" && grep -q 'fallback cards' <<< "$gfx_out" && ok || fail "graphics without animate must exit 0 printing fallback cards"
 
 if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
   mkdir -p "$tmp/qa/demo" "$tmp/work/narration"
@@ -70,7 +70,7 @@ if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
   [ -s "$tmp/qa/explainer-feat-x.mp4" ] && ok || fail "assemble output"
   d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp/qa/explainer-feat-x.mp4" | cut -d. -f1)"
   [ "$d" -ge 4 ] && [ "$d" -le 6 ] && ok || fail "duration must be ≈ 3s (card padded to narration) + 2s (clip padded to narration) (got ${d}s)"
-  ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$tmp/qa/explainer-feat-x.mp4" | grep -q audio && ok || fail "output must carry an audio track"
+  streams="$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$tmp/qa/explainer-feat-x.mp4")" && grep -q audio <<< "$streams" && ok || fail "output must carry an audio track"
   jq -e '.segments | length == 2 and .[1].start > 0 and .[1].end > .[1].start' "$tmp/work/measured.json" >/dev/null && ok || fail "assemble must write measured.json with real segment times"
   ffmpeg -v error -y -f lavfi -i anullsrc=r=24000:cl=mono -t 5 "$tmp/work/narration/s02.wav"
   set +e; err="$(bash "$cli" check --segments "$tmp/timed.json" --work "$tmp/work" 2>&1)"; rc=$?; set -e
