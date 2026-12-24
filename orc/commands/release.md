@@ -10,6 +10,7 @@ allowed-tools:
   - Glob
   - Grep
   - Skill
+  - Task
   - AskUserQuestion
   - Bash(git status:*)
   - Bash(git log:*)
@@ -43,7 +44,18 @@ Cut a release from the commit history: verify the tree is releasable, compute th
 - `--dry-run` — stop after the preview: compute the bump, render the evidence, write nothing, tag nothing.
 - `--tag-only` — skip the changelog and GitHub release; just create + push the annotated tag.
 
-## Workflow
+## Phases
+
+Modules live in `orc:phases` (`references/release/`). Entering a phase, Read exactly its module.
+
+| Phase | Module | Skipped when |
+|---|---|---|
+| 0 Detect context | resident, below | never |
+| 1 Preflight: clean tree + green suite | resident, below | never |
+| 2 Compute the bump | `orc:release/P2` | never |
+| 3 Preview + gate | `orc:release/P3` | never |
+| 4 Changelog | `orc:release/P4` | `--tag-only`, or `--dry-run` (it stops in P3) |
+| 5 Tag + publish | `orc:release/P5` | `--dry-run` (it stops in P3) |
 
 ### Phase 0 — Detect context
 
@@ -68,82 +80,6 @@ On any failure, print the danger callout and stop:
 ```
 
 4. Register state: `orc-state init --command release --total-phases 5`. Defer to `orc:state-protocol` for schema and rules; checkpoint each phase (`orc-state phase set <n>` + `orc-state digest write -`) so `/orc:resume` can continue an interrupted run.
-
-### Phase 2 — Compute the bump
-
-Invoke `orc:release-management` (announce it). Following it:
-
-1. Find the last tag (`git describe --tags --abbrev=0`; monorepo prefix-aware if the tag history says so). No tags → first release: propose an initial version instead of computing one.
-2. `git log <last-tag>..HEAD --no-merges` — classify every commit: breaking (`!` / `BREAKING CHANGE:`) → major, `feat` → minor, `fix`/`perf` → patch, rest → none; highest wins. Apply the pre-1.0 convention when the repo is pre-1.0.
-3. Resolve PR links per commit (`gh pr list --state merged --search "<sha>" --json number,url --limit 1`, or the `(#N)` suffix on squash-merge repos).
-
-Save the classified list to `${ORC_STATE_DIR}/<branch>/files/release-evidence.md`.
-
-### Phase 3 — Preview + gate
-
-Render the preview with the evidence — the commit list grouped by type is what makes the bump auditable:
-
-```markdown
-> **📋 Release preview**
->
-> `<last-tag>` → `<next-version>` (**<major|minor|patch>**) — <N> commits since <last-tag>.
-```
-
-```
-Breaking:
-  <sha7> <subject> (#PR)
-Features:
-  <sha7> <subject> (#PR)
-Fixes:
-  <sha7> <subject> (#PR)
-Other (no bump):
-  <sha7> <subject>
-```
-
-If `--dry-run`: stop here, mark the session `status: done` with `dry_run: true` in the checkpoint.
-
-Print the gate headline (`**⛔ Gate — release**`, per `orc:callouts`), then `AskUserQuestion`:
-
-- "Release `<next-version>` — proceed"
-- "Override the bump — pick major / minor / patch myself" (re-render the preview with the chosen version, then re-gate)
-- "Abort"
-
-### Phase 4 — Changelog
-
-Skip this phase entirely when `--tag-only`.
-
-- Repo **has** a changelog file (`CHANGELOG.md` or equivalent): prepend the new version section — grouped breaking/features/fixes with PR links, matching the file's existing style — and commit it (`chore(release): <next-version>`, per `orc:git-commit`).
-- Repo has **no** changelog file: do not create one silently. `AskUserQuestion`: "Create CHANGELOG.md?" — *Create it* / *Skip — release notes only*. Only create on explicit consent.
-
-Either way, write the notes for this version to `${ORC_STATE_DIR}/<branch>/files/release-notes.md` — Phase 5 uses it.
-
-### Phase 5 — Tag + publish
-
-1. Annotated tag, then push:
-
-   ```bash
-   git tag -a "<next-version>" -m "<next-version>"
-   git push origin "<next-version>"
-   ```
-
-   (Plus the changelog commit push if Phase 4 committed one.)
-
-2. Unless `--tag-only`:
-
-   ```bash
-   gh release create "<next-version>" --title "<next-version>" \
-     --notes-file "${ORC_STATE_DIR}/<branch>/files/release-notes.md"
-   ```
-
-   Fall back to `--generate-notes` only if the notes file is missing.
-
-3. Update the checkpoint to `status: done` with the version and URLs, then echo:
-
-```markdown
-> **➡️ Released**
->
-> Tag: `<next-version>` · Release: <gh release URL> · Compare: <repo>/compare/<last-tag>...<next-version>
-```
 
 ## Iron rules
 

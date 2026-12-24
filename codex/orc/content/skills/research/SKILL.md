@@ -8,7 +8,7 @@ metadata:
   source: Vendored from https://github.com/mattpocock/skills @ 5beb35b
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Start a **background agent** to do the research, so you keep working while it reads.
 
 Its job:
 

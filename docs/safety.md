@@ -22,7 +22,7 @@ Eight rules, injected at every session start by the `using-orc` skill. The hooks
 5. No AI attribution in code, commits or PRs.
 6. No multi-phase work without `.orc/` checkpoints.
 7. No silent broadcast in workspace mode: repo-touching commands need an explicit target flag or a confirming prompt.
-8. No PR over the size budget (default 300 LOC) without a recorded choice: stack it, record a `Size-budget-override:` trailer, or abort.
+8. No PR over the size budget (default 3000 LOC) without a recorded choice: stack it, record a `Size-budget-override:` trailer, or abort.
 
 ## Guardrails enforced by hooks, not vibes
 

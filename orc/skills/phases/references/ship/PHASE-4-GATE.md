@@ -3,15 +3,17 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 
 # Phase 4 — Branch completion + PR preview (one gate)
 
-1. Invoke `orc:finishing-a-development-branch` in its caller-supplied preview mode.
-2. Pass the composed title and body from orc:ship/P3.
-3. Let the skill render the preview and ask its ONE question (options below).
-4. At `--auto=full` with `prMode` settled, open as previewed without asking.
-5. In that case, echo the settled-decision line.
-6. At `guided` or `manual`, always ask.
-7. If the outcome is "open PR" and `--no-size-gate` is absent, Read `orc:ship/P4.5`.
-8. If the outcome is "open PR" and `--no-size-gate` is present, Read `orc:ship/P5`.
-9. For any other outcome, follow the skill's follow-up for that path.
+1. If orc:ship/P3 found docs drift, print a `⚠️ Caution` callout first.
+2. List each drift finding on one line: the doc `path:line` and the fix.
+3. Invoke `orc:finishing-a-development-branch` in its caller-supplied preview mode.
+4. Pass the composed title and body from orc:ship/P3.
+5. Let the skill render the preview and ask its ONE question (options below).
+6. At `--auto=full` with `prMode` settled, open as previewed without asking.
+7. In that case, echo the settled-decision line.
+8. At `guided` or `manual`, always ask.
+9. If the outcome is "open PR" and `--no-size-gate` is absent, Read `orc:ship/P4.5`.
+10. If the outcome is "open PR" and `--no-size-gate` is present, Read `orc:ship/P5`.
+11. For any other outcome, follow the skill's follow-up for that path.
 
 Options, one `AskUserQuestion`:
 

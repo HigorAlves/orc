@@ -20,7 +20,7 @@ command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/nul
 # Only intercept message-bearing commands — including compound commands
 # (`true && git commit …`) and `git -C <path> commit`.
 msg_cmd_re='(^|[;&|][[:space:]]*)(git([[:space:]]+-[Cc][[:space:]]*[^[:space:]]+)*[[:space:]]+commit|gh[[:space:]]+(pr|issue)[[:space:]]+(create|edit))([[:space:]]|$)'
-if ! printf '%s' "$command" | grep -qE "$msg_cmd_re"; then
+if ! grep -qE "$msg_cmd_re" <<< "$command"; then
   exit 0
 fi
 
@@ -42,7 +42,7 @@ patterns=(
 
 matched=""
 for p in "${patterns[@]}"; do
-  if printf '%s' "$command" | grep -qiE "$p"; then
+  if grep -qiE "$p" <<< "$command"; then
     matched="$p"
     break
   fi

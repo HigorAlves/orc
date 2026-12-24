@@ -10,6 +10,14 @@ _Loaded on demand (orc:phases protocol). Do not run this phase from memory — t
 5. If the match is borderline (one file, or a path that only resembles the list), ask via `AskUserQuestion`: force security review / skip it / auto.
 6. Give each agent the inputs listed below, by path, in a brief under 400 words.
 7. In multi-PR mode, dispatch one `orc-pr-reviewer` per PR, each with `repo` and `repoPath`.
+8. Read `references/COUNCIL.md` once.
+9. Match the changed files against its path rules.
+10. Dispatch each matched council reviewer in the same response, in parallel.
+11. If `--council`, dispatch all six council reviewers.
+12. Run its Compliance steps: one `orc-compliance-reviewer` per declared regime.
+13. Never give `orc-second-opinion` another reviewer's findings.
+14. Unless every changed file is a doc or a test, dispatch `orc-docs-keeper` in parallel.
+15. Give `orc-docs-keeper` the PR ref and the diff path only.
 
 Security paths:
 
@@ -31,4 +39,6 @@ Inputs for every agent:
 
 `orc-pr-reviewer` also gets the spec content from P1 when found.
 
-NOTE: brief discipline per `orc:dispatching-parallel-agents`: pass content by path, never inline the diff. Both agents return strict JSON per `orc:review-contract` (`summary`, `findings[]`).
+NOTE: `orc-docs-keeper` runs on haiku, so it runs on every code diff, not only on public-surface paths. A docs-only or tests-only diff cannot drift docs. Its findings merge in orc:code-review/P4 like any other reviewer's.
+
+NOTE: brief discipline per `orc:dispatching-parallel-agents`: pass content by path, never inline the diff. Every agent returns strict JSON per `orc:review-contract` (`summary`, `findings[]`). The security paths stay as they are. The council path rules add reviewers, never remove one.

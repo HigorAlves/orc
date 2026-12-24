@@ -1,0 +1,7 @@
+# AUTHORING-STANDARD.md §2: one em-dash at most. A second clause is a second sentence.
+extends: occurrence
+message: "Use one em-dash per sentence at most. Write a second sentence."
+level: warning
+scope: sentence
+max: 1
+token: '—'

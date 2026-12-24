@@ -69,7 +69,7 @@ to be "$0 of $0", not "$NaN of $undefined".
 
 ### Phase 3 — Write the regression test (TDD red)
 
-`/orc:debug` invokes `orc:tdd`. You write the test from the diagnosis, run the suite, watch it fail with the expected message. Commit the failing test on a fix branch (the PreToolUse hook keeps you off `main`). For complex regression tests (multi-branch state machines, async coordination, integration boundaries), a gate offers to dispatch `orc-test-author` instead of writing inline — this one is a single assertion, so inline it is.
+`/orc:debug` invokes `orc:tdd`. You write the test from the diagnosis, run the suite, watch it fail with the expected message. Commit the failing test on a fix branch (the PreToolUse hook keeps you off `main`). For a complex regression test (multi-branch state machines, async coordination, integration boundaries), a gate offers to dispatch `orc-test-designer` and then `orc-test-writer`. This test is a single assertion, so you write it inline instead.
 
 ### Phase 4 — Fix
 

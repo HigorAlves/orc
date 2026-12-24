@@ -16,7 +16,7 @@ command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/nul
 # Only intercept commits and pushes — including compound commands
 # (`cd x && git push`, `npm test; git commit`) and `git -C <path>`.
 git_subcmd_re='(^|[;&|][[:space:]]*)git([[:space:]]+-[Cc][[:space:]]*[^[:space:]]+)*[[:space:]]+(commit|push)([[:space:]]|$)'
-if ! printf '%s' "$command" | grep -qE "$git_subcmd_re"; then
+if ! grep -qE "$git_subcmd_re" <<< "$command"; then
   exit 0
 fi
 
@@ -33,7 +33,7 @@ done
 case "$is_protected" in
   1)
     op="commit"
-    if printf '%s' "$command" | grep -qE '(^|[;&|][[:space:]]*)git([[:space:]]+-[Cc][[:space:]]*[^[:space:]]+)*[[:space:]]+push([[:space:]]|$)'; then
+    if grep -qE '(^|[;&|][[:space:]]*)git([[:space:]]+-[Cc][[:space:]]*[^[:space:]]+)*[[:space:]]+push([[:space:]]|$)' <<< "$command"; then
       op="push"
     fi
     reason="orc iron rule #1: '$branch' is a protected branch. Prefer a feature branch (git checkout -b feat/…). Approve only if the user explicitly chose to $op on '$branch'."

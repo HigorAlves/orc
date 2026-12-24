@@ -4,7 +4,7 @@
 _Loaded on demand via orc-phases. Do not run this phase from memory — this file is the phase._
 
 
-For `--type=feature|refactor`: invoke `orc-writing-plans`, optionally `orc-grilling` if scope ≥ medium. Saves `${ORC_STATE_DIR}/<branch>/files/plan.md`.
+For `--type=feature|refactor`: first map the code per orc-plan/DISCOVERY (dispatches `orc-code-mapper`, saves `files/code-map.json`). Then invoke `orc-writing-plans`, optionally `orc-grilling` if scope ≥ medium. Saves `${ORC_STATE_DIR}/<branch>/files/plan.md`.
 
 In workspace mode, the plan template MUST include:
 
@@ -25,4 +25,13 @@ the available user-question tool (or ask in chat) (after plan drafted):
 - Decompose into issues (orc-to-issues) — for big plans
 - Abort
 ```
+
+The `Plan looks good — proceed` option carries a `preview` (`orc-gates` §3), as in `orc-plan/P4`:
+
+- Risk block, in this order:
+  - the plan's `Risk` level and its three scores
+  - its `Rollback` line and what a revert does not undo
+- Slice table: `#`, title, `est_loc`, `parallel_group`, `depends_on`.
+
+NOTE: at `full`, the contract gate shows the same risk block above its slice list. For `--type=bug`, the diagnosis has no risk block. Omit it.
 

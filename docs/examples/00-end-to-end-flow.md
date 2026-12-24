@@ -74,7 +74,7 @@ orc: ✓ Plan approved — slices.json ledger installed via orc-state slice init
      ⚙ Phase 4 — Start
      [invokes orc:using-git-worktrees → .orc/.worktrees/feat-csv-export]
      [slice-1 test is a single assertion → orc:tdd inline; a complex
-      first test would dispatch orc-test-author instead]
+      first test would dispatch orc-test-designer → orc-test-writer]
      [runs the test → fails with "Cannot find module '../export/csv'"]
      [commits the failing test on branch feat/csv-export]
 

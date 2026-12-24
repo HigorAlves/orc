@@ -58,6 +58,7 @@ Dispatch `orc-ci-investigator` via `Task`. Pass:
 
 - The resolved ref (PR number / branch) and pinned run ID when `--run` was given.
 - The head SHA and a short diff summary (`git log -5 --oneline`) for drift correlation.
+- `reruns: <n>` — the run's `attempt` (`gh run view <id> --json attempt`) minus 1.
 - **Workspace mode only**: `repo`, `repoPath` per targeted PR.
 
 The agent returns the structured diagnosis (verdict + evidence table + fix list). Save it verbatim to `${ORC_STATE_DIR}/<branch>/files/ci-diagnosis.md`, bump checkpoint to phase 2.

@@ -49,7 +49,7 @@ orc_qv__font() { # first usable font file for drawtext, or empty (fontconfig fal
 
 orc_qv__card() { # <out.webm> <title> <subtitle> <seconds> <WxH>
   local out="$1" title="$2" sub="$3" secs="$4" size="$5" font tf1 tf2 ff=""
-  if ! ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' drawtext '; then
+  if ! grep -q ' drawtext ' < <(ffmpeg -hide_banner -filters 2>/dev/null); then
     # ffmpeg built without libfreetype: blank card (chapters.json still carries titles)
     ffmpeg -nostdin -v error -y -f lavfi -i "color=c=0x1d1d1b:s=$size:d=$secs" -r 25 -c:v libvpx -b:v 1M -an "$out"
     return

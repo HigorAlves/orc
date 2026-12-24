@@ -39,7 +39,7 @@ export const loop: Phase[] = [
   {
     cmd: "/orc:start", name: "Start", gate: false,
     summary: "An isolated worktree and the first failing test, before any production code exists.",
-    steps: ["Create a worktree off main.", "Write the slice-1 test with orc-test-author.", "Run it and watch it fail for the right reason.", "Checkpoint, so the next session starts here."],
+    steps: ["Create a worktree off main.", "Design slice-1 scenarios, then write the failing tests.", "Run it and watch it fail for the right reason.", "Checkpoint, so the next session starts here."],
     artifact: ["$ npm test export.test.ts", "✗ exports reports as CSV", "  expected 'text/csv'", "  received undefined          red, as planned"],
   },
   {
@@ -56,7 +56,7 @@ export const loop: Phase[] = [
   },
   {
     cmd: "/orc:ship", name: "Ship", gate: true,
-    summary: "A terse PR body with evidence and a merge-danger line, behind one preview and a 300-line budget.",
+    summary: "A terse PR body with evidence and a merge-danger line, behind one preview and a 3000-line budget.",
     steps: ["Verify the suite and the branch.", "Compose the body: why, how tested, door and blast radius.", "Check the size budget; stack if over.", "Open the PR after the preview gate."],
     artifact: ["feat(reports): add CSV export", "", "## How tested", "Tests: 58 pass. QA: 5/5 criteria, staging.", "", "Door: two-way · Blast radius: reports page", "Resolves PROJ-142"],
   },
@@ -111,7 +111,7 @@ export const guardrails = [
   { chip: "pre-destructive-git-check.sh", title: "Destructive git asks first", body: "reset --hard, clean -f, branch -D and force-push need a keystroke. Lease-protected pushes pass." },
   { chip: "no backend", title: "100% local", body: "No orc servers and no telemetry. Network use is GitHub for releases and the MCP servers you add." },
   { chip: "/orc:qa", title: "Evidence, not adjectives", body: "\"QA passed\" needs a packet: per-criterion screenshots, a recording, console, HAR and narrated steps." },
-  { chip: "pr-size-budget", title: "PRs a human can review", body: "Over 300 lines, orc stacks the branch or asks you to record why. It never ships big silently." },
+  { chip: "pr-size-budget", title: "PRs a human can review", body: "Over 3000 lines, orc stacks the branch or asks you to record why. It never ships big silently." },
 ]
 
 export const alerts = [

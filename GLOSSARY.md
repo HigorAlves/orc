@@ -37,7 +37,7 @@ _Avoid_: task, step, ticket (tickets live on the tracker)
 Everything that can be worked on now because its prerequisites are settled: the open, unblocked tickets on a wayfinder map; the questions a grilling round can ask; the slices whose `dependsOn` are all committed.
 
 **Escalation**:
-An implementer or investigator stopping with a named condition (can't go green after three attempts, ambiguous slice, new dependency, out-of-scope file) and two or three options for the user. Re-entered with `SendMessage`, never re-dispatched blind.
+An agent stopping with one **escalation reason**, the place, and two or three options for the user. The reasons are `plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope` and `other`. `orc:agent-rules` defines them. The caller re-enters the agent with `SendMessage` and never re-dispatches it blind.
 
 **Evidence packet**:
 The artifacts in `.orc/<branch>/files/qa/` that back a "QA passed" claim: per-criterion screenshots, the stitched video, `qa-manifest.json`, console, HAR, narrated steps. No packet, no claim.
@@ -49,10 +49,13 @@ A named place browser QA runs against (`.orc/targets.json`): `local` boots the D
 The browser automation behind `orc:browser-qa`: Playwright (primary), the agent-browser CLI, or Claude-in-Chrome.
 
 **Investigator / Executor**:
-The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, architects); an executor changes the tree (implementer, code-fixer, test-author, env-provisioner, QA validator). Investigators carry no Write or Edit.
+The two agent roles. An investigator reads and reports (reviewer, debug investigator, CI investigator, test designer, architects). An executor changes the tree (implementer, code-fixer, test writer, env-provisioner, QA validator). Investigators carry no Write or Edit.
+
+**Locked test**:
+A test file that exists on the default branch. An agent can add cases to it. It never deletes, renames, skips or weakens one. A conflict is a `plan_wrong` escalation.
 
 **Size budget**:
-The soft 300 LOC per-PR limit (additions plus deletions after exclusions). Over budget means stack, abort, or open big with a `Size-budget-override:` trailer that records the reason.
+The soft 3000 LOC per-PR limit (additions plus deletions after exclusions). Over budget means stack, abort, or open big with a `Size-budget-override:` trailer that records the reason.
 
 **Train**:
 A release-sized batch of related changes landing as independent PRs, with the version bumped in the last one. A **mega-train** lands as one PR under a size-budget override.

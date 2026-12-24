@@ -35,7 +35,7 @@ type Option struct {
 // Options is the full set of tunables. Keep in sync with the plugin's docs.
 var Options = []Option{
 	{Key: "pr_size_budget", Env: "ORC_PR_LOC_BUDGET", Kind: KindInt,
-		Desc: "Soft LOC budget for a PR (default 300)."},
+		Desc: "Soft LOC budget for a PR (default 3000)."},
 	{Key: "protected_branches", Env: "ORC_PROTECTED_BRANCHES", Kind: KindString,
 		Desc: "Comma-separated branches that require confirmation to commit/push."},
 	{Key: "skip_tool_check", Env: "ORC_SKIP_TOOL_CHECK", Kind: KindBool,

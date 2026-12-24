@@ -1,6 +1,6 @@
 ---
 name: pr-size-budget
-description: Use when opening a PR or planning slices — defines the soft 300 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax.
+description: Use when opening a PR or planning slices — defines the soft 3000 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax.
 ---
 
 # PR size budget
@@ -21,7 +21,7 @@ Highest precedence wins:
 2. **Environment** — `$ORC_PR_LOC_BUDGET` (per-shop default, e.g. set in shell init).
 3. **Per-repo config** — `<repo_root>/.orc/pr-budget.json#budget`.
 4. **Plugin setting** — userConfig `pr_size_budget` (prompted at plugin enable; exported as `CLAUDE_PLUGIN_OPTION_PR_SIZE_BUDGET`). Per-repo intent deliberately beats this per-user default.
-5. **Built-in default** — `300`.
+5. **Built-in default** — `3000`.
 
 `--no-size-gate` bypasses the gate entirely (records nothing in the PR body). Use sparingly — typically only for emergency fixes where review-cycle time is the dominant cost.
 

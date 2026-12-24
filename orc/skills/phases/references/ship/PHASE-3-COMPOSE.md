@@ -11,6 +11,10 @@ Compose before asking anything: the completion decision and the PR preview then 
 4. Run `orc-state get --field jiraTicket` (read-for-data per `orc:state-protocol`).
 5. If a ticket is bound, append the Jira trailer as the last body line.
 6. If `jiraTicket` is empty, skip the trailer silently.
+7. Dispatch `orc-docs-keeper` via `Task` on the branch diff `<base>...HEAD`.
+8. Keep its findings for the orc:ship/P4 preview. Never block on them.
+
+NOTE: docs drift is advice. The P4 preview shows it as a Caution. The user decides whether to fix it first.
 
 ## Terse body (default)
 

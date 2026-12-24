@@ -1,0 +1,14 @@
+# Marketing adjectives. Tokens from danyuchn/asd-ste100-skill (MIT) @ d0840dc.
+extends: existence
+message: "'%s' claims quality. Delete it, or give the measurement."
+level: error
+ignorecase: true
+tokens:
+  - 'seamless(?:ly)?'
+  - 'robust(?:ly)?'
+  - cutting-edge
+  - 'effortless(?:ly)?'
+  - 'blazing[- ]fast'
+  - world-class
+  - state-of-the-art
+  - 'game-chang(?:ing|er)'

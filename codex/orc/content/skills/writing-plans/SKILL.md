@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Write a comprehensive implementation plan of bite-sized TDD tasks that an engineer with zero codebase context could execute — exact files, code, tests, and verification steps
+description: Cut a spec into vertical slices that an engineer with no context can build — files, done_when checks, est_loc, dependencies, a risk score and a rollback. No code in the plan.
 when_to_use: Use when you have a spec or requirements for a multi-step task, before touching code.
 license: MIT
 metadata:
@@ -12,99 +12,78 @@ metadata:
 
 ## Overview
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write the plan for an engineer who knows nothing of this codebase and does not know good test design well. For each slice, give the files to change, what to test and how to show that the slice is done.
 
-Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
+The plan names files and checks. It holds no code and no pseudocode: `orc-implementer` picks the shape of the code and builds each slice test-first (`orc-tdd`).
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+Save the plan to `.orc/<branch>/files/plan.md`. `$orc-plan` Phase 2 and `$orc-flow` Phase 3 call this skill. Read [TEMPLATE.md](references/TEMPLATE.md) before you write the file.
 
-**Context:** Run this in a dedicated worktree (created by the brainstorming skill).
+## Scope
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+If the spec covers several independent subsystems, plan the one that the spec is about. Write the split under Assumptions and suggest one plan for each other subsystem. Each plan gives working, testable software on its own.
 
-## Scope Check
+## Files
 
-If the spec covers multiple independent subsystems, brainstorming splits it into sub-project specs. If it didn't, suggest separate plans — one per subsystem. Each plan produces working, testable software on its own.
+Before you cut the slices, list the files that the change creates or changes, and what each file is for. In an existing codebase, follow `orc-code-discovery`. When a Graphify graph exists, `graphify query` and `graphify path` show the modules that a change touches. Otherwise use Glob and Grep.
 
-## File Structure
+- Give each file one clear purpose. Prefer small, focused files to large files that do too much.
+- Keep files that change together in the same place. Split by purpose, not by technical layer.
+- Follow the patterns of the codebase. You can plan a split of a file that is too large.
 
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in. In an existing codebase, follow `orc-code-discovery` to locate the relevant files cheaply — when a Graphify code graph is available, `graphify query`/`path` surfaces which modules a change touches and how they connect, so you map the file list without reading the whole tree; fall back to Glob/Grep otherwise.
+## Slices
 
-- Design units with clear boundaries and well-defined interfaces. Each file has one clear responsibility.
-- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
-- Files that change together live together. Split by responsibility, not by technical layer.
-- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
+- Make each slice one vertical change that one commit can hold: a test, the code, one behaviour.
+- Do not plan a horizontal layer. Make slice 1 the thinnest end-to-end path that proves the approach.
+- List the files of the slice in `touchpoints`. Confirm each file with the graph or Grep.
+- Write in `done_when` the lines that a check can fail: a test or command and its result.
+- Set `depends_on` only when you cannot build and test the slice without the other slice.
+- Write what the slice changes in one or two sentences. Do not write code.
 
-This structure informs the task decomposition. Each task produces self-contained changes that make sense independently.
+## LOC budget
 
-## Bite-Sized Task Granularity
+Each slice produces a diff small enough to review in one sitting. Target **≤ `${ORC_PR_LOC_BUDGET:-3000}` LOC per task** (additions plus deletions, tests included, after exclusions). Defer to `orc-pr-size-budget` for the exclusion list and the resolution order.
 
-**Each step is one action (2-5 minutes):**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+Give every slice an honest `est_loc: <int>`. Read [LOC-BUDGET.md](references/LOC-BUDGET.md) for the formula, the Graphify blast-radius refinement and the **1.5× budget** signal (split further, or mark `ships_as_stack: true`).
 
-## LOC Budget Heuristic
+## Risk and rollback
 
-Each task produces a diff small enough to review in one sitting. Target **≤ 300 LOC per task** (additions + deletions, post-exclusion — lockfiles, generated code, snapshots, and migrations don't count). Defer to `orc-pr-size-budget` for the exclusion list and resolution order (env var, per-repo config, default).
+Score the plan before you cut the slices. Risk = blast radius × reversibility × data sensitivity, each 1 to 3. The product sets the level: low up to 4, medium up to 11, high from 12.
 
-Add an `est_loc: <int>` field to every task header. Read [LOC-BUDGET.md](references/LOC-BUDGET.md) for the estimate heuristic, the Graphify blast-radius refinement, the **1.5× budget** signal (split further, or mark `ships_as_stack: true`), and the budget-contract rule the implementer escalates on.
+- Plan for that level. If the code shows a higher risk, raise the level and say why under Assumptions.
+- Treat a slice that changes CI, CODEOWNERS or a lockfile as high risk.
+- At high risk, keep each slice small and write `Migration` or `Flags`. If neither applies, give the reason under Assumptions.
+- Write a rollback that a person can follow. Say what a revert does not undo: data, external state, sent messages.
 
-## Per-slice concurrency + acceptance annotations (mandatory)
+The rubric for each score and the header lines are in [TEMPLATE.md](references/TEMPLATE.md).
 
-Every slice header also carries — same vocabulary `orc-jira-architect` emits for Jira tasks, so one contract covers both surfaces:
+## Assumptions and out of scope
 
-```markdown
-### Slice 3 — POST /export endpoint
-- repo: api                # workspace mode only
-- est_loc: 140
-- touchpoints: src/routes/export.ts, test/export.test.ts
-- parallel_group: 2
-- depends_on: [1]
-- acceptance:
-  - POST /export returns 202 + a Location header
-  - row-stream test covers a 10k-row report
-```
+- Write each gap that you filled with a default under **Assumptions**. The implementer and QA read it.
+- Write each non-goal under **Out of scope**. The person at the plan gate reads it.
+- If the implementer must not do something, write it under Assumptions too.
 
-Field semantics (`touchpoints` evidence rule, the `parallel_group` disjointness test, `depends_on`, testable `acceptance`): [TEMPLATE.md](references/TEMPLATE.md), "Slice header fields".
+## No placeholders
 
-On plan approval, the dispatching command copies these annotations into the `slices.json` ledger (`orc-state slice init`; shape per `orc-state-protocol`) — consumers read the ledger, not the prose.
+Each slice holds the real content that an engineer needs. These are plan failures:
 
-## Plan Document Header and Task Structure
+- "TBD", "TODO", "implement later" or "fill in details".
+- "Add error handling", "add validation" or "handle edge cases".
+- "Write tests for the above", with no behaviour and no place where the test checks it.
+- "Same as slice 2": repeat the content, because the engineer can read the slices out of order.
+- A `done_when` line with no result to observe, such as "works correctly".
+- A type, function or method that no slice adds and that the code does not have.
 
-Every plan starts with the mandatory header and lays out each task as numbered checkbox steps (failing test → run → implement → run → commit) with exact paths and code. Read [TEMPLATE.md](references/TEMPLATE.md) before writing the plan file.
+## Self-review
 
-## No Placeholders
+After you write the whole plan, run the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md). In short:
 
-Every step must contain the actual content an engineer needs. These are **plan failures** — never write them:
-- "TBD", "TODO", "implement later", "fill in details"
-- "Add appropriate error handling" / "add validation" / "handle edge cases"
-- "Write tests for the above" (without actual test code)
-- "Similar to Task N" (repeat the code — the engineer may be reading tasks out of order)
-- Steps that describe what to do without showing how (code blocks required for code steps)
-- References to types, functions, or methods not defined in any task
+1. **Spec coverage**: for each requirement, find the slice that builds it and the `done_when` line that proves it.
+2. **Placeholders**: search the plan for the patterns above and correct them.
+3. **Names**: a later slice uses the names that an earlier slice adds. `clearLayers()` then `clearFullLayers()` is a defect.
+4. **Risk**: the level matches the three scores, and the rollback says what a revert does not undo.
 
-## Remember
-- Exact file paths always
-- Complete code in every step — if a step changes code, show the code
-- Exact commands with expected output
-- DRY, YAGNI, TDD, frequent commits
+Correct each problem in place. If a requirement has no slice, add the slice.
 
-## Self-Review
+## Execution handoff
 
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
-
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
-
-**2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
-
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
-
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
-
-## Execution Handoff
-
-After saving the plan, offer the execution choice (subagent-driven or inline). Read [HANDOFF.md](references/HANDOFF.md) for the prompt text and the required sub-skill per choice.
+Inside `$orc-plan`, the plan gate comes next. Standalone, read [HANDOFF.md](references/HANDOFF.md) for the execution choice.
