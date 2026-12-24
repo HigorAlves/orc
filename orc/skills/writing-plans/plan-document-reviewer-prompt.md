@@ -11,19 +11,25 @@ Run this check on your own plan before the plan gate (`orc:plan/P4`). You can al
 | Area | What to look for |
 |------|------------------|
 | Completeness | TODOs, placeholders, unfinished slices, `done_when` lines with no result to observe |
-| The spec | each requirement has a slice and an `acceptance` line; each `acceptance` line has a `done_when` line; no large addition of scope |
-| Slices | each slice is one vertical change that one commit can hold; its own `touchpoints`, or a `depends_on` on the slice that shares them |
-| No code | no code and no pseudocode in the plan; files and checks only |
-| Risk | the level matches the three scores; a CI, CODEOWNERS or lockfile change makes it high; a high plan has `Migration`, `Flags` or the reason for neither |
-| Rollback | a person can follow it; it says what a revert does not undo |
-| Scope | each default is under Assumptions; each non-goal is under Out of scope; neither lives only in the Approach |
+| The spec | Each requirement has a slice and an `acceptance` line. Each `acceptance` line has a `done_when` line. No large addition of scope. |
+| Slices | Each slice is one vertical change that one commit can hold. Each slice has its own `touchpoints`, or a `depends_on` on the slice that shares them. |
+| No code | The plan holds files and checks only: no code and no pseudocode. |
+| Risk | The level matches the three scores. A CI, CODEOWNERS or lockfile change makes it high. A high plan has `Migration`, `Flags` or the reason for neither. |
+| Rollback | A person can follow it. It says what a revert does not undo. |
+| Scope | Each default is under Assumptions. Each non-goal is under Out of scope. Neither lives only in the Approach. |
 | Buildable | an engineer can follow the plan without a question |
 
 ## Calibration
 
-Correct only a problem that causes a real failure in the build: an engineer who builds the wrong thing, or cannot go on. A wording or a style preference is not a problem.
+Correct only a problem that causes a real failure in the build. A real failure means that an engineer builds the wrong thing or cannot continue. A wording or a style preference is not a problem.
 
-A serious gap is a requirement that the plan misses, slices that contradict, placeholder content, a missing rollback, or a slice too vague to build.
+A serious gap is one of these:
+
+- a requirement that the plan misses
+- slices that contradict
+- placeholder content
+- a missing rollback
+- a slice too vague to build
 
 ## Result
 

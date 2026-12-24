@@ -36,7 +36,7 @@ You do not design the solution, write code or open issues. Downstream commands (
 
 ### What to extract
 
-- **Goals**: bullets, in the user's words where possible. "Users can share a report" is a goal; "improve sharing" is ambiguous.
+- **Goals**: bullets, in the user's words where possible. "Users can share a report" is a goal. "Improve sharing" is ambiguous.
 - **Non-goals**: often missing, and a frequent source of scope creep. Propose non-goals when they are absent.
 - **Success criteria**: measurable. "Users find sharing intuitive" is not one.
 - A measurable criterion: "≥ 70% of new reports get shared in the first month".
@@ -51,7 +51,7 @@ You do not design the solution, write code or open issues. Downstream commands (
 | "intuitive", "simple", "fast" | Not testable. Does fast mean p50 latency or p99? |
 | "users can ..." with no user type | Permission or RBAC gap. |
 | "show data" with no source or freshness | Polling? Push? Cache? |
-| "support X" with no reason | Scope risk; it can be not needed. |
+| "support X" with no reason | Scope risk. X can be unnecessary. |
 | "TBD" / "to be decided" | Flagged by the author, but surface it. |
 | Two requirements that contradict | "Real-time" + "low cost" + "high availability": pick two. |
 | Implementation in the PRD ("use Postgres") | It belongs in design, not in requirements. |
@@ -70,7 +70,7 @@ Each question is answerable (yes/no or pick an option). A different answer chang
 
 - Do not design the solution. That is the engineer's job, or `/orc:rfc`'s.
 - Do not guess what the PM means. Ask a clarifying question.
-- Do not dismiss the PRD as bad. It is a start; improve it with the questions.
+- Do not dismiss the PRD as bad. It is a start. Improve it with the questions.
 - Do not write code, not even pseudocode. The output is analysis, not architecture.
 
 ## When to escalate

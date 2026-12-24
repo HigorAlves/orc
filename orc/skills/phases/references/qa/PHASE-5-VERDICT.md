@@ -10,7 +10,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 5. Copy the acceptance rows from the packet's `qa-manifest.json` `acceptance[]`; never re-derive them from prose.
 6. Mark an un-scoreable criterion `result: "skipped"` with the manifest's `note`, visibly.
 7. If the manifest is missing or a criterion lacks a result, record incomplete evidence.
-8. If the manifest has an `a11y` field, add one `kind: "a11y"` row by the a11y rule below.
+8. If the manifest has an `a11y` field, add one `kind: "a11y"` row per the A11y rule.
 9. Compute the `verdict` with the verdict rule below.
 10. Stamp `headSha` and `generatedAt`.
 11. Append the QA block below to `.orc/<branch>/files/progress.md`.
@@ -18,7 +18,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 
 Verdict path: `${ORC_STATE_DIR}/<sanitized-branch>/files/qa-verdict.json`.
 
-Acceptance row shape: `kind: "acceptance"`; `evidence` is the manifest row's first `evidence` entry. Suite checks: tests, lint, type-check.
+Acceptance row shape: `kind: "acceptance"`. Its `evidence` is the manifest row's first `evidence` entry. Suite checks: tests, lint, type-check.
 
 A11y rule (`id: "a11y"`, `evidence: "qa/a11y/a11y-report.json"`):
 

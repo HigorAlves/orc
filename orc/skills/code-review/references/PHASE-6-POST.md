@@ -5,7 +5,7 @@ _Loaded on demand (orc:phases protocol). Do not run this phase from memory — t
 
 > **🛑 Outward write**
 >
-> Step 5 posts to GitHub. Steps 1–4 are the hard-outward gate; no flag or autopilot level skips them.
+> Step 5 posts to GitHub. Steps 1–4 are the hard-outward gate. No flag or autopilot level skips them.
 
 1. Print the preview callout, then the aligned payload in a fence.
 2. If P4 recorded a Caution, print it as a separate `⚠️ Caution` callout.

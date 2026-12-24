@@ -31,4 +31,4 @@ One read-protocol and ONE missing-config gate, shared by every tracker-aware sur
 
 ## Seed templates (consumed by /orc:setup)
 
-`/orc:setup` Phase 4 reads ONLY the chosen tracker's template from [references/templates/](references/templates/GITHUB.md) — `GITHUB.md`, `JIRA.md`, `LOCAL.md`, plus `TRIAGE-LABELS.md`, `DOMAIN.md` and `COMPLIANCE.md` when the user picks a regime — fills the bracketed slots, and trims sections that don't apply. "Other" trackers: write `issue-tracker.md` from scratch out of the user's description, keeping the same headings.
+`/orc:setup` Phase 4 reads ONLY the chosen tracker's template from [references/templates/](references/templates/GITHUB.md): `GITHUB.md`, `JIRA.md` or `LOCAL.md`. It also reads `TRIAGE-LABELS.md` and `DOMAIN.md`, plus `COMPLIANCE.md` for a chosen regime. It fills the bracketed slots and trims sections that don't apply. "Other" trackers: write `issue-tracker.md` from scratch out of the user's description, with the same headings.

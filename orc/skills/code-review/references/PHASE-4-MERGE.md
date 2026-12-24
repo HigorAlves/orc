@@ -6,7 +6,7 @@ _Loaded on demand (orc:phases protocol). Do not run this phase from memory — t
 1. Merge the `orc-compliance-reviewer` outputs per `orc:compliance-review` Merge protocol.
 2. Concatenate the `findings` arrays from every agent.
 3. If two findings share path, line and issue, keep one with the higher severity.
-4. Compare `orc-second-opinion` with the other reviewers; record each disagreement for P6.
+4. Record each disagreement between `orc-second-opinion` and the other reviewers for P6.
 5. Sort by severity priority, then path, then line.
 6. Unless `--include-nits`, drop every `nit` finding.
 7. Drop any finding whose `path` is not in the diff.

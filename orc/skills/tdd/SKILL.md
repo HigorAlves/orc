@@ -60,7 +60,7 @@ Before writing any code:
 
 Write ONE test that confirms ONE thing about the system. RED: it fails. GREEN: minimal code to pass. This proves the path end-to-end.
 
-A valid red fails for the right reason: the missing behavior. Read the failure. A typo, an import error or a setup crash is not a red; correct it and run again.
+A valid red fails for the right reason: the missing behavior. Read the failure. A typo, an import error or a setup crash is not a red. Correct it and run again.
 
 ### 3. Incremental loop
 
@@ -72,7 +72,7 @@ For each remaining behavior: write the next test → watch it fail → minimal c
 
 ### 4. Refactor
 
-After the suite is green, look for [refactor candidates](references/refactoring.md) in the code that this slice added or changed. Change no other code. Report a problem that you see in other code; do not fix it. Run the tests after each refactor step. **Never refactor while RED.**
+After the suite is green, look for [refactor candidates](references/refactoring.md) in the code that this slice added or changed. Change no other code. Report a problem that you see in other code. Do not fix it. Run the tests after each refactor step. **Never refactor while RED.**
 
 ## Checklist per cycle
 
@@ -89,4 +89,6 @@ After the suite is green, look for [refactor candidates](references/refactoring.
 
 ## Rejected framings
 
-- **"Refactoring is not part of the loop"** (upstream mattpocock/skills tdd): REJECTED. Orc keeps it as step 4: the `orc-implementer` slice loop refactors against a green suite before the per-slice commit. Do not propose removing it again.
+- **"Refactoring is not part of the loop"** (upstream mattpocock/skills tdd): REJECTED.
+  - Orc keeps it as step 4: the `orc-implementer` slice loop refactors on a green suite before each slice commit.
+  - Never propose to remove it again.

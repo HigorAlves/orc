@@ -6,7 +6,7 @@ when_to_use: Use for complex type logic, reusable type utilities, or compile-tim
 
 # TypeScript Advanced Types
 
-Guidance for mastering TypeScript's advanced type system — generics, conditional types, mapped types, template literal types, utility types, inference, and type guards — for building robust, type-safe applications.
+Guidance for mastering TypeScript's advanced type system to build type-safe applications. It covers generics, conditional types, mapped types, template literal types, utility types, inference, and type guards.
 
 ## When to Use This Skill
 

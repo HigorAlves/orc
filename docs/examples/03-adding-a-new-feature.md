@@ -50,7 +50,7 @@ On approval, the slice headers (`est_loc`, `touchpoints`, `parallel_group`, `dep
 /orc:start
 ```
 
-Composes `using-git-worktrees` + `writing-plans` (re-loads from `.orc/`) + `tdd`. Creates an isolated worktree (pinned under `.orc/.worktrees/`, e.g. `.orc/.worktrees/feat-csv-export`), creates the feature branch (`feat/csv-export`), then dispatches `orc-test-designer` to design scenarios from slice 1's acceptance criteria and `orc-test-writer` to write them as failing tests (a trivial single-assertion test gets written inline instead).
+Composes `using-git-worktrees` + `writing-plans` (re-loads from `.orc/`) + `tdd`. Creates an isolated worktree, pinned under `.orc/.worktrees/` (for example `.orc/.worktrees/feat-csv-export`), and the feature branch (`feat/csv-export`). Then dispatches `orc-test-designer` to design scenarios from slice 1's acceptance criteria and `orc-test-writer` to write them as failing tests. Writes a trivial single-assertion test inline instead.
 
 From here on, any commit to `main` triggers the PreToolUse hook's confirm prompt — the feature branch is the only frictionless path.
 

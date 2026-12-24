@@ -37,7 +37,7 @@ Machine-readable signals from the state files and git. Each one that fires is ev
 | LOC overrun | `slices.json`: `actualLoc` more than 2× `estLoc` | a missing rule for slice size |
 | Test-change requests | a `DISAGREE` or an escalation that cites a locked test | the test-design conventions are incomplete |
 | CI drift | `ci-diagnosis.md`: a `Verdict:` or Class cell `environment-drift` | a local check is missing |
-| Fix-up commits | `git log`: commit count against slice count; `fixup!`, revert and "retry" subjects | slices that did not close in one commit |
+| Fix-up commits | `git log`: commit count against slice count, plus `fixup!`, revert and "retry" subjects | slices that did not close in one commit |
 | Unplanned files | `git log --name-only` against the plan's touchpoints | the plan missed a file |
 
 ```bash
@@ -47,4 +47,4 @@ grep -E '^Verdict:|^\|' F/ci-diagnosis.md | grep 'environment-drift'
 git log --no-merges --oneline <base>..HEAD | grep -ciE 'fixup!|revert|retry'
 ```
 
-NOTE: `F` is `${ORC_STATE_DIR}/<branch>/files`. One signal is an incident; the same signal twice is a pattern.
+NOTE: `F` is `${ORC_STATE_DIR}/<branch>/files`. One signal is an incident. The same signal twice is a pattern.

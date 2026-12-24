@@ -13,7 +13,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 6. In workspace mode, prime one graph per target repo.
 7. If the build fails, skip to the map steps.
 
-NOTE: the extract is local AST, no key, seconds. A fresh graph lets `orc:plan/P2` (`orc:writing-plans`) and any dispatched `orc-prd-analyzer` map file touchpoints and blast radius by query instead of grepping the tree. Without it, planning falls back to Glob and Grep, unaffected.
+NOTE: the extract is local AST, no key, seconds. A fresh graph lets `orc:plan/P2` (`orc:writing-plans`) and any dispatched `orc-prd-analyzer` map file touchpoints and blast radius by query. Without a graph, planning uses Glob and Grep, unaffected.
 
 ## Map the code
 

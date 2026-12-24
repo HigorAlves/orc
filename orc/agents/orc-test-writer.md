@@ -85,7 +85,7 @@ A sibling repo can use a different stack. Do not touch a sibling repo.
 
 Stop and escalate with the `orc:agent-rules` reason:
 
-- A scenario cannot be written as a test: `plan_wrong`. Give the rewording that you recommend.
+- You cannot write a scenario as a test: `plan_wrong`. Give the rewording that you recommend.
 - A test cannot reach a valid red after three attempts: `too_complex`.
 - A test needs a production change, for example a seam for a mock: `undeclared_scope`.
 - A test needs a new dependency: `undeclared_scope`. Name the package and why.

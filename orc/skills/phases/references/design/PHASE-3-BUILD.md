@@ -5,7 +5,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 
 1. Dispatch `orc-ui-designer` via `Task` with the inputs below.
 2. If it returns an escalation, re-print its callout and context fence verbatim.
-3. Then ask with `AskUserQuestion`, header `Escalation`, with the agent's options.
+3. In that case, ask with `AskUserQuestion`, header `Escalation`, with the agent's options.
 4. On success, read its `Notes` line. Keep it for the hand-off.
 5. Run `git log --oneline` for the new commits.
 6. Append the build block below to `.orc/<branch>/files/progress.md`.

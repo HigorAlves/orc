@@ -142,12 +142,18 @@ The resolved policy (flag > settled decision > env > userConfig > `manual`) sets
 - **manual** — every soft-inward gate asks, exactly as the phase playbooks specify.
 - **guided** — mechanical confirms auto-advance with a printed one-liner: the driver defaults to `playwright` and the target to `local` (both recorded as policy decisions), a clean QA pass advances, Phase 9 auto-applies the standard cleanup plan. Plan approval, the size gate, and PR compose still ask.
 - **auto (full)** — Phases 1–3 collapse into **one contract gate**: infer type/scope from the description (recorded as inferred decisions; `orc-prd-analyzer` still runs for long briefs and P0 questions still stop the run), draft the plan, then a single `AskUserQuestion` call:
-  1. **Approve the contract** — the deliverable one-liner, the risk level and rollback line, the slice list, and the testable success criteria: suite + lint + type-check green, every `slices.json` acceptance criterion `pass` in `qa-verdict.json`, `orc-state slice list --status pending,red,escalated` clean, PR ≤ budget or stacked, CI green on the PR. Options: approve / iterate the plan / abort.
-  2. **Repo set** (workspace mode only — asked at every level, never inferred; iron rule 7).
+  1. **Approve the contract** — the deliverable one-liner, the risk and rollback lines, the slice list and the testable success criteria. Options: approve / iterate the plan / abort. Criteria:
+     - suite + lint + type-check green
+     - every `slices.json` acceptance criterion `pass` in `qa-verdict.json`
+     - `orc-state slice list --status pending,red,escalated` clean
+     - PR ≤ budget or stacked
+     - CI green on the PR
+  2. **Repo set** (workspace mode only, iron rule 7): asked at every level, never inferred.
   3. **Jira link** (dropped when settled or the tracker layer has no Jira).
-  4. **Run policy** — driver, PR mode (non-draft caveman body), size-over handling (auto-stack from slices — auto NEVER selects the size-budget override; that attestation stays human, iron rule 8), cleanup (standard plan).
+  4. **Run policy**: driver, PR mode (non-draft caveman body), size-over handling (auto-stack from slices), cleanup (standard plan).
+     Auto NEVER selects the size-budget override. That attestation stays human (iron rule 8).
 
-  On approval the contract is recorded in `decisions.json` and **Phases 4–9 run without inward gates**, stopping only for escalation-only conditions (implementer escalations, verify `fail` after 2 fix rounds, env `failed`, CI `needs-debug`/`infra`, QA `fail`/`partial`) or a criteria miss — either re-opens exactly that one decision with the evidence.
+  On approval, record the contract in `decisions.json`. **Phases 4–9 then run without inward gates.** They stop only for a criteria miss or an escalation-only condition. Those are implementer escalations, verify `fail` after 2 fix rounds, env `failed`, CI `needs-debug`/`infra`, QA `fail`/`partial`. Each stop re-opens that one decision with the evidence.
 
 **Hard-outward gates ask at every level** — evidence publish to a tracker, posting PR reviews, tracker writes. `--auto` has no effect on them.
 

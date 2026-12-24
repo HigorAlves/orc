@@ -7,8 +7,13 @@ Set `regime` to `"gdpr"`. Write `clause` as in "GDPR Art. 5(1)(c)".
 ## The law you review against
 
 - **Art. 5, principles**:
-  - (1)(a) lawfulness, fairness and transparency; (b) purpose limitation; (c) data minimisation;
-  - (d) accuracy; (e) storage limitation; (f) integrity and confidentiality; (2) accountability.
+  - (1)(a) lawfulness, fairness and transparency.
+  - (1)(b) purpose limitation.
+  - (1)(c) data minimisation.
+  - (1)(d) accuracy.
+  - (1)(e) storage limitation.
+  - (1)(f) integrity and confidentiality.
+  - (2) accountability.
 - **Art. 6, lawful basis**, and **Art. 7, conditions for consent**.
   - Consent is specific, informed and freely given, and it is as easy to withdraw as to give.
 - **Art. 9, special categories**: health, biometric, genetic, racial or ethnic origin, political opinion, religion.
@@ -30,7 +35,7 @@ Set `regime` to `"gdpr"`. Write `clause` as in "GDPR Art. 5(1)(c)".
 - A new processor, SDK or API that receives personal data.
 - A transfer of personal data to a region outside the EEA.
 - Tracking, analytics or cookies set before consent.
-- Special-category data that is collected or inferred.
+- Code that collects or infers special-category data.
 - Personal data in logs.
 - A field kept longer than its purpose needs.
 - A new automated decision about a person.

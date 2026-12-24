@@ -8,7 +8,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 1. If no route is known, ask for it with `AskUserQuestion`, header `Route`. Offer `Skip parity`.
 2. On `Skip parity`, go to `orc:design/P5`.
 3. Run `orc:browser-qa` Step 0 (target) and Step 1 (environment) only.
-4. Record the resulting `baseUrl`. Skip the driver gate; parity needs no QA driver.
+4. Record the resulting `baseUrl`. Skip the driver gate, because parity needs no QA driver.
 
 NOTE: the environment stays up after this phase. `/orc:qa` attaches to it in seconds.
 
@@ -30,7 +30,7 @@ NOTE: a frame with no viewport in the spec uses 1440x900. Write that default int
 13. Run the styles script below with `agent-browser eval --stdin`.
 14. Write its output to `design/parity/<frame>-<w>x<h>-<state>.styles.json`.
 
-Fallback without agent-browser: run `npx playwright screenshot --viewport-size "<w>,<h>" <url> <file>`. It captures the default state only. Mark the other rows `not_compared`. No styles file exists; the reviewer compares the images.
+Fallback without agent-browser: run `npx playwright screenshot --viewport-size "<w>,<h>" <url> <file>`. It captures the default state only. Mark the other rows `not_compared`. No styles file exists. The reviewer compares the images.
 
 Styles script:
 
@@ -70,6 +70,6 @@ Inputs to the reviewer:
 
 - `Hand off with open findings (Recommended)`: its `preview` is the open findings, one line each. Then go to step 22.
 - `One more fix round`: run steps 19 to 21 once. Step 18 then returns to this gate.
-- `Stop here`: keep the commits and `parity.json`; skip the hand-off suggestions.
+- `Stop here`: keep the commits and `parity.json`. Skip the hand-off suggestions.
 
-NOTE: `question` findings go to the hand-off. The user answers them; the agents do not.
+NOTE: `question` findings go to the hand-off. The user answers them, not the agents.

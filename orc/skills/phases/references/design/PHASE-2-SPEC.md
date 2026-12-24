@@ -50,6 +50,6 @@ Autopilot (`orc:gates` §6):
 - `guided`: if `missing` is empty, auto-advance. Else ask.
 - `full`: advance, and carry `missing` into the hand-off.
 
-NOTE: the build leaves each missing value at the component default. The gate shows the full list, so nothing is filled in silence.
+NOTE: the build leaves each missing value at the component default. The gate shows the full list, so the build fills no value in silence.
 
 10. Run `orc-state phase set 2 --label spec`, then `orc-state digest write -`.

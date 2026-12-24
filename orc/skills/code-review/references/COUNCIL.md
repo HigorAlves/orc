@@ -11,7 +11,7 @@ Match each changed file path against the table. A match dispatches that reviewer
 | `orc-migration-reviewer` | `**/migrations/**`, `**/migrate/**` (`db/migrate`), `prisma/migrations/**`, `alembic/versions/**`, `**/*.sql`, `**/schema.prisma`, `db/schema.rb`, `db/structure.sql` |
 | `orc-iac-reviewer` | `**/*.tf`, `**/*.tfvars`, `**/*.hcl`, `**/*.bicep`, `**/k8s/**`, `**/kubernetes/**`, `**/helm/**`, `**/charts/**`, `**/Chart.yaml`, `**/kustomization.y*ml`, `**/cloudformation/**`, `**/Dockerfile*`, `**/*.dockerfile`, `**/docker-compose*.y*ml`, `**/compose*.y*ml`, `.github/workflows/**`, `.gitlab-ci.yml` |
 | `orc-supply-chain-reviewer` | `**/package.json`, `**/package-lock.json`, `**/npm-shrinkwrap.json`, `**/pnpm-lock.yaml`, `**/pnpm-workspace.yaml`, `**/yarn.lock`, `**/bun.lock*`, `**/.npmrc`, `**/go.mod`, `**/go.sum`, `**/Cargo.toml`, `**/Cargo.lock`, `**/requirements*.txt`, `**/pyproject.toml`, `**/poetry.lock`, `**/uv.lock`, `**/Pipfile*`, `**/setup.py`, `**/setup.cfg`, `**/Gemfile*`, `**/*.gemspec`, `**/composer.json`, `**/composer.lock`, `**/pom.xml`, `**/build.gradle*`, `**/gradle.lockfile`, `**/Package.swift`, `**/Package.resolved`, `**/Podfile*`, `**/*.csproj`, `**/packages.lock.json`, `**/mix.exs`, `**/mix.lock` |
-| `orc-privacy-reviewer` | a path segment or file stem equal to `log`, `logs`, `logger`, `logging`, `analytics`, `telemetry`, `tracking`; a file stem equal to `user`, `users`, `profile`, `account`, `customer` (any extension) under `models/`, `entities/`, `schemas/` or `domain/` |
+| `orc-privacy-reviewer` | a path segment or file stem equal to `log`, `logs`, `logger`, `logging`, `analytics`, `telemetry`, `tracking`. Also a file stem equal to `user`, `users`, `profile`, `account`, `customer` (any extension) under `models/`, `entities/`, `schemas/` or `domain/` |
 
 NOTE: privacy matching is conservative on purpose. A file stem is the file name up to its first dot: `logger.ts` and `user.model.ts` match, `catalog.ts` does not. Add `--council` to force every council reviewer.
 
@@ -43,4 +43,4 @@ gh api -H 'Accept: application/vnd.github.raw' \
   "repos/<owner>/<repo>/contents/docs/agents/compliance.md?ref=<baseRefName>"
 ```
 
-NOTE: the base branch is read on purpose: a PR cannot remove its own compliance review. In multi-PR mode, read each PR's repo.
+NOTE: step 1 reads the base branch on purpose. A PR cannot remove its own compliance review. In multi-PR mode, read each PR's repo.

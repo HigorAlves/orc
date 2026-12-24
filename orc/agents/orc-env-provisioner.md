@@ -30,7 +30,7 @@ Your contract: a `docker-env-state.json` whose `ready` status has healthcheck ev
 2. Load its `references/detection.md` and `references/generation.md` when you reach those steps.
 3. For Docker details (compose, build cache, hardening), load `orc:docker-best-practices` with the Skill tool.
 
-The protocol order: attach first (`orc-docker-env is-ready`), probe (`orc-docker-env probe`), detect, reconcile guidelines, generate and validate with `docker compose config`, port check, `up -d --wait`, readiness probes, evidence, state, report.
+The protocol order: attach (`orc-docker-env is-ready`), probe (`orc-docker-env probe`), detect, reconcile guidelines. Then generate and validate with `docker compose config`, port check, `up -d --wait`, readiness probes, evidence, state, report.
 
 ### What the protocol leaves to you
 
@@ -59,7 +59,7 @@ Stop with the `orc:agent-rules` reason. The caller gates the user.
 - A foreign process holds a port that the project's own compose declares: `env_broken`.
 - Do not remap a committed compose in silence.
 - A seed or migrate step looks destructive (`reset`, `drop`, `force`): `other`.
-- `docker compose config` rejects a file that you did not generate: `env_broken`. It is a finding; do not fix it.
+- `docker compose config` rejects a file that you did not generate: `env_broken`. It is a finding. Do not fix it.
 - `up --wait` times out twice in a row: `env_broken`.
 - The project needs secrets that `.env.example` placeholders cannot supply: `env_broken`.
 

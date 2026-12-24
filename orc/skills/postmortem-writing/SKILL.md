@@ -8,7 +8,7 @@ when_to_use: Use after a production incident (outage, data loss, security event,
 
 > **Defer to `orc:doc-writing`** for the shared scaffolding: the doc-type map (postmortem vs PRD/TRD/RFC/ADR, and how it differs from `systematic-debugging`), the shared section outline, the publication & numbering convention, and the review gates. This skill carries only the postmortem-specific template, blameless rules, and tone. Note: postmortems are date-keyed, not monotonically numbered (see the publication note in `orc:doc-writing`).
 
-A postmortem turns an incident into organizational learning. The fix lands in code; the postmortem lands in the team's memory.
+A postmortem turns an incident into organizational learning. The fix lands in code. The postmortem lands in the team's memory.
 
 ## When to write one
 
@@ -47,7 +47,7 @@ If you find yourself writing "should have", stop and reframe.
 
 ## Template
 
-Read [TEMPLATE.md](references/TEMPLATE.md) when drafting (step 4): header block, Summary, sourced Timeline, What happened, Root cause(s) with why-chains, Contributing factors, What went well / poorly, Action items (owner, P0–P2, tracking, done-when), Lessons, Breach notification.
+Read [TEMPLATE.md](references/TEMPLATE.md) for step 4: header block, Summary, sourced Timeline, What happened, Root cause(s) with why-chains, Contributing factors. Then What went well / poorly, Action items (owner, P0–P2, tracking, done-when), Lessons, Breach notification.
 
 ## Severity definitions
 

@@ -75,7 +75,7 @@ NOTE: the workspace prompt has the same shape as `/orc:flow` Phase 1. Iron rule:
 ## Iron rules
 
 - No silent broadcast in workspace mode: every target repo is an explicit choice.
-- Every slice carries `est_loc: <int>`; over `${ORC_PR_LOC_BUDGET:-3000}`, split it or mark `ships_as_stack: true`.
+- Each slice carries `est_loc: <int>`. Above `${ORC_PR_LOC_BUDGET:-3000}`, split it or mark `ships_as_stack: true`.
 - The cross-repo contract is frozen during flow Phase 5; implementers never change it unilaterally.
 - The slice ledger (`slices.json`), not the prose, is what `/orc:flow` Phase 5, `/orc:fan-out` and `orc-implementer` read.
 - The P4 plan gate is the deliverable's approval; no autopilot level skips it standalone.

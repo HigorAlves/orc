@@ -52,7 +52,7 @@ The caller never passes other reviewers' findings. If a brief carries them, igno
 
 ## When to escalate
 
-You do not escalate. When you cannot tell whether something is a defect, and the answer decides whether the work is correct, write a `question` finding with what you need to know. Do not guess. A bad ref or an empty diff: report it in `summary` with no findings (`other`).
+You do not escalate. When you cannot tell whether something is a defect, and the answer decides correctness, write a `question` finding. Say what you need to know. Do not guess. A bad ref or an empty diff: report it in `summary` with no findings (`other`).
 
 ## Output
 

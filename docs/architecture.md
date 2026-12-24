@@ -148,7 +148,20 @@ The field is purely additive: pre-existing `.orc/` state without `jiraTicket` co
 
 ## Code discovery (optional token optimization)
 
-Discovery — finding and understanding the code relevant to a task — is the largest easily-wasted token cost in a session. When [Graphify](https://github.com/Graphify-Labs/graphify) is installed, orc prefers a pre-built code graph over raw Glob/Grep/Read: the `orc:code-discovery` skill defines the protocol (detect → build a code-only graph with `graphify extract . --code-only` → answer with `graphify query`/`explain`/`path` → read only the cited `source_location`s), and it is preloaded into the discovery-heavy agents (`orc-implementer`, `orc-code-mapper`, `orc-debug-investigator`, `orc-refactor-architect`, `orc-prd-analyzer`), referenced from `writing-plans` and `improve-codebase-architecture`, and primed once per worktree in `/orc:start` (Phase 1b). Graphify is a **recommended** tool (see the tool-check above) and the whole path is guarded — when it's absent, unhealthy, or the graph is empty, discovery degrades cleanly to Glob/Grep/Read. Code extraction is local tree-sitter AST and needs no API key. A project-scoped stdio `graphify` MCP server (`orc mcp add graphify`) exposes the same graph as `query_graph`/`get_node`/`shortest_path` tools — this needs graphify installed with the `mcp` extra (`graphifyy[mcp]`, which the tool-check install recipe pulls in); plain `graphifyy` still serves discovery.
+Discovery is the work to find and understand the code for a task. It is the largest token cost that a session can easily waste. When [Graphify](https://github.com/Graphify-Labs/graphify) is present, orc prefers a pre-built code graph to raw Glob, Grep and Read. The `orc:code-discovery` skill defines the protocol:
+
+1. Detect Graphify.
+2. Build a code-only graph with `graphify extract . --code-only`.
+3. Answer with `graphify query`, `explain` or `path`.
+4. Read only the cited `source_location`s.
+
+The protocol has three entry points:
+
+- The discovery-heavy agents preload it: `orc-implementer`, `orc-code-mapper`, `orc-debug-investigator`, `orc-refactor-architect` and `orc-prd-analyzer`.
+- `writing-plans` and `improve-codebase-architecture` refer to it.
+- `/orc:start` primes the graph once per worktree (Phase 1b).
+
+Graphify is a **recommended** tool (see the tool-check above), and guards protect the whole path. When Graphify is absent or unhealthy, or the graph is empty, discovery uses Glob, Grep and Read with no error. Code extraction is local tree-sitter AST and needs no API key. A project-scoped stdio `graphify` MCP server (`orc mcp add graphify`) gives the same graph as the `query_graph`, `get_node` and `shortest_path` tools. This server needs graphify with the `mcp` extra (`graphifyy[mcp]`), which the tool-check install recipe installs. Plain `graphifyy` still serves discovery.
 
 ## Web QA evidence (a hard rule)
 
@@ -176,7 +189,15 @@ Plus the doc-authoring family for senior/architect practice: `adr-writing` (Arch
 
 ## Authoring standard and phase modules
 
-Every command, agent and skill is written to the controlled-language standard in `orc/skills/skill-writing/references/AUTHORING-STANDARD.md` (ADR 0007): glossary vocabulary, a fixed unapproved-word list, procedural steps of at most 15 words that open with a verb, WARNING/CAUTION/NOTE before the step they guard, a fixed task anatomy, and size caps (command entry 6 KB, agent 8 KB, skill 6 KB without `references/`). `scripts/ci/verify-ste.sh` enforces it as a ratchet against `scripts/ci/precision-baseline.json`; `verify-context-cost.sh` ratchets the always-on description total.
+Every command, agent and skill follows the controlled-language standard in `orc/skills/skill-writing/references/AUTHORING-STANDARD.md` (ADR 0007). The standard sets these rules:
+
+- glossary vocabulary and a fixed unapproved-word list
+- procedural steps of 15 words at most that open with a verb
+- WARNING, CAUTION and NOTE before the step that they guard
+- a fixed task anatomy
+- size caps: command entry 6 KB, agent 8 KB, skill 6 KB without `references/`
+
+`scripts/ci/verify-ste.sh` enforces the structure and the counts as a ratchet against `scripts/ci/precision-baseline.json`. `scripts/ci/verify-vale.sh` runs Vale with the ASD-STE100 rules in `.vale/styles/STE` on the lines that a branch adds. `verify-context-cost.sh` ratchets the always-on description total.
 
 Large commands keep only Phase 0 and the phase index resident; each later phase is a **module** under `orc/skills/phases/references/<command>/PHASE-<N>-<NAME>.md`, headed by its code (`<!-- orc:<command>/P<N> -->`) and loaded exactly when the command enters that phase. The three largest commands are piloted as skill directories with their modules beside them (ADR 0008); the rest stay flat files.
 

@@ -113,7 +113,7 @@ This command runs in a forked context, and a fork cannot dispatch an agent. So g
 6. Print the report in the `orc-status-writer` shape: headline, Shipped, In flight, At risk, Asks.
 7. Print it before the Phase 5 resume hint.
 
-NOTE: use only these facts. Count a merged PR as shipped and an open PR as in flight. When a number is not known, leave it out. Print the report only; write no file.
+NOTE: use only these facts. Count a merged PR as shipped and an open PR as in flight. When a number is not known, omit it. Print the report only. Write no file.
 
 ## Iron rule
 

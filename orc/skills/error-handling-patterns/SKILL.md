@@ -6,7 +6,7 @@ when_to_use: Use when implementing error handling, designing APIs, or improving 
 
 # Error Handling Patterns
 
-Build resilient applications with robust error handling strategies that gracefully handle failures and provide excellent debugging experiences.
+Build resilient applications with error handling strategies that gracefully handle failures and provide excellent debugging experiences.
 
 This SKILL.md is a thin index. **Read the relevant `references/<topic>.md` file** only when you need that topic's detail — the code samples and full patterns live there, not here.
 

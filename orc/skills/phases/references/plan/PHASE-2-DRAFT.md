@@ -17,7 +17,7 @@ _Loaded on demand via orc:phases. Do not run this phase from memory — this fil
 12. When `targetRepos` has 2+ entries, add the workspace sections below to the plan.
 13. Update `checkpoint.md` (phase=2, last_artifact=plan.md).
 
-NOTE: the plan holds no code and no pseudocode. Slices name files and checks; the implementer picks the code.
+NOTE: the plan holds no code and no pseudocode. Slices name files and checks. The implementer picks the code.
 
 ## Risk contract (all modes)
 
@@ -32,7 +32,7 @@ NOTE: the plan holds no code and no pseudocode. Slices name files and checks; th
 The estimate is the implementer's contract, not a precise prediction.
 
 - Heuristic: `est_loc ≈ (new_files * 80) + (modified_files * 30) + boilerplate_test_lines`. Adjust for known-large files.
-- Budget: `${ORC_PR_LOC_BUDGET:-3000}`; resolution order and exclusion list per `orc:pr-size-budget`.
+- Budget: `${ORC_PR_LOC_BUDGET:-3000}`. Resolution order and exclusion list: per `orc:pr-size-budget`.
 - `ships_as_stack: true` signals that the implementer invokes `/orc:stack-pr` at ship time.
 - In flow Phase 5, a slice whose diff exceeds `est_loc * 1.5` escalates instead of ballooning silently (`orc-implementer` escalation conditions).
 

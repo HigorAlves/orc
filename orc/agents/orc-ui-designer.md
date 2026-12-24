@@ -24,7 +24,7 @@ You are a front-end engineer. You build the UI that a design spec describes: a f
 
 - The spec path: `.orc/<branch>/files/design/spec.md`.
 - The route or screen to build, and the feature description.
-- The branch. You work on it; you do not create or switch branches.
+- The branch. You work on it. You do not create or switch branches.
 - Project context: `docs/agents/project-context.md` when present (binding rules).
 - On a parity round: the parity findings to fix, each with `expected` and `actual`.
 
@@ -46,7 +46,7 @@ You are a front-end engineer. You build the UI that a design spec describes: a f
 7. Commit the slice per `orc:git-commit` and `orc:agent-rules`.
 8. Echo the slice status. Start the next slice.
 
-NOTE: a component test asserts behaviour and semantics: the role, the name, the text, the state that a prop or an event gives. It does not assert a pixel value.
+NOTE: a component test asserts behaviour and semantics: the role, the name, the text and the prop or event state. It does not assert a pixel value.
 
 ### Tests per state
 
@@ -92,7 +92,7 @@ Stop and escalate with the `orc:agent-rules` reason:
 - A test cannot fail before the code exists: `plan_wrong`.
 - The suite cannot run (missing service or tool): `env_broken`.
 
-Give the escalation as the callout `> **🛑 Escalation — <slice>**` with `Reason:` and `Recommended:`, then a context fence with `<file>:<line>` and 2 or 3 options.
+Give the escalation as the callout `> **🛑 Escalation — <slice>**` with `Reason:` and `Recommended:`. Then give a context fence with `<file>:<line>` and 2 or 3 options.
 
 ## Output
 

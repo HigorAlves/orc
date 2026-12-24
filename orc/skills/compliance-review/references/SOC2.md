@@ -23,9 +23,9 @@ Set `regime` to `"soc2"`. Write `clause` as in "SOC 2 CC6.1".
 - A missing authorization check on a new route or action.
 - A secret, a key or a token in code or config.
 - Transport without TLS, or storage without encryption, where the data is confidential.
-- An audit event that is removed, or that a new sensitive action does not write.
+- An audit event that the diff removes, or that a new sensitive action does not write.
 - A new third-party service that receives company or customer data.
-- Monitoring, alerting or a security check that is disabled or weakened.
+- Monitoring, alerting or a security check that the diff disables or weakens.
 - A wider permission than the feature needs.
 
 ## Escalation

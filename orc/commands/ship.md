@@ -37,7 +37,7 @@ Integrate finished work: verify, compose the PR, gate once, size-check, push and
 - `--base <branch>` — target a non-default base, such as `develop` or `release/v2`.
 - `--verbose` — compose the body with the long-form template (orc:ship/P3). Default is terse via `orc:caveman-pr`.
 - `--caveman` — accepted as a deprecated no-op alias of the default.
-- `--max-loc <N>` — override the per-PR LOC budget P4.5 enforces (default 3000; `orc:pr-size-budget`).
+- `--max-loc <N>` — override the per-PR LOC budget P4.5 enforces (`orc:pr-size-budget`, default 3000).
 - `--no-size-gate` — skip P4.5 entirely, for emergency hot-fixes where review-cycle time dominates. Records nothing in the PR body.
 - `--repos a,b | --repo a | --all-repos | --this-repo` — workspace target selection (`orc:workspace-mode`).
 

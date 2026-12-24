@@ -24,7 +24,7 @@ allowed-tools:
 
 # /orc:start
 
-Kick off a new feature with isolation, a written plan, and the first failing test — all before production code is touched. The TDD red light is the entry gate.
+Start a new feature with isolation, a written plan, and the first failing test — all before you touch production code. The TDD red light is the entry gate.
 
 ## Arguments
 
@@ -103,7 +103,7 @@ Record what's already settled as decisions — `orc-state decision set jiraTicke
 Invoke `orc:tdd`. Per its red-green-refactor doctrine:
 1. Pick the first vertical slice from the plan.
 2. Author the test that demonstrates the desired behavior (same split as `/orc:flow` Phase 4):
-   - **Default**: dispatch `orc-test-designer` with slice 1's acceptance criteria, not its steps.
+   - By default, dispatch `orc-test-designer` with slice 1's acceptance criteria, not its steps.
    - Pass its scenarios to `orc-test-writer`. It writes the failing tests and proves each red.
    - **Fallback — trivial test** (single obvious assertion, single function under test): write it inline.
 3. Run the test suite — it MUST fail with the expected message (not "test not found", not a setup error).
