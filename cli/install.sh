@@ -4,7 +4,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/HigorAlves/orc/main/cli/install.sh | sh
 #
 # Env overrides:
-#   ORC_VERSION   release tag to install (default: latest)
+#   ORC_VERSION   release tag to install (default: the newest stable v* tag)
 #   ORC_BIN_DIR   install directory (default: /usr/local/bin, or ~/.local/bin
 #                 when the former is not writable)
 set -eu
@@ -34,8 +34,11 @@ esac
 version="${ORC_VERSION:-}"
 if [ -z "$version" ]; then
   info "Resolving latest release…"
-  version=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
-    | grep '"tag_name":' | head -1 | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/')
+  # Plugin releases (orc--v*) share this repo and can be GitHub's "Latest",
+  # so take the newest stable v* tag from the list instead of releases/latest.
+  version=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases?per_page=100" \
+    | awk -F'"' '/"tag_name":/ { tag = $4 }
+        !found && /"prerelease": *false/ && tag ~ /^v[0-9]/ { print tag; found = 1 }')
   [ -n "$version" ] || err "could not resolve latest version; set ORC_VERSION"
 fi
 # goreleaser strips the leading v from the archive name.
