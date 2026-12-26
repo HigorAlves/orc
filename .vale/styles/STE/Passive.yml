@@ -1,0 +1,8 @@
+# AUTHORING-STANDARD.md §3: active voice. Advisory: the actor can be unknown.
+# Pattern from danyuchn/asd-ste100-skill (MIT) @ d0840dc.
+extends: existence
+message: "'%s' can be passive. Name the actor and use an active verb."
+level: suggestion
+ignorecase: true
+tokens:
+  - '(?:is|are|was|were|been|being) (?:\w+ed|given|taken|made|done|found|seen|known|shown|written|built|sent|set|run|read|kept|held|left|put)'

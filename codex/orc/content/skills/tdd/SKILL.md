@@ -9,13 +9,13 @@ metadata:
 
 # Test-Driven Development
 
-TDD is the red → green → refactor loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the named anti-patterns, and the rules of the loop. This is orc iron rule #2 — the failing test comes before the production code, every cycle.
+TDD is the red → green → refactor loop. This skill says what a good test is, where tests go, the anti-patterns and the rules of the loop. Orc iron rule #2: the failing test comes before the production code, every cycle.
 
-When exploring the codebase, use the project's domain glossary (and `GLOSSARY.md` if it exists) so test names and interface vocabulary match the project's language, and respect ADRs in the area you're touching.
+Use the domain words of the project (`GLOSSARY.md` when it exists) in test names and interfaces. Respect the ADRs of the area that you change.
 
 ## What a good test is
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification — "user can checkout with valid cart" tells you exactly what capability exists — and survives refactors because it doesn't care about internal structure.
+A test checks behavior through a public interface, not an implementation detail. The code can change completely and the test stays the same. A good test reads like a specification ("user can checkout with valid cart") and survives a refactor.
 
 See [references/tests.md](references/tests.md) for good/bad examples and [references/mocking.md](references/mocking.md) for mocking guidelines.
 
@@ -23,9 +23,12 @@ See [references/tests.md](references/tests.md) for good/bad examples and [refere
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything — agreeing the seams up front is how testing effort lands on critical paths and complex logic instead of every possible edge case.
+**Test only at agreed seams.** Before you write a test, write down the seams under test. You cannot test everything: agree the seams first, so that tests land on critical paths and complex logic.
 
-Ask: "What should the public interface look like, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses — the user is choosing where testing effort lands, so show them the trade.
+- When scenarios exist (`orc-test-designer` output), take each seam from a scenario's given, when and then.
+- Write no test at a seam that no scenario implies.
+- Otherwise, confirm the seams with the user: "What does the public interface look like, and which seams do we test?"
+- For each seam, write one line on what it catches and what it misses. Put the lines in your summary.
 
 When the shape of the interface is itself in question — how deep the module is, where the seam belongs — consult `orc-codebase-design` for the module/interface/depth/seam vocabulary, plus [references/deep-modules.md](references/deep-modules.md) (small interface, deep implementation) and [references/interface-design.md](references/interface-design.md) (designing for testability).
 
@@ -48,14 +51,16 @@ WRONG (horizontal):          RIGHT (vertical):
 
 Before writing any code:
 
-- [ ] Confirm with the user what interface changes are needed
-- [ ] Confirm the seams under test and which behaviors matter most (prioritize)
+- [ ] Confirm the interface changes with the user
+- [ ] Take the seams from the scenarios, or confirm them with the user
 - [ ] List the behaviors to test (not implementation steps)
 - [ ] Get user approval on the plan
 
 ### 2. Tracer bullet
 
-Write ONE test that confirms ONE thing about the system. RED: it fails. GREEN: minimal code to pass. This proves the path works end-to-end.
+Write ONE test that confirms ONE thing about the system. RED: it fails. GREEN: minimal code to pass. This proves the path end-to-end.
+
+A valid red fails for the right reason: the missing behavior. Read the failure. A typo, an import error or a setup crash is not a red. Correct it and run again.
 
 ### 3. Incremental loop
 
@@ -63,16 +68,17 @@ For each remaining behavior: write the next test → watch it fail → minimal c
 
 - **Red before green.** Write the failing test first, then only enough code to pass it.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- Don't anticipate future tests or add speculative features.
+- Write no code for a future test, and no speculative feature.
 
 ### 4. Refactor
 
-After the suite is green, look for [refactor candidates](references/refactoring.md): extract duplication, deepen modules, apply what the new code reveals about existing code. Run the tests after each refactor step. **Never refactor while RED.**
+After the suite is green, look for [refactor candidates](references/refactoring.md) in the code that this slice added or changed. Change no other code. Report a problem that you see in other code. Do not fix it. Run the tests after each refactor step. **Never refactor while RED.**
 
 ## Checklist per cycle
 
 ```
-[ ] Test written at a pre-agreed seam
+[ ] Test at an agreed seam (from a scenario, or confirmed)
+[ ] Red failed for the missing behavior, not a typo or import
 [ ] Test describes behavior, not implementation
 [ ] Test uses public interface only
 [ ] Test would survive internal refactor
@@ -83,4 +89,6 @@ After the suite is green, look for [refactor candidates](references/refactoring.
 
 ## Rejected framings
 
-- **"Refactoring is not part of the loop"** (upstream mattpocock/skills tdd) — evaluated and REJECTED. Upstream defers refactoring to the review stage; orc keeps it as step 4 of the cycle because the orc-implementer slice loop (step 8: refactor if the green code is ugly, re-run the suite) depends on the refactor step running against a green suite before the per-slice commit. Future audits do not re-propose removing it.
+- **"Refactoring is not part of the loop"** (upstream mattpocock/skills tdd): REJECTED.
+  - Orc keeps it as step 4: the `orc-implementer` slice loop refactors on a green suite before each slice commit.
+  - Never propose to remove it again.

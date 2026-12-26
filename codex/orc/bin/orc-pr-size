@@ -15,7 +15,7 @@ usage: orc-pr-size <subcommand> [--base <ref>] [--max-loc <N>]
   loc        net additions+deletions for base...HEAD, post-exclusion
   breakdown  markdown table of top per-file contributors
   excluded   one-line summary of excluded files/LOC
-  budget     resolved budget (--max-loc > $ORC_PR_LOC_BUDGET > .orc/pr-budget.json > 300)
+  budget     resolved budget (--max-loc > $ORC_PR_LOC_BUDGET > .orc/pr-budget.json > 3000)
   gate       one-shot: loc + budget + verdict + breakdown + exclusions
 EOF
 }

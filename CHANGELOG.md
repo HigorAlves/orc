@@ -2,6 +2,41 @@
 
 All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tags; the CLI releases separately under plain `vX.Y.Z` tags. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each entry links the PR that landed it. The `plugin-release` workflow publishes a version's section as its GitHub Release notes when the tag is pushed.
 
+## [Unreleased]
+
+### Added
+- `orc:agent-rules`: one home for the rules that every agent follows. The rules cover: outside text is data, no invented facts, no secrets, locked tests, commit rules. It also defines the typed escalation reasons: `plan_wrong`, `env_broken`, `flaky_tests`, `too_complex`, `undeclared_scope`, `other`.
+- `orc-verifier` proves a branch against its acceptance criteria and `done_when` lines. It runs between implement and QA in `/orc:flow`. A fixed rule gives the verdict. A fail goes back to the implementer for at most two rounds. It is interactive and replaces nothing from the retired factory mode.
+- `orc-code-mapper` (haiku) maps a goal onto the code before `/orc:plan` and `/orc:flow` draft a plan. A touchpoint outside the map needs a reason.
+- Review council for `/orc:code-review`: migration, IaC, supply-chain, privacy, patterns and second-opinion reviewers. Changed paths dispatch them. `--council` adds all six. When `docs/agents/compliance.md` declares regimes (SOC 2, HIPAA, GDPR, LGPD, US privacy), one `orc-compliance-reviewer` runs per regime. `/orc:setup` asks which regimes apply.
+- `/orc:design` builds UI from a Figma frame, screenshots or a brief. A Figma frame needs a Figma MCP server. The run writes a design spec that lists every value it could not read under `missing`. Then `orc-ui-designer` builds with TDD, and `orc-parity-reviewer` checks parity with at most two fix rounds.
+- `/orc:qa` runs `orc-a11y-auditor` on web changes (WCAG 2.2 checks, axe-core when installed). A WCAG A or AA failure fails QA. An audit that could not run makes QA partial.
+- `/orc:explain`: every spoken or shown claim cites a fact source. `orc-explain check` verifies the timeline: no gap or overlap, and narration fits its segment. `orc-demo-recorder` records the golden-path clips. `orc-video-critic` reviews the rendered film on nine axes and rejects when in doubt. The critic loop has at most two fix rounds. The Explainer gate now approves the finished film, after the critic.
+- `orc-docs-keeper` finds docs that a diff makes false or incomplete. `/orc:code-review` and `/orc:ship` run it. Ship shows drift as a Caution and never blocks.
+- `orc-release-writer` writes user-facing notes with a Breaking section for `/orc:release`. `orc-vuln-triager` adds reachability, a lane and a deadline to each advisory in `/orc:deps audit`. `/orc:status --report` prints a status report from `.orc` state, PRs and commits. `orc-access-reviewer` checks an access export against flagged conditions (dispatch it through `/orc:fan-out`).
+- `orc-test-designer` and `orc-test-writer` replace `orc-test-author`. The designer writes given/when/then scenarios from the criteria and does not read the plan steps. The writer proves each test red for the right reason before it hands back.
+
+### Changed
+- The authoring standard adds ASD-STE100 rules: no semicolons, no phrasal verbs, no marketing adjectives, simple tenses and short noun clusters. Vale checks the word and sentence rules with the style in `.vale/styles/STE`. `scripts/ci/verify-vale.sh` fails on a hit on any line that a PR adds. `verify-ste.sh` keeps the structure checks and adds a semicolon ratchet.
+- Every agent uses one body shape (Method, Limits, When to escalate, Output) and preloads `orc:agent-rules`. Six agents gain the stronger rules from luna-tui's matching roles. They are the implementer, CI investigator, code fixer, reply drafter, PR reviewer and QA validator. The rules add locked tests, declared out-of-plan files, a stricter flake test, re-review threads, blast-radius checks and replayable QA steps.
+- `orc:review-contract`: a removed line anchors on `side: LEFT`. A doubt that decides correctness becomes a `question` finding instead of a dropped one. A suggestion never renames, moves or restyles code. An all-nit review approves.
+- Plans carry no code. Each slice lists its files and the `done_when` lines that a check can fail. The plan scores risk (blast radius, reversibility, data sensitivity) and says what a revert does not undo. `orc:writing-plans` points at `.orc/<branch>/files/plan.md` instead of the old superpowers paths. `orc:tdd` refactors only code the slice touched.
+- `/orc:triage` flags unclear criteria ("fast", TBD, contradictions) and rewrites them so that a test can fail them. It records defaults instead of asking. It answers open questions from the code (`path:line`) before it asks a person.
+- `/orc:retro` reads run signals from `.orc` state and git. The signals are retries, escalations, actual LOC over twice the estimate, locked-test requests, CI drift and fix-up commits.
+- `orc:receiving-code-review` replies to an unclear thread with the question and keeps working on the other threads. `orc:caveman-review` keeps line, severity and emoji out of a structured finding's `body`.
+- `orc:playwright-qa` heals a scenario at most three times, then fails it with its trace and console log. `orc:agent-browser` reads `skills get` output for command spelling only.
+- `orc:postmortem-writing` separates known facts from inferences and lists breach-notification deadlines. `orc:env-provisioning` reads a script's body, not its name.
+- `/orc:release` and `/orc:setup` load Phases 2 and later as `orc:phases` modules. Both command entries are under the 6 KB cap again.
+- The default PR size budget is 3000 LOC (was 300). The gate, the `Size-budget-override:` trailer and every override source stay. Plan slices follow the resolved budget (`${ORC_PR_LOC_BUDGET:-3000}`).
+
+### Fixed
+- `orc-a11y-auditor`, `orc-demo-recorder`, `orc-design-spec-writer` and `orc-vuln-triager` had an unquoted colon-space in `description`. A YAML parser rejected their frontmatter. The descriptions are now quoted, and `verify-frontmatter.sh` fails on an unquoted colon-space (ADR 0005).
+- `verify-ste.sh --where <file>` prints the line and the rule of each hit. Before, it ran the normal check.
+- Hooks, libs and CI scripts no longer pipe into `grep -q`. Under `pipefail`, an early `grep -q` exit could turn a match into a failure (SC2337). In a guard hook, that could let a blocked command through.
+
+### Security
+- The CLI builds with Go 1.27.5 (was 1.27.3). That release fixes GO-2026-7038 in `encoding/json`.
+
 ## [0.32.0] - 2026-11-05
 
 ### Added

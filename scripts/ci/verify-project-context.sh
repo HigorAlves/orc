@@ -25,7 +25,7 @@ if [ -f "$ctx" ]; then
   fi
 fi
 
-for agent in orc-implementer orc-test-author orc-code-fixer orc-qa-validator; do
+for agent in orc-implementer orc-test-writer orc-code-fixer orc-qa-validator; do
   f="orc/agents/${agent}.md"
   if ! grep -qE '^[[:space:]]*-[[:space:]]+orc:project-context[[:space:]]*$' "$f"; then
     echo "verify-project-context: $f does not preload orc:project-context"

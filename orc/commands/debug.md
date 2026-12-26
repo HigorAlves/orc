@@ -89,11 +89,11 @@ graphify save-result --type query --outcome corrected --nodes <cited-nodes> \
 
 Invoke `orc:tdd`. Write the test described in the diagnosis. Run the suite — it MUST fail with the expected message (proving it captures the bug). Commit the failing test on a fix branch.
 
-For **complex regression tests** (multi-branch state machines, async coordination, integration boundaries) — dispatch the `orc-test-author` subagent via `Task` instead of writing inline. Pass it the diagnosis's "recommended regression test" section + the affected file. The agent returns a comprehensive test (happy path + boundary + error paths) using the project's existing test idioms, runs the suite, reports.
+For a **complex regression test** (multi-branch state machine, async coordination, integration boundary), dispatch via `Task`, not inline. `orc-test-designer` turns the diagnosis's "recommended regression test" section into scenarios. `orc-test-writer` writes them as failing tests, runs them and reports each red.
 
 Print the Gate headline (`**⛔ Gate — regression-test author**`), then `AskUserQuestion`:
 - "Write inline (orc:tdd)" — for simple single-assertion regressions
-- "Dispatch orc-test-author" — for complex test scenarios
+- "Dispatch orc-test-designer → orc-test-writer" — for complex tests
 - "Auto-pick — orc decides based on diagnosis depth"
 
 ### Phase 5 — Fix and verify

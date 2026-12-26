@@ -34,13 +34,13 @@ fi
 git_prefix='(^|[;&|][[:space:]]*)git([[:space:]]+-[Cc][[:space:]]*[^[:space:]]+)*[[:space:]]+'
 
 matched=""
-if printf '%s' "$command" | grep -qE "${git_prefix}reset([[:space:]]+[^;&|]*)?[[:space:]]--hard([[:space:]]|$)"; then
+if grep -qE "${git_prefix}reset([[:space:]]+[^;&|]*)?[[:space:]]--hard([[:space:]]|$)" <<< "$command"; then
   matched="git reset --hard"
-elif printf '%s' "$command" | grep -qE "${git_prefix}clean[[:space:]]+[^;&|]*-[a-eg-zA-Z]*f"; then
+elif grep -qE "${git_prefix}clean[[:space:]]+[^;&|]*-[a-eg-zA-Z]*f" <<< "$command"; then
   matched="git clean -f"
-elif printf '%s' "$command" | grep -qE "${git_prefix}branch[[:space:]]+[^;&|]*(-D([[:space:]]|$)|--delete[[:space:]]+[^;&|]*--force|--force[[:space:]]+[^;&|]*--delete)"; then
+elif grep -qE "${git_prefix}branch[[:space:]]+[^;&|]*(-D([[:space:]]|$)|--delete[[:space:]]+[^;&|]*--force|--force[[:space:]]+[^;&|]*--delete)" <<< "$command"; then
   matched="git branch -D"
-elif printf '%s' "$command" | grep -qE "${git_prefix}push[[:space:]]+[^;&|]*(--force([[:space:]]|$)|-f([[:space:]]|$))"; then
+elif grep -qE "${git_prefix}push[[:space:]]+[^;&|]*(--force([[:space:]]|$)|-f([[:space:]]|$))" <<< "$command"; then
   matched="git push --force"
 fi
 

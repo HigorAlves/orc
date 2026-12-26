@@ -1,6 +1,6 @@
 ---
 name: orc-pr-size-budget
-description: "Use when opening a PR or planning slices \u2014 defines the soft 300 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax."
+description: "Use when opening a PR or planning slices \u2014 defines the soft 3000 LOC budget, the exclusion list, the shared gate prompt for ship/flow/stack-pr, and the override syntax."
 ---
 
 Read `../../RUNTIME.md` first, then `../../content/skills/pr-size-budget/SKILL.md` and follow that workflow.

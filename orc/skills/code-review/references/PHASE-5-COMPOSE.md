@@ -7,10 +7,11 @@ _Loaded on demand (orc:phases protocol). Do not run this phase from memory — t
 2. Write the overall body: at most two sentences, about 40 words, caveman tone.
 3. State what the PR does, then the finding counts by severity.
 4. When a spec was found, count spec findings separately from standards findings.
-5. Build one comment per finding: `path`, `line`, `start_line`, `side: "RIGHT"`, `body`.
-6. Append the suggestion block when `suggestion_code` is set and passes `orc:inline-review`'s rules.
-7. If more than 15 comments remain, print the comment-cap gate and ask which to drop.
-8. In multi-PR mode, name every PR in the body and state the merge order from the workspace plan.
+5. Build one comment per finding: `path`, `line`, `start_line`, `side`, `body`.
+6. Copy `side` from the finding, or use `"RIGHT"` when the finding has none.
+7. Append the suggestion block when `suggestion_code` is set and passes `orc:inline-review`'s rules.
+8. If more than 15 comments remain, print the comment-cap gate and ask which to drop.
+9. In multi-PR mode, name every PR in the body and state the merge order from the workspace plan.
 
 Merge-order line: "Merge order: api → ui (per workspace plan)".
 

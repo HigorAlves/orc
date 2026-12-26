@@ -1,0 +1,10 @@
+# AUTHORING-STANDARD.md §1: one word, one meaning. Advisory: "check" is also a noun.
+# Word group from danyuchn/asd-ste100-skill (MIT) @ d0840dc.
+extends: consistency
+message: "One word, one meaning: '%s' and another verb in this file name one action. Use one verb."
+level: suggestion
+ignorecase: true
+either:
+  verify: check
+  confirm: check
+  validate: check

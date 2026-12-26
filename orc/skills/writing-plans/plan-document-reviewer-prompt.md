@@ -1,49 +1,42 @@
-# Plan Document Reviewer Prompt Template
+# Plan self-check
 
-Use this template when dispatching a plan document reviewer subagent.
+Run this check on your own plan before the plan gate (`orc:plan/P4`). You can also give it to a reviewer subagent with the plan path and the spec path.
 
-**Purpose:** Verify the plan is complete, matches the spec, and has proper task decomposition.
+**Purpose:** the plan is complete, matches the spec and has slices that an engineer can build.
 
-**Dispatch after:** The complete plan is written.
+**When:** after you write the whole plan, before you show it to the user.
 
-```
-Task tool (general-purpose):
-  description: "Review plan document"
-  prompt: |
-    You are a plan document reviewer. Verify this plan is complete and ready for implementation.
+## What to check
 
-    **Plan to review:** [PLAN_FILE_PATH]
-    **Spec for reference:** [SPEC_FILE_PATH]
+| Area | What to look for |
+|------|------------------|
+| Completeness | TODOs, placeholders, unfinished slices, `done_when` lines with no result to observe |
+| The spec | Each requirement has a slice and an `acceptance` line. Each `acceptance` line has a `done_when` line. No large addition of scope. |
+| Slices | Each slice is one vertical change that one commit can hold. Each slice has its own `touchpoints`, or a `depends_on` on the slice that shares them. |
+| No code | The plan holds files and checks only: no code and no pseudocode. |
+| Risk | The level matches the three scores. A CI, CODEOWNERS or lockfile change makes it high. A high plan has `Migration`, `Flags` or the reason for neither. |
+| Rollback | A person can follow it. It says what a revert does not undo. |
+| Scope | Each default is under Assumptions. Each non-goal is under Out of scope. Neither lives only in the Approach. |
+| Buildable | an engineer can follow the plan without a question |
 
-    ## What to Check
+## Calibration
 
-    | Category | What to Look For |
-    |----------|------------------|
-    | Completeness | TODOs, placeholders, incomplete tasks, missing steps |
-    | Spec Alignment | Plan covers spec requirements, no major scope creep |
-    | Task Decomposition | Tasks have clear boundaries, steps are actionable |
-    | Buildability | Could an engineer follow this plan without getting stuck? |
+Correct only a problem that causes a real failure in the build. A real failure means that an engineer builds the wrong thing or cannot continue. A wording or a style preference is not a problem.
 
-    ## Calibration
+A serious gap is one of these:
 
-    **Only flag issues that would cause real problems during implementation.**
-    An implementer building the wrong thing or getting stuck is an issue.
-    Minor wording, stylistic preferences, and "nice to have" suggestions are not.
+- a requirement that the plan misses
+- slices that contradict
+- placeholder content
+- a missing rollback
+- a slice too vague to build
 
-    Approve unless there are serious gaps — missing requirements from the spec,
-    contradictory steps, placeholder content, or tasks so vague they can't be acted on.
+## Result
 
-    ## Output Format
+Correct each problem in the plan, then show the plan at the gate. When no reasonable default closes a gap, ask the user a question and recommend an answer.
 
-    ## Plan Review
+A reviewer subagent returns:
 
-    **Status:** Approved | Issues Found
-
-    **Issues (if any):**
-    - [Task X, Step Y]: [specific issue] - [why it matters for implementation]
-
-    **Recommendations (advisory, do not block approval):**
-    - [suggestions for improvement]
-```
-
-**Reviewer returns:** Status, Issues (if any), Recommendations
+- **Status:** Approved, or Issues found.
+- **Issues:** `[Slice N]: [problem] — [why it matters for the build]`.
+- **Recommendations:** advisory. They do not block approval.

@@ -13,8 +13,15 @@ This gate asks at every autopilot level when `/orc:plan` runs standalone: the pl
 
 Options (`orc:gates` §3):
 
-- `Looks good — proceed (Recommended)`: its `preview` is the slice table with `#`, title, `est_loc`, `parallel_group`, `depends_on`.
+- `Looks good — proceed (Recommended)`: its `preview` is the risk block, then the slice table.
 - `Iterate — revise plan`: what to change rides the notes.
+
+Preview contents:
+
+- Risk block: the level with its three scores, then the rollback and what a revert does not undo.
+- Slice table: `#`, title, `est_loc`, `parallel_group`, `depends_on`.
+
+NOTE: before the gate, run the self-check in `orc:writing-plans` `plan-document-reviewer-prompt.md` and correct the plan.
 
 ## Ledger
 
@@ -24,6 +31,6 @@ Options (`orc:gates` §3):
 7. On re-approval after iteration, regenerate the ledger.
 8. Preserve the status of each slice whose `title` still matches.
 
-Slice header fields (per `orc:writing-plans`): `est_loc`, `repo`, `ships_as_stack`, `touchpoints`, `parallel_group`, `depends_on`, `acceptance`. Ledger shape per `orc:state-protocol` `references/schema.md`.
+Slice header fields (per `orc:writing-plans`): `est_loc`, `repo`, `ships_as_stack`, `touchpoints`, `parallel_group`, `depends_on`, `acceptance`, `done_when`. Copy `done_when` into the ledger as `doneWhen`. Ledger shape per `orc:state-protocol` `references/schema.md`.
 
 NOTE: consumers (`/orc:flow` Phase 5, `/orc:fan-out`, `orc-implementer`) read the ledger, not the prose. "All slices done" means `orc-state slice list --status pending,red,escalated` exits clean.

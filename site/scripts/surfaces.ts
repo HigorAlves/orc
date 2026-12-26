@@ -34,7 +34,7 @@ const surfaces: Record<string, string | null> = {
     { path: "src/reports/__tests__/export.test.ts", kind: "committed", add: 58, del: 0, age: "11m" },
     { path: "src/reports/types.ts", kind: "read", add: null, del: null, age: "12m" },
   ], 392),
-  radius: radiusSvg({ loc: 288, budget: 300, files: 6, dependents: 11 }, 56),
+  radius: radiusSvg({ loc: 288, budget: 3000, files: 6, dependents: 11 }, 56),
   replay: replaySvg(replayView(recordEdit(REPLAY_INITIAL, { sliceId: 2, path: "src/reports/api.ts", tool: "Edit", old: "router.get('/reports/:id', show)", new: "router.get('/reports/:id', show)\nrouter.get('/reports/:id/export.csv', exportCsv)", at: 1 }), { slice: 0, step: 0 })!, 49),
   guard: guardSvg(summarize("clean", ["Would remove dist/\nWould remove coverage/\nWould remove .env.local\nWould remove tmp/export-fixture.csv\n"]), 55),
   cache: cacheSvg({ kind: "cache", minutesLeft: 6, rewriteUsd: 1.84, tokens: 142_000, waitingOn: "orc-implementer" }, 440),

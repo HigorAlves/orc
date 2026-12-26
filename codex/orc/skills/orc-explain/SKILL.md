@@ -1,6 +1,6 @@
 ---
 name: orc-explain
-description: "Build a narrated \"what was made\" walkthrough from a QA packet \u2014 golden-path demo clips (Playwright, overlays off) + animate motion graphics + local kokoro-js voice, assembled by orc-explain; one preview gate before render; delivered via the evidence-publish gates"
+description: "Build a narrated \"what was made\" walkthrough from a QA packet \u2014 golden-path demo clips (Playwright, overlays off) + animate graphics + local kokoro-js voice, assembled by orc-explain; critic review, then one preview gate; delivered via the evidence-publish gates"
 ---
 
 Read `../../RUNTIME.md` first, then `../../content/commands/explain.md` and follow that workflow.

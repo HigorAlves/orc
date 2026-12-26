@@ -52,7 +52,7 @@ fi
 #  - path already registered as a worktree for this branch -> reuse
 #  - branch exists                                          -> add without -b
 #  - fresh                                                  -> add with -b
-if git -C "$repo_root" worktree list --porcelain 2>/dev/null | grep -qx "worktree ${wt_path}"; then
+if grep -qx "worktree ${wt_path}" < <(git -C "$repo_root" worktree list --porcelain 2>/dev/null); then
   echo "orc worktree-create: reusing existing worktree at ${wt_path}" >&2
 elif git -C "$repo_root" rev-parse --verify --quiet "refs/heads/${branch}" >/dev/null 2>&1; then
   git -C "$repo_root" worktree add "$wt_path" "$branch" >&2

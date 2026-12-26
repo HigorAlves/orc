@@ -1,0 +1,3 @@
+interface:
+  display_name: "orc design"
+  short_description: "Run the orc design workflow"

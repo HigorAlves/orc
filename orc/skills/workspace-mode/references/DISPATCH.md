@@ -13,7 +13,7 @@ Code-touching agents accept these new inputs in workspace mode:
 | `siblingRepos` | List of names — awareness only; do NOT touch. |
 | `crossRepoContract` | Optional pointer to a plan.md section describing the API/wire-format contract between repos. Frozen during implementation. |
 
-Agents updated: `orc-implementer`, `orc-code-fixer`, `orc-test-author`, `orc-pr-reviewer`, `orc-qa-validator`, `orc-debug-investigator`.
+Agents updated: `orc-implementer`, `orc-code-fixer`, `orc-test-designer`, `orc-test-writer`, `orc-pr-reviewer`, `orc-qa-validator`, `orc-debug-investigator`.
 
 **Dispatch pattern**: one implementer per repo, in parallel. Repo boundary is a stricter form of the parallel-safe slice boundary already in `agents/orc-implementer.md` — sibling implementers literally cannot touch each other's files because their worktrees are different directories. Per-repo toolchains and failure isolation argue for per-repo dispatch over a single iterating invocation.
 

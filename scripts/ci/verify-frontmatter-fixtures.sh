@@ -34,7 +34,7 @@ expect_pass() {
 expect_fail() {
   if out="$(bash "$lint" "$2" 2>&1)"; then
     fail "$1: expected failure, got pass"
-  elif ! printf '%s' "$out" | grep -qF "$3"; then
+  elif ! grep -qF "$3" <<< "$out"; then
     fail "$1: output does not name '$3': $out"
   else
     ok
@@ -55,6 +55,15 @@ expect_fail "unknown command effort" "$tmp/bad-command-effort" "extreme"
 
 make_tree "$tmp/ultracode-effort" '' '' $'effort: ultracode\n'
 expect_fail "ultracode is a setting, not an effort level" "$tmp/ultracode-effort" "ultracode"
+
+# ADR 0005: YAML reads an unquoted ": " as a second mapping, and the frontmatter stops loading.
+make_tree "$tmp/colon-space" '' '' ''
+printf -- '---\nname: orc-demo\ndescription: Investigator role — audits advisories: reachability and lanes.\n---\n' > "$tmp/colon-space/orc/agents/orc-demo.md"
+expect_fail "unquoted colon-space in a description" "$tmp/colon-space" "colon-space"
+
+make_tree "$tmp/colon-space-quoted" '' '' ''
+printf -- '---\nname: orc-demo\ndescription: "Investigator role — audits advisories: reachability and lanes."\n---\n' > "$tmp/colon-space-quoted/orc/agents/orc-demo.md"
+expect_pass "quoted colon-space in a description" "$tmp/colon-space-quoted"
 
 if [ "$status" -eq 0 ]; then
   echo "verify-frontmatter-fixtures: OK ($pass_count cases)"

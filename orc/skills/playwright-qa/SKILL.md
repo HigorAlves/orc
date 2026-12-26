@@ -39,11 +39,11 @@ Dispatch `playwright-test-planner` via `Task` with the prompt in `references/dis
 
 **Plan gate** (soft-inward, header `Plan`; pre-approved under `guided`/`full` with the one-liner `➡️ auto: plan approved — <N> scenarios`): preview = the spec file. Options: **Approve plan (Recommended)** · **Edit, then re-plan** (user edits the file or says what to change; re-dispatch with the delta) · **Skip web QA** (logged, only with rationale).
 
-Re-runs on the same branch with an existing `specs/<feature-slug>.md`: skip planning unless new acceptance criteria appeared (compare criterion ids against the spec's `AC` mentions) — then dispatch the planner with "extend the existing plan, do not rewrite".
+Re-runs on the same branch with an existing `specs/<feature-slug>.md`: compare criterion ids with the spec's `AC` ids. If new criteria appeared, dispatch the planner with "extend the existing plan, do not rewrite". Otherwise skip planning.
 
 ## 3. Generate (generator agent)
 
-For each scenario in the spec: dispatch `playwright-test-generator` with `#generator` — includes the mandatory `test.step('AC <sliceId>.<idx> — <criterion>', …)` wrapping rule (one step per criterion moment, plain steps for other actions), the `@golden` / `@mutating` tag rule in the test title, and `import { test, expect } from '../fixtures'`. Run generators for independent scenarios in parallel (`orc:dispatching-parallel-agents`).
+For each scenario in the spec, dispatch `playwright-test-generator` with `#generator`. Include the mandatory `test.step('AC <sliceId>.<idx> — <criterion>', …)` wrapping rule: one step per criterion moment, plain steps for other actions. Include the `@golden` / `@mutating` tag rule in the test title, and `import { test, expect } from '../fixtures'`. Run independent generators in parallel (`orc:dispatching-parallel-agents`).
 
 ## 4. Run
 
@@ -63,11 +63,16 @@ export ORC_PW_OUTPUT_DIR="<qa-dir>/pw"   # outside the repo; never committed
 ( cd "$repoPath/$dir" && ORC_TARGET_JSON="$(orc-targets resolve <name> [--base-url <override>])" npx playwright test --project=qa --grep-invert @mutating )
 ```
 
-Guarded target ⇒ every `@mutating` scenario becomes a manifest `skipped` row with note `guarded target <name>`.
+Guarded target ⇒ each `@mutating` scenario is a `skipped` row, note `guarded target <name>`.
 
-## 5. Heal (healer agent, cap 3 per test)
+## 5. Heal (healer agent, cap 3 per scenario)
 
-Any failed test → dispatch `playwright-test-healer` with `#healer`, naming the failing test and `<qa-dir>/pw/results.json`. Re-run `--project=qa` after it returns. **At most 3 heal dispatches per test**; a test still failing, or one the healer marked `test.fixme()`, maps to `result: "fail"` (still failing) or `"skipped"` with the healer's comment as `note` (fixme). The healer may edit only files under `<dir>/tests/` — verify with `git diff --name-only` after each heal and re-run the §4 scan; a hit or an out-of-boundary write stops the loop as in §4.
+A failed test → dispatch `playwright-test-healer` with `#healer`, the test name and `<qa-dir>/pw/results.json`. Re-run `--project=qa`. The healer fixes the script (a locator, a wait), never the app.
+
+- **At most 3 heal dispatches per scenario.** Still failing after 3 → `result: "fail"`.
+- `test.fixme()` with an `APP BUG:` comment → `fail`, the comment as `note`. Other `fixme` → `skipped`, same `note`.
+- A `fail` row keeps its chapter, trace and console log as evidence.
+- After each heal, re-run the §4 scan and check only `<dir>/tests/` changed. A hit stops the loop.
 
 ## 6. Evidence
 
@@ -87,6 +92,6 @@ Then write `steps.md` (validator template; one `### Scenario <n> — <title>` pe
 
 ## Iron rules
 
-- No "QA passed" without `qa-manifest.json` + the stitched video (or the stated ffmpeg exemption) + a trace per scenario.
+- No "QA passed" without `qa-manifest.json` + the stitched video (or the stated ffmpeg exemption) + per-scenario trace and console log.
 - Generated specs/tests are committed with the change (`e2e/specs/**`, `e2e/tests/**` are budget-excluded per `orc:pr-size-budget`); `<qa-dir>/pw/` is not.
 - Credentials: only through `ORC_TARGET_JSON="$(orc-targets resolve …)"` inline in the `npx playwright test` command — never a standalone resolve, never in prompts, packet files, or the manifest (`orc:qa-targets` redaction rules).

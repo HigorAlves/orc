@@ -81,7 +81,7 @@ Modules live in `orc:phases` (`references/qa/`). Entering a phase, Read exactly 
 | 1 Detect mode | resident, below | never |
 | 2 Tests and verification | `orc:qa/P2` | never |
 | 3 Self-review, security pass | `orc:qa/P3` | never |
-| 4 Browser QA | `orc:qa/P4` | code mode |
+| 4 Browser QA, a11y audit | `orc:qa/P4` | code mode |
 | 5 Write the verdict | `orc:qa/P5` | never |
 | 6 Publish evidence | `orc:qa/P6` | code mode |
 | Packet contract | `orc:qa/PACKET` | code mode (P5 reads it) |

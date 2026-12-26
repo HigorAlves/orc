@@ -17,7 +17,7 @@ status=0
 plugin_json="orc/.claude-plugin/plugin.json"
 
 version="$(jq -r '.version' "$plugin_json")"
-if ! printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+if ! grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' <<< "$version"; then
   echo "verify-version: plugin.json version '$version' is not valid semver"
   status=1
 fi

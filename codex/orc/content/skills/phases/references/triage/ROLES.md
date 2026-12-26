@@ -17,6 +17,8 @@ Roles are canonical names; the label strings come from `docs/agents/triage-label
 
 Every triaged item carries exactly one category role and one state role.
 
+Write only label strings that `triage-labels.md` lists. Never create a label on the tracker.
+
 ## Transitions
 
 - Unlabeled items move to `needs-triage`, then to `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix`.

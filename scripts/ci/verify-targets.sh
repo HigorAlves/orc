@@ -28,7 +28,7 @@ bash "$cli" set staging --base-url https://staging.example.com --health-path /he
 bash "$cli" get nope >/dev/null 2>&1 && fail "get unknown must exit non-zero" || ok
 
 # list
-bash "$cli" list | grep -q $'^staging\tremote\thttps://staging.example.com\ttrue$' && ok || fail "list row format"
+list_out="$(bash "$cli" list)" && grep -q $'^staging\tremote\thttps://staging.example.com\ttrue$' <<< "$list_out" && ok || fail "list row format"
 
 # user + login (credential VALUES are references; the fixture passes them through variables so secret
 # scanners don't mistake test placeholders for real --password arguments)
@@ -50,16 +50,16 @@ out="$(T_USER=alice ORC_TARGETS_OP_BIN="$tmp/op" bash "$cli" resolve staging)"
 [ "$(printf '%s' "$out" | jq -r .name)" = "staging" ] && ok || fail "resolved JSON carries name"
 # unresolvable env → exit 3, names the var
 set +e; err="$(ORC_TARGETS_OP_BIN="$tmp/op" bash "$cli" resolve staging 2>&1 >/dev/null)"; rc=$?; set -e
-[ "$rc" -eq 3 ] && printf '%s' "$err" | grep -q 'T_USER' && ok || fail "unresolvable env must exit 3 naming the var (rc=$rc: $err)"
+[ "$rc" -eq 3 ] && grep -q 'T_USER' <<< "$err" && ok || fail "unresolvable env must exit 3 naming the var (rc=$rc: $err)"
 # missing op binary → exit 3
 set +e; err="$(T_USER=a ORC_TARGETS_OP_BIN="$tmp/missing-op" bash "$cli" resolve staging 2>&1 >/dev/null)"; rc=$?; set -e
-[ "$rc" -eq 3 ] && printf '%s' "$err" | grep -qi '1password' && ok || fail "missing op must exit 3 (rc=$rc)"
+[ "$rc" -eq 3 ] && grep -qi '1password' <<< "$err" && ok || fail "missing op must exit 3 (rc=$rc)"
 # malformed env reference → exit 3 before any indirect expansion
 # shellcheck disable=SC2016  # the literal $(id) is the payload under test, never expanded
 bad_ref='env:x[$(id)]'; placeholder='not-a-secret'
 bash "$cli" user staging evil --username "$bad_ref" --password "$placeholder" >/dev/null
 set +e; err="$(T_USER=a ORC_TARGETS_OP_BIN="$tmp/op" bash "$cli" resolve staging 2>&1 >/dev/null)"; rc=$?; set -e
-[ "$rc" -eq 3 ] && printf '%s' "$err" | grep -q 'invalid env reference' && ok || fail "malformed env ref must exit 3 (rc=$rc: $err)"
+[ "$rc" -eq 3 ] && grep -q 'invalid env reference' <<< "$err" && ok || fail "malformed env ref must exit 3 (rc=$rc: $err)"
 bash "$cli" get staging | jq 'del(.users.evil) | del(.name)' > "$tmp/t.json" && jq --slurpfile t "$tmp/t.json" '.targets.staging = $t[0]' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
 # --base-url override (ad-hoc --web)
 [ "$(bash "$cli" resolve local --base-url http://127.0.0.1:4000 | jq -r .baseUrl)" = "http://127.0.0.1:4000" ] && ok || fail "base-url override"

@@ -1,0 +1,7 @@
+# ASD-STE100 Rule 8.1: STE does not permit the semicolon.
+extends: existence
+message: "No semicolons (STE Rule 8.1). Write two sentences."
+level: warning
+nonword: true
+tokens:
+  - ';'

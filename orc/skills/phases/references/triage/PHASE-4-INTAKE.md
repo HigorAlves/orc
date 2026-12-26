@@ -34,7 +34,7 @@ NOTE: a raw report writes nothing until the user picks "file it". The verdict al
 
 11. Draft the item: title, the reporter's claim, the validity evidence, the Sentry link when present.
 12. For valid, pick `ready-for-agent` with a brief, or `ready-for-human`, per `orc:triage/BRIEFS`.
-13. For needs info, pick `needs-info` and list the missing facts as triage notes.
+13. For needs info, pick `needs-info` and list the `null` questions as triage notes.
 14. Print `**📋 Preview — tracker writes**` with the body and both roles, verbatim.
 15. Ask via `AskUserQuestion` to confirm, then create the item through the tracker dispatch.
 

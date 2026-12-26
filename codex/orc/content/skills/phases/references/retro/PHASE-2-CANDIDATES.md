@@ -3,7 +3,7 @@ _Loaded on demand via orc-phases. Do not run this phase from memory — this fil
 
 # Phase 2 — Candidates
 
-1. For each category below, test its trigger against the P1 sources.
+1. For each category below, test its trigger against the P1 sources and signals.
 2. If the trigger did not fire, skip the category.
 3. For each fired category, hunt for candidates with its question.
 4. For every candidate, record the four fields below.
@@ -41,7 +41,7 @@ Trigger: the steering files are large and unwieldy.
 Trigger: a crucial piece of information was not available to the agent.
 
 **Gates and escalations** (orc-specific). Which escalations fired and why (`slices.json` `escalated`, ambiguous slices, new-dependency stops)? Which gates did the user answer without reading (a candidate for `interaction_policy: guided`)? Which plan annotations were wrong (`touchpoints` overlap, `dependsOn` missing)?
-Trigger: an escalation, a repeated red, or a gate the user waved through every time.
+Trigger: an escalation, a repeated red, a P1 signal, or a gate the user waved through every time.
 
 ## Where things live
 

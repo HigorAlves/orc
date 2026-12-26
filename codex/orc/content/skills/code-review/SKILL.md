@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: Review someone else's open GitHub PR — posts a real review with line-anchored inline comments; verdict computed mechanically; mandatory preview gate. Workspace-aware. For your OWN working diff, prefer the bundled /code-review instead.
-argument-hint: "<pr-number-or-url> [--prs a#1,b#2,...] [--context <description>] [--summary-only] [--soft-tests] [--dry-run] [--include-nits] [--audit]"
+argument-hint: "<pr-number-or-url> [--prs a#1,b#2,...] [--context <description>] [--summary-only] [--soft-tests] [--dry-run] [--include-nits] [--council] [--audit]"
 allowed-tools:
   - Read
   - Glob
@@ -26,7 +26,7 @@ effort: high
 
 Review a pull request someone else authored. Post a real GitHub review: inline comments anchored to changed lines, one-click suggestion blocks, and an event computed from finding severities.
 
-`orc-pr-reviewer` and `orc-security-reviewer` return JSON findings. This command merges them, checks verdict against severity, previews, then posts via `gh api` or the GitHub MCP.
+`orc-pr-reviewer`, `orc-security-reviewer`, `orc-docs-keeper` and the council and compliance reviewers return JSON findings. This command merges them, checks verdict against severity, previews, then posts via `gh api` or the GitHub MCP.
 
 ## Arguments
 
@@ -37,6 +37,7 @@ Review a pull request someone else authored. Post a real GitHub review: inline c
 - `--soft-tests` — `test` findings become COMMENT instead of REQUEST_CHANGES.
 - `--dry-run` — run through the preview, print the payload as JSON, post nothing.
 - `--include-nits` — keep `nit` findings (default: drop them). Never changes the event.
+- `--council` — add all six council reviewers. Path rules add some of them without it. See `references/COUNCIL.md`.
 - `--audit` — repo-wide security audit, no PR. See the Audit module.
 
 ## Preconditions
@@ -45,7 +46,7 @@ Review a pull request someone else authored. Post a real GitHub review: inline c
 >
 > P6 posts to GitHub. The preview gate before it is hard-outward: no flag and no autopilot level skips it.
 
-- `--audit` excludes the positional ref, `--prs`, `--soft-tests` and `--dry-run`.
+- `--audit` excludes the positional ref, `--prs`, `--soft-tests`, `--dry-run` and `--council`.
 - A bad ref or an empty diff stops the run in P1, never inside a sub-agent.
 
 ## Phases

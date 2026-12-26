@@ -21,7 +21,7 @@ fi
 
 prev=""
 while IFS= read -r ver; do
-  if ! printf '%s' "$ver" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  if ! grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' <<< "$ver"; then
     echo "verify-changelog: heading '## [$ver]' is not semver"; status=1; continue
   fi
   if [ -n "$prev" ] && [ "$(printf '%s\n%s\n' "$prev" "$ver" | sort -V | head -1)" != "$ver" ]; then

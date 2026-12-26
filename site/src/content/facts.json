@@ -1,9 +1,9 @@
 {
   "version": "0.32.0",
-  "skills": 88,
+  "skills": 92,
   "commands": 30,
-  "surfaces": 118,
-  "agents": 14,
+  "surfaces": 122,
+  "agents": 35,
   "hooks": 10,
-  "evals": 23
+  "evals": 49
 }

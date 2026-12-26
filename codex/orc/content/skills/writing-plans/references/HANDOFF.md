@@ -1,23 +1,25 @@
 # Execution handoff
 
-Disclosed from `orc-writing-plans`. Read after the plan is saved: the execution-choice prompt and the sub-skill each choice requires.
+Disclosed from `orc-writing-plans`. Read after you save the plan outside `$orc-plan`: the execution choice and the skill or command for each option.
 
-## Execution Handoff
+Inside `$orc-plan`, do not offer this choice. The plan gate (`orc-plan/P4`) comes next, and `--issues` runs `orc-to-issues` in `orc-plan/P5`.
 
-After saving the plan, offer execution choice:
+## Execution choice
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Two execution options:**
+After you save the plan, offer the choice:
 
-**1. Subagent-Driven (recommended)** - I dispatch a fresh subagent per task, review between tasks, fast iteration
+**"Plan saved to `.orc/<branch>/files/plan.md`. Three options:**
 
-**2. Inline Execution** - Execute tasks in this session using executing-plans, batch execution with checkpoints
+**1. `$orc-flow` (recommended)**: `orc-implementer` builds one slice per commit from the slice ledger. Slices in one `parallel_group` run in parallel.
 
-**Which approach?"**
+**2. Inline**: build the slices in this session with `orc-executing-plans`, with a checkpoint between batches.
 
-**If Subagent-Driven chosen:**
-- **REQUIRED SUB-SKILL:** Use the bundled orc-implementer role (dispatch per RUNTIME.md)
-- Fresh subagent per task + two-stage review
+**3. Issues**: break the plan into tracker issues with `orc-to-issues`, one issue per slice.
 
-**If Inline Execution chosen:**
-- **REQUIRED SUB-SKILL:** Use orc-executing-plans
-- Batch execution with checkpoints for review
+**Which option?"**
+
+## After the choice
+
+- **`$orc-flow`**: install the ledger first (`orc-state slice init`, shape per `orc-state-protocol`). Phase 5 reads the ledger, not the prose.
+- **Inline**: use `orc-executing-plans`. Build each slice test-first with `orc-tdd`.
+- **Issues**: use `orc-to-issues`. Each issue carries the acceptance and `done_when` lines of its slice.

@@ -15,3 +15,5 @@ git add . && git commit -qm feat
 . "$repo_root/orc/lib/pr-size-budget.sh"
 loc="$(orc_pr_loc main "$tmp")"
 if [ "$loc" = "1" ]; then echo "verify-pr-size: OK (e2e specs/tests + nested lockfiles excluded, loc=$loc)"; else echo "verify-pr-size: FAIL — expected 1, got $loc"; exit 1; fi
+budget="$(unset ORC_PR_LOC_BUDGET CLAUDE_PLUGIN_OPTION_PR_SIZE_BUDGET; orc_pr_budget)"
+if [ "$budget" = "3000" ]; then echo "verify-pr-size: OK (default budget=$budget)"; else echo "verify-pr-size: FAIL — expected default budget 3000, got $budget"; exit 1; fi

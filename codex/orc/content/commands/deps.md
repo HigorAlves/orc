@@ -72,7 +72,13 @@ Run context detection explicitly; shell environments do not persist between call
 ```
 
 3. Clean scan → say so with the command output as evidence and stop.
-4. Fixable findings exist → `the available user-question tool (or ask in chat)`: "Run the upgrade loop for the <N> fixable vuln(s)" / "Only the criticals/highs" / "Report only — I'll handle it". Chosen → jump to Phase 4 with that package list (majors still escalate individually there, never auto-applied).
+4. Dispatch `orc-vuln-triager` via `Task` with the advisory list and today's date.
+5. Pass each advisory's audit JSON record: title, overview, vulnerable and patched ranges, URL, CWE.
+6. If `docs/agents/` has a vulnerability policy page, pass its path too.
+7. Add its reachability, lane and deadline columns to the report.
+8. Fixable findings exist → `the available user-question tool (or ask in chat)`: "Run the upgrade loop for the <N> fixable vuln(s)" / "Only the criticals/highs" / "Report only — I'll handle it". Chosen → jump to Phase 4 with that package list (majors still escalate individually there, never auto-applied).
+
+NOTE: lanes are advice. `fast` is a patch or minor fix for the upgrade loop. `full` needs a plan or the major gate. `hold` waits for the user, for example to accept the risk with a reason. Default deadlines: critical 7 days, high 30, medium 90, low 180. A policy page in `docs/agents/` overrides them.
 
 ### Phase 3 — `outdated`
 

@@ -1,0 +1,8 @@
+# AUTHORING-STANDARD.md §2: 20 words for a sentence.
+# verify-ste.sh checks the 15-word limit for steps under procedural headings.
+extends: occurrence
+message: "Keep a sentence to 20 words or fewer. Split it."
+level: warning
+scope: sentence
+max: 20
+token: "[\\w'’-]+"

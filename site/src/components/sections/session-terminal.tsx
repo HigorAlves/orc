@@ -19,7 +19,7 @@ const lines: Line[] = [
   { node: <><M>✓</M> P5 implement   <D>orc-implementer ×2, parallel</D></> },
   { node: <D>     slice 1 a1f3c2e  slice 2 9b0e1d4  slice 3 c44a8f0  slice 4 1e7d2b9</D> },
   { node: <><M>✓</M> P6 qa          <D>playwright · staging · 5/5 criteria pass · qa-feat.webm</D></> },
-  { kind: "preview", node: <><M>📋 Preview · PR</M>  feat(reports): add CSV export  <D>+276 −12 · 288 ≤ 300 LOC</D></> },
+  { kind: "preview", node: <><M>📋 Preview · PR</M>  feat(reports): add CSV export  <D>+276 −12 · 288 ≤ 3000 LOC</D></> },
   { node: <><M>✓</M> P7 ship        <D>#128 opened · Resolves PROJ-142</D></> },
   { node: <><M>✓</M> CI             <D>4/4 checks green</D></> },
   { node: " " },

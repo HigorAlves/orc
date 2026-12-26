@@ -39,7 +39,7 @@ Convert one big branch into a stack of smaller, chained PRs: one per Conventiona
   - Use when commits are messy: WIP, fixups, no Conventional Commits.
 - `--base <branch>` — target a non-default base (e.g. `develop`). Defaults to `origin/HEAD`.
 - `--draft` — open every PR in the stack as a draft.
-- `--max-loc <N>` — override the per-slice LOC budget (default: 300).
+- `--max-loc <N>` — override the per-slice LOC budget (default: 3000).
 - `--repos a,b` / `--repo a` / `--all-repos` / `--this-repo` — workspace-mode targeting. See `orc:workspace-mode`.
 
 ## Preconditions

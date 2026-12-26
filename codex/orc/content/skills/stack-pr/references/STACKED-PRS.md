@@ -1,6 +1,6 @@
 # Stacked PRs — reviewer convention
 
-orc opens stacks of small PRs when a single change exceeds the per-PR LOC budget (default 300). This page is the contract reviewers and authors share so the stack works for everyone.
+orc opens stacks of small PRs when a single change exceeds the per-PR LOC budget (default 3000). This page is the contract reviewers and authors share so the stack works for everyone.
 
 ## Why stacks
 
@@ -66,7 +66,7 @@ If you're a reviewer mid-pass on PR 3 and the rebase happens, you may need to re
 
 orc's size-gate offers an explicit "open big with reason" path. PRs you receive with a `Size-budget-override:` trailer in the body are deliberate single-PRs over the budget — typically auto-generated migrations, vendored libraries, or production hot-fixes. The trailer carries the author's one-line reason; the rest of the review is normal.
 
-Any time you see no `## Stacked PR` block and no `Size-budget-override:` trailer on a PR over 300 LOC — that's a process miss. Flag it on the PR.
+Any time you see no `## Stacked PR` block and no `Size-budget-override:` trailer on a PR over the size budget — that's a process miss. Flag it on the PR.
 
 ## Quick reference
 

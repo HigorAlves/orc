@@ -5,10 +5,10 @@
 #   . "${CLAUDE_PLUGIN_ROOT}/lib/pr-size-budget.sh"
 #   loc=$(orc_pr_loc "$base")                   # net additions+deletions, post-exclusion
 #   orc_pr_loc_breakdown "$base"                # markdown table of top contributors
-#   budget=$(orc_pr_budget "$repo_root")        # resolved budget (CLI > env > .orc/pr-budget.json > 300)
+#   budget=$(orc_pr_budget "$repo_root")        # resolved budget (CLI > env > .orc/pr-budget.json > 3000)
 #
 # Defines:
-#   ORC_PR_LOC_DEFAULT_BUDGET   integer (default 300)
+#   ORC_PR_LOC_DEFAULT_BUDGET   integer (default 3000)
 #   ORC_PR_LOC_EXCLUDES         array of git pathspecs (lockfiles, generated, snapshots, builds, e2e proof)
 #
 # Sourced-library contract: this file MUST NOT modify the caller's shell options
@@ -17,12 +17,12 @@
 #
 # Per-repo override file: <repo_root>/.orc/pr-budget.json
 #   {
-#     "budget": 300,
+#     "budget": 3000,
 #     "exclude_migrations": true,
 #     "additional_excludes": ["**/vendor/**", "docs/api-reference/**"]
 #   }
 
-ORC_PR_LOC_DEFAULT_BUDGET=300
+ORC_PR_LOC_DEFAULT_BUDGET=3000
 
 # Default exclusion globs. Lockfiles, build outputs, snapshots, generated code.
 # Migrations are appended below conditionally based on the per-repo override.

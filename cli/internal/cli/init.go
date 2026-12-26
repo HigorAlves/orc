@@ -39,7 +39,7 @@ func newInitCmd() *cobra.Command {
 			return err
 		},
 	}
-	cmd.Flags().IntVar(&budget, "budget", 0, "PR size budget (LOC); 0 uses the default 300")
+	cmd.Flags().IntVar(&budget, "budget", 0, "PR size budget (LOC); 0 uses the default 3000")
 	cmd.Flags().BoolVar(&excludeMigrations, "exclude-migrations", true, "exclude migration files from the PR budget")
 	cmd.Flags().StringArrayVar(&excludes, "exclude", nil, "extra pathspec to exclude from the budget (repeatable)")
 	cmd.Flags().BoolVar(&force, "force", false, "overwrite an existing pr-budget.json")

@@ -25,10 +25,10 @@ out="$(bash "$cli" scaffold "$tmp/r4")"
 for f in e2e/package.json e2e/playwright.config.ts e2e/tests/fixtures.ts e2e/tests/auth.setup.ts e2e/tests/seed.spec.ts e2e/.gitignore e2e/specs/README.md; do
   [ -f "$tmp/r4/$f" ] && ok || fail "scaffold missing $f"
 done
-printf '%s' "$out" | grep -q 'created e2e/playwright.config.ts' && ok || fail "scaffold must report created files"
+grep -q 'created e2e/playwright.config.ts' <<< "$out" && ok || fail "scaffold must report created files"
 grep -q "from './fixtures'" "$tmp/r4/e2e/tests/seed.spec.ts" && ok || fail "seed must import the console-capturing fixtures"
 printf 'custom' > "$tmp/r4/e2e/tests/seed.spec.ts"
-out2="$(bash "$cli" scaffold "$tmp/r4")"; printf '%s' "$out2" | grep -q 'kept e2e/tests/seed.spec.ts' && [ "$(cat "$tmp/r4/e2e/tests/seed.spec.ts")" = "custom" ] && ok || fail "scaffold must not overwrite"
+out2="$(bash "$cli" scaffold "$tmp/r4")"; grep -q 'kept e2e/tests/seed.spec.ts' <<< "$out2" && [ "$(cat "$tmp/r4/e2e/tests/seed.spec.ts")" = "custom" ] && ok || fail "scaffold must not overwrite"
 grep -q 'ORC_TARGET_JSON' "$tmp/r4/e2e/playwright.config.ts" && ok || fail "config must read ORC_TARGET_JSON"
 grep -q "level: 'step'" "$tmp/r4/e2e/playwright.config.ts" && ok || fail "config must enable step overlays"
 grep -q "name: 'demo'" "$tmp/r4/e2e/playwright.config.ts" && ok || fail "config must define the demo project"

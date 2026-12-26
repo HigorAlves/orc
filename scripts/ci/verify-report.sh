@@ -22,7 +22,7 @@ files="$ORC_STATE_DIR/feat-x/files"
 # No packet yet: a clear error, non-zero exit
 if out="$(bash "$orc_report" json --branch feat/x 2>&1)"; then
   fail "json: must fail without a QA packet"
-elif printf '%s' "$out" | grep -q 'no QA packet'; then ok; else fail "json: error must say 'no QA packet', got: $out"; fi
+elif grep -q 'no QA packet' <<< "$out"; then ok; else fail "json: error must say 'no QA packet', got: $out"; fi
 
 mkdir -p "$files/qa"
 printf 'png' > "$files/qa/ac-1-1-export.png"

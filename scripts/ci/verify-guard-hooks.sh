@@ -152,7 +152,7 @@ reason_in() { # $1 = repo dir, $2 = command
 }
 expect_reason() { # $1 = case, $2 = repo dir, $3 = command, $4 = substring
   r="$(reason_in "$2" "$3")"
-  if printf '%s' "$r" | grep -qF -- "$4"; then ok; else fail "blast radius: $1 — want '$4' in: $r"; fi
+  if grep -qF -- "$4" <<< "$r"; then ok; else fail "blast radius: $1 — want '$4' in: $r"; fi
 }
 blast="$tmp/blast"
 git init -q -b main "$blast"
@@ -196,10 +196,10 @@ guard_expect() { # $1=repo $2=cmd $3=decision $4=must-contain(| separated) $5=mu
   if [ -n "${4:-}" ]; then
     while IFS= read -r needle; do
       [ -n "$needle" ] || continue
-      if ! printf '%s' "$r" | grep -qF "$needle"; then fail "guard: '$2' reason must mention '$needle'"; return; fi
+      if ! grep -qF "$needle" <<< "$r"; then fail "guard: '$2' reason must mention '$needle'"; return; fi
     done < <(printf '%s' "$4" | tr '|' '\n')
   fi
-  if [ -n "${5:-}" ] && printf '%s' "$r" | grep -qF "$5"; then
+  if [ -n "${5:-}" ] && grep -qF "$5" <<< "$r"; then
     fail "guard: '$2' reason must NOT mention '$5'"; return
   fi
   ok
@@ -234,7 +234,7 @@ if [ -z "$out" ]; then ok; else fail "guard: ORC_ALLOW_DESTRUCTIVE_GIT=1 must be
 nojq="$tmp/nojq-bin"; mkdir -p "$nojq"
 for b in bash cat dirname; do ln -sf "$(command -v "$b")" "$nojq/$b"; done
 out="$(cd "$main_repo" && payload 'git commit -m "x"' | PATH="$nojq" bash "$guard")"
-if printf '%s' "$out" | grep -q '"permissionDecision":"ask"' && printf '%s' "$out" | grep -q 'jq'; then ok; else fail "guard: missing jq must ask (fail closed), got: $out"; fi
+if grep -q '"permissionDecision":"ask"' <<< "$out" && grep -q 'jq' <<< "$out"; then ok; else fail "guard: missing jq must ask (fail closed), got: $out"; fi
 # (b) a missing check script -> ask naming it.
 nocheck="$tmp/nocheck"; mkdir -p "$nocheck"; cp "$guard" "$nocheck/pre-git-guard.sh"
 out="$(cd "$main_repo" && payload 'git commit -m "x"' | bash "$nocheck/pre-git-guard.sh")"

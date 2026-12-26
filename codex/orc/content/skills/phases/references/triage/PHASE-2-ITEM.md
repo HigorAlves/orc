@@ -27,6 +27,8 @@ NOTE: a confirmed reproduction makes a much stronger agent brief.
 9. If the request needs fleshing out, run `orc-grilling` with `orc-domain-modeling`, one round at a time.
 10. Sharpen domain terms; update `GLOSSARY.md` and ADRs inline as decisions land.
 
+NOTE: never ask a question that `orc-triage/VALIDITY` settled from the code or gave a default.
+
 ## Apply the outcome
 
 11. Print `**📋 Preview — tracker writes**` with every label change, comment body and close, verbatim.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "orc a11y"
+  short_description: "Run the orc a11y workflow"

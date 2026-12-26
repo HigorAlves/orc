@@ -82,11 +82,11 @@ ctx_startup="$(ss_ctx startup)"
 ctx_resume="$(ss_ctx resume)"
 ctx_compact="$(ss_ctx compact)"
 
-if ! printf '%s' "$ctx_startup" | grep -q '## Instruction priority'; then
+if ! grep -q '## Instruction priority' <<< "$ctx_startup"; then
   echo "verify-hooks: startup payload must carry the full using-orc body"
   status=1
 fi
-if printf '%s' "$ctx_resume" | grep -q '## Instruction priority'; then
+if grep -q '## Instruction priority' <<< "$ctx_resume"; then
   echo "verify-hooks: resume payload must NOT carry the full using-orc body"
   status=1
 fi
@@ -94,11 +94,11 @@ if [ "${#ctx_resume}" -gt 2000 ]; then
   echo "verify-hooks: resume payload too large (${#ctx_resume} chars; cap 2000)"
   status=1
 fi
-if ! printf '%s' "$ctx_compact" | grep -q 'No commits to main/master/develop'; then
+if ! grep -q 'No commits to main/master/develop' <<< "$ctx_compact"; then
   echo "verify-hooks: compact payload must carry the iron-rules digest"
   status=1
 fi
-if printf '%s' "$ctx_compact" | grep -q '## Instruction priority'; then
+if grep -q '## Instruction priority' <<< "$ctx_compact"; then
   echo "verify-hooks: compact payload must NOT carry the full using-orc body"
   status=1
 fi

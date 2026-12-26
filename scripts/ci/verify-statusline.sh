@@ -83,35 +83,35 @@ out="$(payload "$repo_a" sl-fix-1 "$FULL_EXTRA" | "$sl")" ; rc=$?
 plain="$(printf '%s' "$out" | strip_ansi)"
 if [ "$rc" -eq 0 ]; then ok; else fail "1: rc=$rc"; fi
 for needle in "flow 6/9 implement" "PROJ-142" "3/7" "feat/checkout-retry*" "#128" "approved" "Opus 4.5" "high" "68%" "\$4.83" "71%"; do
-  if printf '%s' "$plain" | grep -qF "$needle"; then ok; else fail "1: missing '$needle' in: $plain"; fi
+  if grep -qF "$needle" <<< "$plain"; then ok; else fail "1: missing '$needle' in: $plain"; fi
 done
 if [ "$(printf '%s\n' "$plain" | wc -l | tr -d ' ')" = "2" ]; then ok; else fail "1: expected two lines"; fi
 
 # --- 2: plain repo, no session, PR changes-requested -----------------------
 out="$(payload "$repo_b" sl-fix-2 '{"pr":{"number":77,"review_state":"changes_requested"},"context_window":{"used_percentage":31},"cost":{"total_cost_usd":0.92,"total_lines_added":58,"total_lines_removed":12}}' | "$sl")"
 plain="$(printf '%s' "$out" | strip_ansi)"
-if printf '%s' "$plain" | grep -qF "#77"; then ok; else fail "2: missing #77"; fi
-if printf '%s' "$plain" | grep -qF "changes"; then ok; else fail "2: missing changes marker"; fi
-if printf '%s' "$plain" | grep -qF "fix/login-null-guard"; then ok; else fail "2: missing branch"; fi
-if printf '%s' "$plain" | grep -qF "flow"; then fail "2: phantom orc session"; else ok; fi
+if grep -qF "#77" <<< "$plain"; then ok; else fail "2: missing #77"; fi
+if grep -qF "changes" <<< "$plain"; then ok; else fail "2: missing changes marker"; fi
+if grep -qF "fix/login-null-guard" <<< "$plain"; then ok; else fail "2: missing branch"; fi
+if grep -qF "flow" <<< "$plain"; then fail "2: phantom orc session"; else ok; fi
 
 # --- 3: absent fields (repo-d: branch name must not contain 'null') --------
 out="$(payload "$repo_d" sl-fix-3 '{}' | "$sl")"; rc=$?
 plain="$(printf '%s' "$out" | strip_ansi)"
 if [ "$rc" -eq 0 ]; then ok; else fail "3: rc=$rc"; fi
 if [ -n "$plain" ]; then ok; else fail "3: empty output"; fi
-if printf '%s' "$plain" | grep -qw "null"; then fail "3: literal null leaked: $plain"; else ok; fi
+if grep -qw "null" <<< "$plain"; then fail "3: literal null leaked: $plain"; else ok; fi
 
 # --- 4: used_percentage present w/ null current_usage; then absent ctx -----
 out="$(payload "$repo_b" sl-fix-4 '{"context_window":{"used_percentage":42,"current_usage":null}}' | "$sl" | strip_ansi)"
-if printf '%s' "$out" | grep -qF "42%"; then ok; else fail "4: pct not rendered"; fi
+if grep -qF "42%" <<< "$out"; then ok; else fail "4: pct not rendered"; fi
 out="$(payload "$repo_b" sl-fix-4b '{}' | "$sl" | strip_ansi)"
-if printf '%s' "$out" | grep -qF "ctx"; then fail "4b: ctx segment must drop when context_window absent"; else ok; fi
+if grep -qF "ctx" <<< "$out"; then fail "4b: ctx segment must drop when context_window absent"; else ok; fi
 
 # --- 5: NO_COLOR -----------------------------------------------------------
 out="$(payload "$repo_a" sl-fix-5 "$FULL_EXTRA" | NO_COLOR=1 "$sl")"
-if printf '%s' "$out" | grep -q $'\x1b'; then fail "5: ANSI bytes under NO_COLOR"; else ok; fi
-if printf '%s' "$out" | grep -qF "["; then ok; else fail "5: ASCII bar missing"; fi
+if grep -q $'\x1b' <<< "$out"; then fail "5: ANSI bytes under NO_COLOR"; else ok; fi
+if grep -qF "[" <<< "$out"; then ok; else fail "5: ASCII bar missing"; fi
 
 # --- 6: narrow terminal ----------------------------------------------------
 out="$(payload "$repo_a" sl-fix-6 "$FULL_EXTRA" | COLUMNS=60 "$sl" | strip_ansi)"
@@ -122,7 +122,7 @@ if [ "$w" -le 60 ]; then ok; else fail "6: line width $w > 60"; fi
 # --- 7: loose dir ----------------------------------------------------------
 out="$(payload "$loose" sl-fix-7 '{"context_window":{"used_percentage":9},"cost":{"total_cost_usd":0.04}}' | "$sl")"; rc=$?
 if [ "$rc" -eq 0 ]; then ok; else fail "7: rc=$rc"; fi
-if printf '%s' "$out" | strip_ansi | grep -qF "Opus 4.5"; then ok; else fail "7: machine line missing in loose dir"; fi
+if plain7="$(printf '%s' "$out" | strip_ansi)" && grep -qF "Opus 4.5" <<< "$plain7"; then ok; else fail "7: machine line missing in loose dir"; fi
 
 # --- 8: garbage + empty stdin ---------------------------------------------
 out="$(printf 'not json at all' | "$sl" 2>"$tmp/err8")"; rc=$?
@@ -136,8 +136,8 @@ if [ -s "$tmp/err8b" ]; then fail "8b: stderr noise on empty"; else ok; fi
 out="$(payload "$repo_c" sl-fix-9 '{}' | "$sl")"; rc=$?
 plain="$(printf '%s' "$out" | strip_ansi)"
 if [ "$rc" -eq 0 ]; then ok; else fail "9: rc=$rc"; fi
-if printf '%s' "$plain" | grep -qw "null"; then fail "9: legacy null leaked: $plain"; else ok; fi
-if printf '%s' "$plain" | grep -qF "session done"; then ok; else fail "9: legacy session not rendered: $plain"; fi
+if grep -qw "null" <<< "$plain"; then fail "9: legacy null leaked: $plain"; else ok; fi
+if grep -qF "session done" <<< "$plain"; then ok; else fail "9: legacy session not rendered: $plain"; fi
 
 # --- 10: bridge file -------------------------------------------------------
 payload "$repo_a" sl-fix-10 "$FULL_EXTRA" | "$sl" >/dev/null
@@ -174,7 +174,7 @@ if [ -z "$out" ]; then ok; else fail "11c: stale bridge must not warn"; fi
 mk_bridge mon-r red 84 "" 0
 out="$(hook_in mon-r | bash "$monitor")"
 if printf '%s' "$out" | jq -e '.hookSpecificOutput.additionalContext | test("84%")' >/dev/null 2>&1; then ok; else fail "11d: red must warn with pct: $out"; fi
-if printf '%s' "$out" | jq -r '.hookSpecificOutput.additionalContext' | grep -qiE "must|immediately"; then fail "11d: wording must stay advisory"; else ok; fi
+if ctx11d="$(printf '%s' "$out" | jq -r '.hookSpecificOutput.additionalContext')" && grep -qiE "must|immediately" <<< "$ctx11d"; then fail "11d: wording must stay advisory"; else ok; fi
 if jq -e '.warned_tier == "red"' "$TMPDIR/orc-ctx-mon-r.json" >/dev/null; then ok; else fail "11d: warned_tier not recorded"; fi
 # same tier again -> silent (debounce)
 out="$(hook_in mon-r | bash "$monitor")"
@@ -188,7 +188,7 @@ if printf '%s' "$out" | jq -e '.hookSpecificOutput.additionalContext | test("92%
 out="$(payload "$repo_a" sl-fix-12 "$FULL_EXTRA" | CLAUDE_PLUGIN_OPTION_STATUSLINE=false "$sl")"; rc=$?
 if [ "$rc" -eq 0 ] && [ -z "$out" ]; then ok; else fail "12a: statusline=false must render nothing (rc=$rc out=$out)"; fi
 out="$(payload "$repo_a" sl-fix-12b "$FULL_EXTRA" | CLAUDE_PLUGIN_OPTION_STATUSLINE_CONTEXT_RESERVE=20 "$sl" | strip_ansi)"
-if printf '%s' "$out" | grep -qF "~85%"; then ok; else fail "12b: reserve=20 must normalize 68 -> ~85%, got: $out"; fi
+if grep -qF "~85%" <<< "$out"; then ok; else fail "12b: reserve=20 must normalize 68 -> ~85%, got: $out"; fi
 out="$(payload "$repo_a" sl-fix-12c "$FULL_EXTRA" | CLAUDE_PLUGIN_OPTION_STATUSLINE_STYLE=compact "$sl" | strip_ansi)"
 if [ "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" = "1" ]; then ok; else fail "12c: style=compact must render one line"; fi
 

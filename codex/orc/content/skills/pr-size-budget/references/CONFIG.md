@@ -9,7 +9,7 @@ Migrations (`**/migrations/**/*.sql`, `prisma/migrations/**`, `db/migrate/**`) a
 ```json
 // <repo_root>/.orc/pr-budget.json
 {
-  "budget": 300,
+  "budget": 3000,
   "exclude_migrations": false,
   "additional_excludes": ["**/vendor/**", "docs/api-reference/**"]
 }
@@ -23,7 +23,7 @@ Path: `<repo_root>/.orc/pr-budget.json`. Optional. Schema:
 
 ```json
 {
-  "budget": 300,
+  "budget": 3000,
   "exclude_migrations": true,
   "additional_excludes": ["glob/**", "another/glob/**"]
 }
