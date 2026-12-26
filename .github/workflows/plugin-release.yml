@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the compare link finds the previous orc--v* tag with git describe
 
       - name: Tag matches plugin.json
         run: |
