@@ -4,6 +4,9 @@ All notable changes to the orc plugin. Versions are the `orc--vX.Y.Z` plugin tag
 
 ## [Unreleased]
 
+### Fixed
+- `cli/install.sh` installs the newest stable `v*` CLI release. Before, it used GitHub's "Latest" release. After each plugin release, that was the plugin, and the download failed. `verify-install.sh` tests it.
+
 ## [0.33.0] - 2026-12-26
 
 ### Added
